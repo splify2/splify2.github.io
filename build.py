@@ -305,7 +305,7 @@ def version_html(rel_root, product, repo, v, current):
     pre = v.get("channel") == "prerelease"
     kind = "Предварительная" if pre else "Стабильная"
     tag = v.get("tag") or f"{product}-v{ver}"
-    links = f'<a href="{RELEASES_ALL}/tag/{html.escape(tag)}">Выпуск на GitHub</a>'
+    links = f'<a href="{RELEASES_ALL}/tag/{html.escape(tag)}">Релиз на GitHub</a>'
     cl = changelog_html(rel_root, product, repo, v, re.sub(r"[^\w-]", "-", vid) + "-")
     inner = (files_html(v.get("assets") or [])
              + (f'<h4 class="cl-title">Что нового в {html.escape(ver)}</h4>{cl}' if cl else "")
@@ -341,7 +341,7 @@ def product_html(rel_root, name, p):
     if len(badges) > 1:
         out.append(f'<div class="badges">{"".join(f"<span>{b}</span>" for b in badges)}</div>')
     elif not cur:
-        out.append('<p class="hint">Выпусков пока нет.</p>')
+        out.append('<p class="hint">Релизов пока нет.</p>')
     if pre and stable:
         out.append(version_html(rel_root, name, repo, pre, False).replace('class="vold an-glass"', 'class="vold vpre an-glass"', 1))
     if cur:
@@ -364,9 +364,9 @@ def build_releases():
         doc = json.load(f)
     prods = doc.get("products") or {}
     order = [n for n in REL_ORDER if n in prods] + sorted(n for n in prods if n not in REL_ORDER)
-    side = ['<div class="nav-sec"><div class="nav-title">Выпуски</div>']
+    side = ['<div class="nav-sec"><div class="nav-title">Релизы</div>']
     side += [f'<a href="#{html.escape(n)}">{html.escape(prods[n].get("title") or n)}</a>' for n in order]
-    side.append(f'</div><div class="nav-sec"><div class="nav-title">Ещё</div><a href="{RELEASES_ALL}">Все выпуски на GitHub</a>'
+    side.append(f'</div><div class="nav-sec"><div class="nav-title">Ещё</div><a href="{RELEASES_ALL}">Все релизы на GitHub</a>'
                 '<a href="/releases/version.json">version.json</a></div>')
     body = "".join(product_html(rel_root, n, prods[n]) for n in order)
     upd = f'<p class="updated">Обновлено {human_date(doc.get("updated"))}</p>' if doc.get("updated") else ""
