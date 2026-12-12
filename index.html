@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>splify2 — маршрутизация по правилам для OpenWrt</title>
-<meta name="description" content="Выбранные сервисы — через туннель на всех устройствах сети, остальное — напрямую. Панель splify2, ядро steer, коннектор для podkop и forkop, протокол xsteer.">
-<meta property="og:title" content="splify2 — маршрутизация по правилам для OpenWrt">
+<title>SteerUI — маршрутизация по правилам для OpenWrt</title>
+<meta name="description" content="Выбранные сервисы — через туннель на всех устройствах сети, остальное — напрямую. Панель SteerUI, ядро steer, коннектор для podkop и forkop, протокол xsteer.">
+<meta property="og:title" content="SteerUI — маршрутизация по правилам для OpenWrt">
 <meta property="og:description" content="Нужные сервисы — через туннель. Всё остальное — напрямую. Одна настройка на роутере вместо VPN на каждом устройстве.">
 <meta property="og:image" content="https://splify2.github.io/assets/img/shots/home-dark.png">
 <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
@@ -15,9 +15,9 @@
 <script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/home.css">
 </head>
-<body class="home an-backdrop">
-<header class="top an-glass-chrome"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="">splify2</a>
+<body class="home">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="">SteerUI</a>
   <nav>
     <a class="opt" href="#features">Возможности</a>
     <a class="opt" href="#shots">Панель</a>
@@ -33,93 +33,77 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <svg class="logo-draw" viewBox="0 0 160 160" aria-hidden="true">
-        <defs>
-          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#221a35"/><stop offset="1" stop-color="#12101b"/></linearGradient>
-          <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a897ff"/><stop offset="1" stop-color="#6d5ce7"/></linearGradient>
-        </defs>
-        <rect x="6" y="6" width="148" height="148" rx="36" fill="url(#hg)"/>
-        <rect x="6.75" y="6.75" width="146.5" height="146.5" rx="35.25" fill="none" stroke="#8b7cf6" stroke-opacity=".28" stroke-width="1.5"/>
-        <path class="s" d="M112 34 H78 a22 22 0 0 0 0 44 h4 a22 22 0 0 1 0 44 H44" stroke="url(#hs)" stroke-width="16" fill="none" stroke-linecap="round"/>
-      </svg>
-      <h1>Нужные сервисы&nbsp;— <span class="grad">через туннель.</span><br>Всё остальное&nbsp;— напрямую.</h1>
+      <h1>Нужные сервисы&nbsp;— <span class="tun">через туннель</span>,<br>всё остальное&nbsp;— напрямую</h1>
       <p class="lead">Одна настройка на роутере с OpenWrt вместо VPN на каждом телефоне, ноутбуке и телевизоре. Правила по доменам и адресам, несколько выходов с переключением при отказе, свои клиенты VLESS, hysteria2 и xsteer — а маршрутизация в ядре Linux, без прокси на каждое соединение.</p>
       <div class="cta">
         <a class="btn primary" href="#install">Установить</a>
         <a class="btn" href="/docs/">Документация</a>
-        <a class="btn ghost" href="https://github.com/splify2">GitHub</a>
       </div>
     </div>
 
-    <div class="net" aria-label="Схема: устройства сети, роутер, туннель для выбранных сервисов и прямой путь для остальных">
+    <figure class="net" aria-label="Схема: устройства сети, роутер, туннель для выбранных сервисов и прямой путь для остальных">
       <svg viewBox="0 0 520 420" role="img">
-        <defs>
-          <linearGradient id="tun" x1="0" x2="1"><stop offset="0" class="tun-a"/><stop offset="1" class="tun-b"/></linearGradient>
-          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-        </defs>
         <path id="p1" class="wire" d="M92 70 C 170 70, 170 210, 250 210"/>
         <path id="p2" class="wire" d="M92 210 L 250 210"/>
         <path id="p3" class="wire" d="M92 350 C 170 350, 170 210, 250 210"/>
         <path id="pt" class="wire tunnel" d="M290 210 C 360 210, 360 90, 440 90"/>
         <path id="pd" class="wire direct" d="M290 210 C 360 210, 360 330, 440 330"/>
-        <g class="dev" transform="translate(40 40)"><rect width="52" height="60" rx="12"/><rect x="18" y="10" width="16" height="30" rx="4" class="ico"/><text x="26" y="78">телефон</text></g>
-        <g class="dev" transform="translate(40 180)"><rect width="52" height="60" rx="12"/><rect x="11" y="14" width="30" height="20" rx="3" class="ico"/><rect x="7" y="36" width="38" height="4" rx="2" class="ico"/><text x="26" y="78">ноутбук</text></g>
-        <g class="dev" transform="translate(40 320)"><rect width="52" height="60" rx="12"/><rect x="9" y="14" width="34" height="22" rx="3" class="ico"/><rect x="20" y="38" width="12" height="3" rx="1.5" class="ico"/><text x="26" y="78">телевизор</text></g>
+        <g class="dev" transform="translate(40 40)"><rect width="52" height="60" rx="12"/><rect x="18" y="10" width="16" height="30" rx="4" class="ico"/><text x="26" y="80">телефон</text></g>
+        <g class="dev" transform="translate(40 180)"><rect width="52" height="60" rx="12"/><rect x="11" y="14" width="30" height="20" rx="3" class="ico"/><rect x="7" y="36" width="38" height="4" rx="2" class="ico"/><text x="26" y="80">ноутбук</text></g>
+        <g class="dev" transform="translate(40 320)"><rect width="52" height="60" rx="12"/><rect x="9" y="14" width="34" height="22" rx="3" class="ico"/><rect x="20" y="38" width="12" height="3" rx="1.5" class="ico"/><text x="26" y="80">телевизор</text></g>
         <g transform="translate(240 168)">
-          <rect class="router-glow" width="60" height="84" rx="16" filter="url(#soft)"/>
           <rect class="router" width="60" height="84" rx="16"/>
-          <path d="M42 22 H30 a7 7 0 0 0 0 14 h1.5 a7 7 0 0 1 0 14 H18" stroke="url(#tun)" stroke-width="5" fill="none" stroke-linecap="round" transform="translate(0 6)"/>
+          <path class="router-s" d="M42 22 H30 a7 7 0 0 0 0 14 h1.5 a7 7 0 0 1 0 14 H18" transform="translate(0 6)"/>
           <text x="30" y="104" class="lbl">роутер</text>
         </g>
-        <g transform="translate(440 54)"><rect class="dst tunnel" width="72" height="72" rx="18"/><path d="M24 30 v-6 a12 12 0 0 1 24 0 v6" class="lock"/><rect x="20" y="30" width="32" height="24" rx="5" class="lockb"/><text x="36" y="92" class="lbl">туннель</text></g>
-        <g transform="translate(440 294)"><rect class="dst direct" width="72" height="72" rx="18"/><circle cx="36" cy="36" r="16" class="globe"/><path d="M20 36 H52 M36 20 C 28 28, 28 44, 36 52 M36 20 C 44 28, 44 44, 36 52" class="globe"/><text x="36" y="92" class="lbl">напрямую</text></g>
-        <circle r="5" class="pk in"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#p1"/></animateMotion></circle>
-        <circle r="5" class="pk in"><animateMotion dur="2.2s" repeatCount="indefinite" begin=".7s"><mpath href="#p2"/></animateMotion></circle>
-        <circle r="5" class="pk in"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1.3s"><mpath href="#p3"/></animateMotion></circle>
-        <circle r="5" class="pk in"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.9s"><mpath href="#p1"/></animateMotion></circle>
-        <circle r="6" class="pk t"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".4s"><mpath href="#pt"/></animateMotion></circle>
-        <circle r="6" class="pk t"><animateMotion dur="1.8s" repeatCount="indefinite" begin="1.3s"><mpath href="#pt"/></animateMotion></circle>
-        <circle r="5" class="pk d"><animateMotion dur="2s" repeatCount="indefinite" begin=".9s"><mpath href="#pd"/></animateMotion></circle>
-        <circle r="5" class="pk d"><animateMotion dur="2s" repeatCount="indefinite" begin="1.9s"><mpath href="#pd"/></animateMotion></circle>
-        <g class="chip" transform="translate(306 116)"><rect width="128" height="26" rx="13"/><text x="64" y="17">YouTube, ИИ, соцсети</text></g>
-        <g class="chip muted" transform="translate(306 282)"><rect width="128" height="26" rx="13"/><text x="64" y="17">банки, госуслуги</text></g>
+        <g transform="translate(440 54)"><rect class="dst tunnel" width="72" height="72" rx="16"/><path d="M26 32 v-6 a10 10 0 0 1 20 0 v6" class="lock"/><rect x="22" y="32" width="28" height="20" rx="4" class="lockb"/><text x="36" y="94" class="lbl">туннель</text></g>
+        <g transform="translate(440 294)"><rect class="dst direct" width="72" height="72" rx="16"/><circle cx="36" cy="36" r="14" class="globe"/><path d="M22 36 H50 M36 22 C 29 29, 29 43, 36 50 M36 22 C 43 29, 43 43, 36 50" class="globe"/><text x="36" y="94" class="lbl">напрямую</text></g>
+        <circle r="4" class="pk in"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="4" class="pk in"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.1s"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="4" class="pk in"><animateMotion dur="3.2s" repeatCount="indefinite" begin="2.2s"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="4" class="pk t"><animateMotion dur="2.4s" repeatCount="indefinite" begin=".6s"><mpath href="#pt"/></animateMotion></circle>
+        <circle r="4" class="pk d"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s"><mpath href="#pd"/></animateMotion></circle>
+        <g class="chip" transform="translate(296 120)"><rect width="148" height="24" rx="6"/><text x="74" y="16">YouTube, ИИ, соцсети</text></g>
+        <g class="chip muted" transform="translate(304 276)"><rect width="124" height="24" rx="6"/><text x="62" y="16">банки, госуслуги</text></g>
       </svg>
-    </div>
+    </figure>
   </div>
 </section>
 
-<section class="stats reveal"><div class="wrap stats-grid">
-  <div class="an-glass"><b>10</b><span>архитектур OpenWrt — от MIPS до Cortex-A72 и x86-64</span></div>
-  <div class="an-glass"><b>~1&nbsp;с</b><span>перезапуск связки ядра и коннектора на роутере</span></div>
-  <div class="an-glass"><b>0</b><span>прокси на соединение: метки nftables и таблицы маршрутизации</span></div>
-  <div class="an-glass"><b>apk + opkg</b><span>OpenWrt 25.12 и прежние выпуски: оба формата пакетов</span></div>
+<section class="stats"><div class="wrap">
+  <dl class="spec">
+    <div><dt>10</dt><dd>архитектур OpenWrt — от MIPS до Cortex-A72 и x86-64</dd></div>
+    <div><dt>~1&nbsp;с</dt><dd>перезапуск связки ядра и коннектора на роутере</dd></div>
+    <div><dt>0</dt><dd>прокси на соединение: метки nftables и таблицы маршрутизации</dd></div>
+    <div><dt>apk + opkg</dt><dd>OpenWrt 25.12 и прежние выпуски: оба формата пакетов</dd></div>
+  </dl>
 </div></section>
 
 <section id="map" class="map" hidden>
   <div class="wrap">
     <h2 class="live" id="live"></h2>
-    <div class="map-card an-glass" id="map-card" hidden>
-      <svg id="ru-map" role="img" aria-label="Карта России: города, где работает splify2"></svg>
+    <div class="map-card card" id="map-card" hidden>
+      <svg id="ru-map" role="img" aria-label="Карта России: города, где работает SteerUI"></svg>
       <div class="map-tip" id="map-tip" hidden></div>
     </div>
   </div>
 </section>
 
 <section id="features" class="features"><div class="wrap">
-  <div class="sec-head reveal"><span class="kicker">Возможности</span><h2>Всё, что нужно для раздельного туннеля</h2><p>Правила сверху вниз, выходы с проверкой, домены через fake-IP. Ядро steer применяет это одной атомарной транзакцией: либо новые правила встают целиком, либо остаются прежние.</p></div>
-  <div class="fgrid">
-    <div class="f an-glass reveal"><div class="fi">🎯</div><h3>Домены, а не только адреса</h3><p>Резолвер отвечает на имена из списков служебным адресом из 198.18.0.0/15 и возвращает настоящий через DNAT. Точнее списков адресов CDN.</p></div>
-    <div class="f an-glass reveal"><div class="fi">🔀</div><h3>Группы и отказоустойчивость</h3><p>Первый живой, самый быстрый, выбор человека или балансировка. Упало всё — трафик правила останавливается, а не уходит в открытый интернет.</p></div>
-    <div class="f an-glass reveal"><div class="fi">🛡️</div><h3>Свои клиенты протоколов</h3><p>VLESS/Reality с Vision и транспортами, hysteria2, trojan, shadowsocks, socks, http, vmess, xsteer — модулями, ставятся по нужде.</p></div>
-    <div class="f an-glass reveal"><div class="fi">🧭</div><h3>DNS под правило</h3><p>У правила может быть свой сервер DNS: DoT, DoH, DoQ, UDP или TCP — напрямую или через выбранный выход, с кэшем ответов.</p></div>
-    <div class="f an-glass reveal"><div class="fi">📚</div><h3>Каталог сервисов</h3><p>Списки доменов и адресов обновляются сами; при закрытом GitHub скачивание идёт через зеркало GitLab и запасные хосты.</p></div>
-    <div class="f an-glass reveal"><div class="fi">🔌</div><h3>Для podkop и forkop</h3><p>steer-box-connector встаёт вместо sing-box: их конфиг переводится в правила ядра, без TPROXY и без правок самих podkop и forkop.</p></div>
-  </div>
+  <div class="sec-head"><h2>Правила, выходы и DNS — на роутере</h2><p>Правила сверху вниз, выходы с проверкой, домены через fake-IP. Ядро steer применяет это одной атомарной транзакцией: либо новые правила встают целиком, либо остаются прежние.</p></div>
+  <dl class="flist">
+    <div><dt>Домены, а не только адреса</dt><dd>Резолвер отвечает на имена из списков служебным адресом из <code>198.18.0.0/15</code> и возвращает настоящий через DNAT. Точнее списков адресов CDN.</dd></div>
+    <div><dt>Группы и отказоустойчивость</dt><dd>Первый живой, самый быстрый, выбор человека или балансировка. Упало всё — трафик правила останавливается, а не уходит в открытый интернет.</dd></div>
+    <div><dt>Свои клиенты протоколов</dt><dd>VLESS/Reality с Vision и транспортами, hysteria2, trojan, shadowsocks, socks, http, vmess, xsteer — модулями, ставятся по нужде.</dd></div>
+    <div><dt>DNS под правило</dt><dd>У правила может быть свой сервер DNS: DoT, DoH, DoQ, UDP или TCP — напрямую или через выбранный выход, с кэшем ответов.</dd></div>
+    <div><dt>Каталог сервисов</dt><dd>Списки доменов и адресов обновляются сами; при закрытом GitHub скачивание идёт через зеркало GitLab и запасные хосты.</dd></div>
+    <div><dt>Для podkop и forkop</dt><dd>steer-box-connector встаёт вместо sing-box: их конфиг переводится в правила ядра, без TPROXY и без правок самих podkop и forkop.</dd></div>
+  </dl>
 </div></section>
 
 <section id="shots" class="shots"><div class="wrap">
-  <div class="sec-head reveal"><span class="kicker">Панель splify2</span><h2>Сервисы → splify2 в LuCI</h2><p>Правила, выходы, подписки и диагностика — на одной странице роутера.</p></div>
-  <div class="tabs reveal" role="tablist">
+  <div class="sec-head"><h2>Сервисы → SteerUI в LuCI</h2><p>Правила, выходы, подписки и диагностика — на одной странице роутера.</p></div>
+  <div class="seg tabs" role="tablist">
     <button role="tab" data-shot="home" data-cap="Главная: правила, выходы и остаток трафика подписок" class="on">Главная</button>
     <button role="tab" data-shot="rules" data-cap="Правила: сверху вниз, побеждает первое совпадение">Правила</button>
     <button role="tab" data-shot="editor" data-cap="Правило: сервисы из каталога, кого касается и куда">Правило</button>
@@ -129,45 +113,45 @@
     <button role="tab" data-shot="explain" data-cap="Куда пойдёт запрос: правило и выход для имени">Куда пойдёт запрос</button>
     <button role="tab" data-shot="diag" data-cap="Диагностика: проверки ядра, соединения через выходы, имена, журнал">Диагностика</button>
   </div>
-  <div class="framed reveal">
-    <img id="shot-img" src="/assets/img/framed/home-light.webp" alt="Главная страница splify2" width="1300" height="1212">
-    <p class="cap" id="shot-cap">Главная: правила, выходы и остаток трафика подписок</p>
-  </div>
+  <figure class="framed">
+    <img id="shot-img" src="/assets/img/framed/home-light.webp" alt="Главная страница SteerUI" width="1300" height="1212">
+    <figcaption class="cap" id="shot-cap">Главная: правила, выходы и остаток трафика подписок</figcaption>
+  </figure>
 </div></section>
 
 <section class="how"><div class="wrap">
-  <div class="sec-head reveal"><span class="kicker">Как это работает</span><h2>Четыре шага пакета</h2><p>Всё — средства ядра Linux. Процесс нужен только туннелям протоколов, и то как устройство TUN.</p></div>
+  <div class="sec-head"><h2>Четыре шага пакета</h2><p>Всё — средства ядра Linux. Процесс нужен только туннелям протоколов, и то как устройство TUN.</p></div>
   <ol class="steps">
-    <li class="an-glass reveal"><span class="n">1</span><h3>DNS</h3><p>Имя из списка правила получает служебный адрес fake-IP; остальные — настоящий ответ.</p></li>
-    <li class="an-glass reveal"><span class="n">2</span><h3>Метка</h3><p>Первый пакет проходит цепочки nftables: совпавшее правило ставит метку своего выхода.</p></li>
-    <li class="an-glass reveal"><span class="n">3</span><h3>DNAT</h3><p>Служебный адрес меняется на настоящий по карте резолвера — приложение этого не видит.</p></li>
-    <li class="an-glass reveal"><span class="n">4</span><h3>Маршрут</h3><p>По метке ip rule ведёт пакет в таблицу выхода: wg0, VLESS, hysteria2, xsteer. Без метки — напрямую.</p></li>
+    <li><span class="n">1</span><h3>DNS</h3><p>Имя из списка правила получает служебный адрес fake-IP; остальные — настоящий ответ.</p></li>
+    <li><span class="n">2</span><h3>Метка</h3><p>Первый пакет проходит цепочки nftables: совпавшее правило ставит метку своего выхода.</p></li>
+    <li><span class="n">3</span><h3>DNAT</h3><p>Служебный адрес меняется на настоящий по карте резолвера — приложение этого не видит.</p></li>
+    <li><span class="n">4</span><h3>Маршрут</h3><p>По метке ip rule ведёт пакет в таблицу выхода: wg0, VLESS, hysteria2, xsteer. Без метки — напрямую.</p></li>
   </ol>
-  <div class="more reveal"><a href="/docs/how-it-works/">Подробнее — в документации →</a></div>
+  <p class="more"><a href="/docs/how-it-works/">Подробнее — в документации →</a></p>
 </div></section>
 
 <section id="projects" class="projects"><div class="wrap">
-  <div class="sec-head reveal"><span class="kicker">Проекты</span><h2>Открытый исходный код</h2><p>Всё рассчитано на обычные домашние роутеры: одно ядро процессора, десятки мегабайт памяти, 6–7 МБ на разделе overlay.</p></div>
-  <div class="pgrid">
-    <article class="p an-glass reveal" id="splify2"><span class="tag">Панель</span><h3>splify2</h3><p>Страница LuCI и объект rpcd: каталог сервисов, выходы, подписки VLESS и hysteria2, интерфейсы xsteer, пулы и группы, диагностика.</p><div class="links"><a href="/docs/splify2/">Документация</a><a href="https://github.com/splify2/splify2">GitHub</a><a href="/releases/#splify2">Выпуски</a></div></article>
-    <article class="p an-glass reveal" id="steer"><span class="tag">Ядро</span><h3>steer</h3><p>Ядро маршрутизации на C: спека YAML или JSON → nftables, таблицы маршрутизации и наборы адресов. Резолвер с fake-IP, сторож выходов, CLI и управляющий сокет.</p><div class="links"><a href="/docs/steer/">Документация</a><a href="https://github.com/splify2/steer">GitHub</a><a href="/releases/#steer">Выпуски</a></div></article>
-    <article class="p an-glass reveal" id="steer-box-connector"><span class="tag new">Новое</span><h3>steer-box-connector</h3><p>Пакет вместо sing-box для podkop и forkop. Selector держит туннель только к выбранному узлу, Clash API, DoH по HTTP/2, проверка FakeIP.</p><div class="links"><a href="/docs/connector/">Документация</a><a href="https://github.com/splify2/steer-box-connector">GitHub</a><a href="/releases/#steer-box-connector">Выпуски</a></div></article>
-    <article class="p an-glass reveal" id="xsteer"><span class="tag">Протокол</span><h3>xsteer</h3><p>VPN-протокол с обликом TLS 1.3 на :443 поверх обычного TCP, внутри — Noise IK. Хаб для сервера и клиенты на Go, на роутере — в ядре steer.</p><div class="links"><a href="https://splify2.github.io/xsteer/">Сайт</a><a href="/docs/xsteer/">Документация</a><a href="https://github.com/splify2/xsteer">GitHub</a><a href="/releases/#xsteer">Выпуски</a></div></article>
-    <article class="p an-glass reveal" id="splify2-lists"><span class="tag">Списки</span><h3>splify2-lists</h3><p>Каталог того, что можно завернуть в туннель, одним файлом lists.json: свои списки рядом, чужие — ссылкой на их релиз. Форк работает без правок.</p><div class="links"><a href="/docs/lists/">Документация</a><a href="https://github.com/splify2/splify2-lists">GitHub</a></div></article>
+  <div class="sec-head"><h2>Открытый исходный код</h2><p>Всё рассчитано на обычные домашние роутеры: одно ядро процессора, десятки мегабайт памяти, 6–7&nbsp;МБ на разделе overlay.</p></div>
+  <div class="plist">
+    <article class="p" id="splify2"><div class="p-name"><h3>SteerUI</h3><span class="tag">панель</span></div><p>Страница LuCI и объект rpcd: каталог сервисов, выходы, подписки VLESS и hysteria2, интерфейсы xsteer, пулы и группы, диагностика.</p><div class="links"><a href="/docs/splify2/">Документация</a><a href="https://github.com/splify2/splify2">GitHub</a><a href="/releases/#splify2">Выпуски</a></div></article>
+    <article class="p" id="steer"><div class="p-name"><h3>steer</h3><span class="tag">ядро</span></div><p>Ядро маршрутизации на C: спека YAML или JSON → nftables, таблицы маршрутизации и наборы адресов. Резолвер с fake-IP, сторож выходов, CLI и управляющий сокет.</p><div class="links"><a href="/docs/steer/">Документация</a><a href="https://github.com/splify2/steer">GitHub</a><a href="/releases/#steer">Выпуски</a></div></article>
+    <article class="p" id="steer-box-connector"><div class="p-name"><h3>steer-box-connector</h3><span class="tag">коннектор · <span class="new">новое</span></span></div><p>Пакет вместо sing-box для podkop и forkop. Selector держит туннель только к выбранному узлу, Clash API, DoH по HTTP/2, проверка FakeIP.</p><div class="links"><a href="/docs/connector/">Документация</a><a href="https://github.com/splify2/steer-box-connector">GitHub</a><a href="/releases/#steer-box-connector">Выпуски</a></div></article>
+    <article class="p" id="xsteer"><div class="p-name"><h3>xsteer</h3><span class="tag">протокол</span></div><p>VPN-протокол с обликом TLS 1.3 на :443 поверх обычного TCP, внутри — Noise IK. Хаб для сервера и клиенты на Go, на роутере — в ядре steer.</p><div class="links"><a href="https://splify2.github.io/xsteer/">Сайт</a><a href="/docs/xsteer/">Документация</a><a href="https://github.com/splify2/xsteer">GitHub</a><a href="/releases/#xsteer">Выпуски</a></div></article>
+    <article class="p" id="splify2-lists"><div class="p-name"><h3>splify2-lists</h3><span class="tag">списки</span></div><p>Каталог того, что можно завернуть в туннель, одним файлом lists.json: свои списки рядом, чужие — ссылкой на их релиз. Форк работает без правок.</p><div class="links"><a href="/docs/lists/">Документация</a><a href="https://github.com/splify2/splify2-lists">GitHub</a></div></article>
   </div>
 </div></section>
 
 <section id="install" class="install"><div class="wrap">
-  <div class="sec-head reveal"><span class="kicker">Установка</span><h2>Одна команда на роутере</h2><p>По ssh на роутере. Архитектуру и менеджер пакетов (apk или opkg) установщики определяют сами.</p></div>
-  <div class="itabs reveal" role="tablist">
-    <button class="on" data-i="i1">splify2 с ядром</button>
+  <div class="sec-head"><h2>Одна команда на роутере</h2><p>По ssh на роутере. Архитектуру и менеджер пакетов (apk или opkg) установщики определяют сами.</p></div>
+  <div class="seg itabs" role="tablist">
+    <button class="on" data-i="i1">SteerUI с ядром</button>
     <button data-i="i2">Коннектор для podkop/forkop</button>
     <button data-i="i3">Только ядро steer</button>
   </div>
-  <div class="ipanes an-glass reveal">
+  <div class="ipanes card">
     <div class="ipane on" id="i1">
       <div class="code"><pre><code>wget -O /tmp/splify2-install.sh https://raw.githubusercontent.com/splify2/splify2/main/install.sh &amp;&amp; sh /tmp/splify2-install.sh</code></pre><button class="cp">Скопировать</button></div>
-      <p>Ставит ядро и страницу LuCI <b>Сервисы → splify2</b>. Ссылка ведёт на зеркало GitLab: оно открывается и там, где закрыт githubusercontent.</p>
+      <p>Ставит ядро и страницу LuCI <b>Сервисы → SteerUI</b>.</p>
     </div>
     <div class="ipane" id="i2">
       <div class="code"><pre><code>tar -xzf steer-box-connector-test-&lt;версия&gt;.tar.gz
@@ -183,17 +167,17 @@ sh install.sh</code></pre><button class="cp">Скопировать</button></di
 </div></section>
 
 <section class="faq"><div class="wrap narrow">
-  <div class="sec-head reveal"><span class="kicker">Вопросы</span><h2>Частые вопросы</h2></div>
-  <details class="an-glass reveal"><summary>Чем это отличается от VPN на каждом устройстве?</summary><p>Правила живут на роутере и действуют на все устройства сети — телевизоры, приставки, гостевые телефоны. В туннель уходят только выбранные сервисы, остальное идёт напрямую с обычной скоростью.</p></details>
-  <details class="an-glass reveal"><summary>Какой роутер подойдёт?</summary><p>Любой с OpenWrt на одной из поддерживаемых архитектур: MIPS 24Kc, ARM Cortex-A7 и Cortex-A9, AArch64 (Cortex-A53, Cortex-A72, generic), x86-64. Ядро steer написано под слабые роутеры: одно ядро процессора и десятки мегабайт памяти.</p></details>
-  <details class="an-glass reveal"><summary>У меня уже стоит podkop или forkop</summary><p>Их можно оставить: <a href="/docs/connector/">steer-box-connector</a> встаёт вместо пакета sing-box, а podkop и forkop продолжают писать свой конфиг и показывать свою страницу.</p></details>
-  <details class="an-glass reveal"><summary>Что будет, если туннель упадёт?</summary><p>Сторож переключит трафик на следующий живой выход группы. Если не работает ничего, по умолчанию трафик правила останавливается — так он не уходит в открытый интернет. Можно выбрать «пустить напрямую».</p></details>
-  <details class="an-glass reveal"><summary>Где спросить и сообщить о проблеме?</summary><p>Чат поддержки — <a href="https://t.me/ssplify">t.me/ssplify</a>; ошибки — в обращениях на GitHub нужного проекта, шаблон подскажет, что приложить.</p></details>
+  <div class="sec-head"><h2>Частые вопросы</h2></div>
+  <details><summary>Чем это отличается от VPN на каждом устройстве?</summary><p>Правила живут на роутере и действуют на все устройства сети — телевизоры, приставки, гостевые телефоны. В туннель уходят только выбранные сервисы, остальное идёт напрямую с обычной скоростью.</p></details>
+  <details><summary>Какой роутер подойдёт?</summary><p>Любой с OpenWrt на одной из поддерживаемых архитектур: MIPS 24Kc, ARM Cortex-A7 и Cortex-A9, AArch64 (Cortex-A53, Cortex-A72, generic), x86-64. Ядро steer написано под слабые роутеры: одно ядро процессора и десятки мегабайт памяти.</p></details>
+  <details><summary>У меня уже стоит podkop или forkop</summary><p>Их можно оставить: <a href="/docs/connector/">steer-box-connector</a> встаёт вместо пакета sing-box, а podkop и forkop продолжают писать свой конфиг и показывать свою страницу.</p></details>
+  <details><summary>Что будет, если туннель упадёт?</summary><p>Сторож переключит трафик на следующий живой выход группы. Если не работает ничего, по умолчанию трафик правила останавливается — так он не уходит в открытый интернет. Можно выбрать «пустить напрямую».</p></details>
+  <details><summary>Где спросить и сообщить о проблеме?</summary><p>Чат поддержки — <a href="https://t.me/ssplify">t.me/ssplify</a>; ошибки — в обращениях на GitHub нужного проекта, шаблон подскажет, что приложить.</p></details>
 </div></section>
 </main>
 
-<footer class="foot an-glass-chrome"><div class="wrap">
-  <span><img src="/assets/img/logo.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">splify2 · открытый исходный код</span>
+<footer class="foot"><div class="wrap">
+  <span><img src="/assets/img/logo.svg" alt="" width="20" height="20" style="vertical-align:-4px;margin-right:8px">SteerUI · открытый исходный код</span>
   <nav><a href="/docs/">Документация</a><a href="/releases/">Выпуски</a><a href="https://github.com/splify2">GitHub</a><a href="https://t.me/ssplify">Telegram</a><a href="https://pay.cloudtips.ru/p/fb925110">Поддержать проект</a></nav>
 </div></footer>
 <script src="/assets/home.js" defer></script>
