@@ -1,29 +1,9 @@
-/* Главная. Токены — Andromeda (site.css) со слоем Unslop из SteerUI (luci-app-steer-ui, ui/src/app.css):
-   графитовая шкала, сплошные поверхности с волосяной кромкой, без пятен подложки и блика стекла.
+/* Главная. Токены — Andromeda со слоем Unslop из SteerUI (site.css): графитовая шкала, сплошные
+   поверхности с волосяной кромкой, без пятен подложки и блика стекла.
    Акцент — индиго Andromeda; на главной он значит одно: туннель и главное действие.
    Направление: точный, немногословный, инженерный. Мир — схема сети и ssh-сессия.
    Подпись — запись маршрута моноширинным шрифтом, как в самой панели. unslop by @heydamir, CC BY 4.0. */
 
-/* ---- 1–2. Шкала нейтралей SteerUI (обе темы) ---- */
-body.home {
-  --an-surface-page: #fafafa; --an-surface-card: #ffffff; --an-border: rgba(23, 23, 23, 0.09);
-  --an-glass-base: #fafafa; --an-glass-chrome: #fafafa; --an-glass-border: rgba(23, 23, 23, 0.09);
-  --an-glass-field: #f4f4f5; --an-glass-hover: rgba(23, 23, 23, 0.05);
-  --an-text: #171717; --an-text-secondary: #525252; --an-text-muted: #6a6a6a;
-  --muted: var(--an-text-secondary);
-  --raised: #ffffff; --hairline-hi: none; --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --code-ink: #e4e4e7; --code-panel: #18181b;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  background: var(--an-surface-page);
-}
-.dark body.home, [data-theme="dark"] body.home {
-  --an-surface-page: #141415; --an-surface-card: #19191b; --an-border: rgba(237, 237, 237, 0.08);
-  --an-glass-base: #141415; --an-glass-chrome: #141415; --an-glass-border: rgba(237, 237, 237, 0.08);
-  --an-glass-field: #111112; --an-glass-hover: rgba(237, 237, 237, 0.05);
-  --an-text: #ededed; --an-text-secondary: #a1a1a6; --an-text-muted: #85858b;
-  --raised: #232325; --hairline-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06); --card-shadow: none;
-  --code-panel: #0f0f10;
-}
 .home .card { background: var(--an-surface-card); border: 1px solid var(--an-border); box-shadow: var(--card-shadow); }
 
 /* ---- шапка и подвал: сплошной фон страницы, волосяная линия ---- */
