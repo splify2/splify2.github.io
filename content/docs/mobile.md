@@ -6,7 +6,11 @@ SteerUI Mobile — клиент Steer для Android без root. Приложе
 
 ## Установка
 
-APK публикуется в [релизах SteerUI Mobile](https://github.com/splify2/steerui-mobile/releases). Скачайте файл `.apk` на телефон, откройте его и разрешите установку из этого источника. Сверьте сумму SHA-256 с файлом `SHA256SUMS` из того же релиза.
+Скачайте `steerui-mobile-*.apk` из [последнего релиза](https://github.com/splify2/steerui-mobile/releases/latest) на телефон, откройте его и разрешите установку из этого источника. Сверьте сумму SHA-256 с файлом `SHA256SUMS.txt` из того же релиза.
+
+Релиз подписан своим ключом (SHA-256 сертификата `172fc7b1da0d417daa6bf4b9c6cfccf8ac2bff6e4cb7953ae79e9a21ef439c7a`). Поверх тестовой сборки он не установится: сначала удалите её.
+
+Исходный код: [splify2/steerui-mobile](https://github.com/splify2/steerui-mobile).
 
 ## Первый запуск
 
