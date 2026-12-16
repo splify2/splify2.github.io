@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steer</title>
+  <meta name="description" content="Ядро на роутере с OpenWrt выбирает маршрут для каждого соединения. Вы определяете, каким устройствам и сервисам нужен отдельный путь.">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a aria-current="page" href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap article">
+  <div class="intro">
+    <a href="/">Главная</a>
+    <h1>Steer</h1>
+    <p>Ядро на роутере с OpenWrt выбирает маршрут для каждого соединения. Вы определяете, каким устройствам и сервисам нужен отдельный путь.</p>
+  </div>
+<div class="actions"><a class="button primary" href="/install/">Установить Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"/></svg></a><a class="button" href="https://github.com/splify2/steer">Код на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+<section id="rules">
+  <h2>Как срабатывает правило</h2>
+  <p>Допустим, телевизор должен всегда работать через WireGuard, а на других устройствах VPN нужен только для видеосервисов. В этом случае важен порядок правил.</p>
+  <ol class="routes">
+    <li><div><b>Телевизор в гостиной</b><span>Все сервисы на этом устройстве</span></div><code>wg0</code></li>
+    <li><div><b>Видеосервисы</b><span>Домены из вашего списка на любых устройствах</span></div><span>VPN</span></li>
+    <li><div><b>Остальные соединения</b><span>Если ни одно правило не подошло</span></div><span>Напрямую</span></li>
+  </ol>
+  <p>Steer проверяет условия сверху вниз до первого совпадения. Поэтому, когда телевизор открывает сайт из второго правила, трафик всё равно уходит через <code>wg0</code>.</p>
+</section>
+<section>
+  <h2>Где задать правила</h2>
+  <p>Откройте <a href="/steerui/">SteerUI</a> в LuCI или опишите правила в файле <code>/etc/steer/spec.yaml</code>. При ручной настройке сначала проверьте изменения без применения.</p>
+  <div class="snippet"><pre><code>steer apply --dry-run</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <p>Если ошибок нет, примените настройки. Команда <code>explain</code> покажет, как Steer выберет маршрут для домена. Замените <code>example.org</code> на нужный сайт.</p>
+  <div class="snippet"><pre><code>steer apply &amp;&amp; steer status
+steer explain example.org</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+</section>
+<section>
+  <h2>Если соединение пропадёт</h2>
+  <p>Можно объединить несколько выходов в группу. Steer умеет выбирать первый доступный выход или тот, у которого меньше задержка. Когда недоступна вся группа, параметр <code>on_fail</code> задаёт, остановить ли трафик или пропустить его напрямую.</p>
+  <a href="https://github.com/splify2/steer/blob/main/docs/spec-v2.md">Правила и группы выходов <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+</section>
+<section id="xsteer">
+  <h2>Какую роль играет xsteer</h2>
+  <p>xsteer — собственный протокол и сеть нод Steer. В настройках ядра такой маршрут обозначается как <code>kind: xsteer</code>. На него можно направить трафик одного сервиса по тем же правилам, что и на другие выходы.</p>
+  <p>Если у вас есть доступ к сети, узел можно выбрать по имени или доверить выбор ядру. Правила определяют, какие соединения попадут в сеть, а выбор узла определяет их путь внутри неё.</p>
+  <ul class="links">
+  <li><a href="https://github.com/splify2/steer/blob/main/docs/xsteer.md">Настройка xsteer в Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="/extensions/">Плагины и протоколы <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li><a href="/docs/">Вся документация <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+</ul>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a aria-current="page" href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

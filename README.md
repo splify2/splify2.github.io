@@ -1,25 +1,44 @@
-# splify2.github.io
+# Сайт Steer
 
-Сайт организации [splify2](https://github.com/splify2): главная страница (`index.html`, `assets/`),
-раздел документации `/docs`, собранный из markdown репозиториев проектов, и страница выпусков
-`/releases` из [splify2/releases](https://github.com/splify2/releases).
+[Чат поддержки](https://t.me/ssplify) · [GitHub Issues](https://github.com/splify2/splify2.github.io/issues) · [Поддержать проект](https://pay.cloudtips.ru/p/fb925110)
 
-- `build.py` — сборка документации: список страниц (`NAV`), источники — `репозиторий:путь` или
-  `site:content/…`, шаблон — `templates/doc.html`, индекс поиска — `docs/search.json`.
-- `build.py` — и выпуски: `releases/index.html` из `version.json` и `changelogs/` клона
-  splify2/releases (шаблон — `templates/releases.html`) и `releases/version.json` — его копия байт в
-  байт: один из адресов, с которых version.json читают установщик и роутеры.
-- `build.py` — и дизайн-система: Andromeda, та же, что у пульта splify2, берётся из клона splify2
-  (`SRC/splify2/ui/andromeda`, другой путь — переменной `ANDROMEDA`) и кладётся в `assets/andromeda/`:
-  `styles.css`, `tokens/*.css`, `assets/fonts/` (Onest и JetBrains Mono с лицензиями OFL). Без неё
-  сборка падает. Стили сайта (`assets/*.css`) — на её токенах `--an-*`; тёмная тема — `data-theme="dark"`
-  и класс `dark` на `<html>` (`assets/theme.js`: выбор человека или тема системы).
-  Стекло — как в пульте: подложка `.an-backdrop` на всю длину страницы, шапка, подвал, разделы и
-  оглавление документации — `.an-glass-chrome`, карточки, статья и выпуски — `.an-glass`.
-- `content/` — свои страницы: обзор, быстрый старт, как это работает.
-- `tools/frame.html` — рамка для скриншотов панели (`assets/img/framed/`, рендер headless-браузером).
-- `.github/workflows/pages.yml` — сборка и публикация: при пуше, раз в сутки, при новом выпуске
-  (раз в час сверяет version.json сайта и splify2/releases; сразу — по `repository_dispatch` с типом
-  `releases`) и вручную.
+В этом репозитории находится [сайт Steer](https://splify2.github.io/) организации [splify2](https://github.com/splify2). Steer задаёт маршруты на роутере с OpenWrt, SteerUI даёт доступ к настройкам через LuCI, а SteerUI Mobile предназначен для Android.
 
-Локально: `SRC=/путь/к/каталогу/с/репозиториями python3 build.py && python3 -m http.server`.
+## Локальный запуск
+
+Из корня репозитория запустите любой статический HTTP-сервер. Например, для Python 3 подойдёт команда
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Откройте в браузере `http://127.0.0.1:8000/`. Страницы, стили, сценарий и изображения уже лежат в репозитории. Сборка не требуется.
+
+## Поддержка
+
+- [Telegram](https://t.me/ssplify) для вопросов об установке и настройке.
+- [Ошибки сайта](https://github.com/splify2/splify2.github.io/issues). Приложите адрес страницы, снимок экрана, название браузера и ширину окна.
+- [Ошибки Steer](https://github.com/splify2/steer/issues) и [проблемы с пакетами](https://github.com/splify2/releases/issues).
+- [CloudTips](https://pay.cloudtips.ru/p/fb925110) и [донаты в криптовалюте](support/index.html).
+
+## Как обновить сайт
+
+HTML каждой страницы лежит в своём каталоге. При изменении меню или подвала проверьте все страницы, включая `404.html`. Общие файлы находятся в `assets/site.css`, `assets/site.js` и `assets/icons.svg`. Оглавление и ссылки работают без JavaScript.
+
+- Сверяйте версию на главной, инструкции в `install/` и историю в `releases/` с [выпусками Steer](https://github.com/splify2/steer/releases) и [каталогом пакетов](https://github.com/splify2/releases). Сохраняйте якоря прежних версий.
+- Для пакетов LuCI сверьте имена и суммы с файлами `VERSION` и `SHA256SUMS` в [ветке steerui-dist](https://github.com/splify2/releases/tree/steerui-dist). Формат `.apk` используется и в OpenWrt. Для Android нужна отдельная публикация SteerUI Mobile.
+- В `extensions/` обновляйте список и дату по [подписанному индексу](https://splify2.github.io/plugins/index.json). Путь `/plugins/` обслуживает [отдельный проект](https://github.com/splify2/plugins/tree/gh-pages). Там же лежат подпись и архивы.
+- Сохраняйте переадресации `docs/*/index.html`. В `docs/search.json` поле `p` задаёт путь относительно `/docs/`, поля `t`, `h`, `a`, `x` содержат заголовок документа, заголовок раздела, якорь и текст. Поиск на новой странице фильтрует оглавление прямо в HTML.
+
+## Проверка и публикация
+
+```sh
+python3 tools/check_links.py
+python3 tools/check_links.py --external
+```
+
+Первая команда проверяет локальные пути, якоря, изображения, переадресации и индекс документации. Вторая дополнительно делает HTTP-запросы к внешним адресам страниц. Обе используют стандартную библиотеку Python 3.
+
+[GitHub Actions](.github/workflows/pages.yml) копирует готовые страницы в GitHub Pages при изменении `main`, по расписанию, вручную или по событию `repository_dispatch` типа `releases`. Раз в час задача сравнивает опубликованный каталог с источником.
+
+Роутеры и установщики читают `/releases/version.json`. Обновляйте локальную копию из `main` репозитория релизов без переформатирования. При публикации задача берёт свежий файл из конкретного коммита этой ветки и проверяет его до выгрузки. HTML обновляется вручную. Сохранены `/assets/ru-map.json`, старые адреса изображений и условная публикация `/assets/live.json`, если доступна исходная сводка.

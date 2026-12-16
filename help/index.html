@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помощь и вопросы · Steer</title>
+  <meta name="description" content="Если не удаётся установить пакет или соединение прерывается, проверьте версию Steer и архитектуру роутера. Быстрые вопросы можно задать в чате.">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a aria-current="page" href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap article">
+  <div class="intro">
+    <a href="/">Главная</a>
+    <h1>Помощь и вопросы</h1>
+    <p>Если не удаётся установить пакет или соединение прерывается, проверьте версию Steer и архитектуру роутера. Быстрые вопросы можно задать в чате.</p>
+  </div>
+<div class="actions"><a class="button primary" href="https://t.me/ssplify">Чат в Telegram <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#telegram"/></svg></a><a class="button" href="https://github.com/splify2/steer/issues">GitHub Issues <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#issue"/></svg></a></div>
+<section class="faq">
+  <h2>Установка и обновление</h2>
+    <details>
+    <summary>Почему для Xiaomi BE5000 не находился пакет?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>В релизе 2.1.4 отсутствовала сборка <code>arm_cortex-a7</code>. В <a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.2">выпуске 2.7.2</a> она есть. Сначала сверьте <code>DISTRIB_ARCH</code> в <code>/etc/openwrt_release</code>. Вариант <code>arm_cortex-a7_neon-vfpv4</code> рассчитан на другую конфигурацию.</p>
+    <a href="https://github.com/splify2/steer/issues/34">Обращение № 34 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+    <details>
+    <summary>Что делать при Illegal instruction на Broadcom?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>На некоторых роутерах с BCM5301X старая сборка для Cortex-A9 использовала недоступные процессору инструкции. Если в <code>DISTRIB_ARCH</code> указано <code>arm_cortex-a9</code>, выберите пакет с этим точным именем, без суффиксов NEON или VFP.</p>
+    <a href="https://github.com/splify2/steer/issues/35">Обращение № 35 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+    <details>
+    <summary>Почему плагины помечены как несовместимые?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>В Steer 2.7.1 предупреждение могло временно появиться при обновлении библиотеки QUIC. Для этого случая выпущена версия 2.7.2. После обновления проверьте состояние командой <code>steer plugin list</code>.</p>
+    <a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.2">Изменения в 2.7.2 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+    <details>
+    <summary>Как вернуть недостающий плагин?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>Команда <code>steer plugin list</code> покажет, что установлено. Если нужен, например, VLESS, выполните <code>steer plugin install vless</code>. После удаления плагина для повторной установки может потребоваться интернет.</p>
+    <a href="https://github.com/splify2/steer/blob/main/docs/guide.md">Руководство по установке <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+</section>
+<section class="faq">
+  <h2>Соединение</h2>
+    <details>
+    <summary>Почему долгий запрос обрывался через две минуты?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>Прежние версии Steer могли закрывать TCP-соединение без данных, пока сервер готовил ответ. Для этой ошибки есть исправление в 2.5.1. Если сброс повторяется на новой версии, укажите длительность ожидания и тип подключения.</p>
+    <a href="https://github.com/splify2/steer/issues/46">Обращение № 46 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+    <details>
+    <summary>После обновления OpenWrt перестал работать WARP. Что проверить?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+    <p>При сохранении настроек после <code>sysupgrade</code> могли измениться права на каталог <code>/etc/steer/warp</code>. С версии 2.5.1 плагин восстанавливает права автоматически. Проверьте версию и сообщения <code>warpbox</code> в журнале.</p>
+    <a href="https://github.com/splify2/steer/issues/44">Обращение № 44 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  </details>
+</section>
+<section>
+  <h2>Что приложить к обращению</h2>
+  <p>Укажите модель роутера, версию панели и шаги, после которых возникает проблема. На роутере соберите сведения о системе и только те строки журнала, которые относятся к ошибке.</p>
+  <div class="snippet"><pre><code>cat /etc/openwrt_release
+steer version
+steer diag
+logread | grep -i steer | tail -200</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Перед публикацией удалите ключи, адреса серверов, персональные данные и ссылки подписок.</div></aside>
+  <ul class="links">
+  <li><a href="https://github.com/splify2/steer/issues">Ошибки ядра Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="https://github.com/splify2/releases/issues">Проблемы со скачиванием <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="/support/#contact">Другие контакты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+</ul>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

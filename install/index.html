@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Установка · Steer</title>
+  <meta name="description" content="На роутер с OpenWrt установите ядро Steer и панель SteerUI. Для Android нужен отдельный пакет приложения.">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a aria-current="page" href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap article">
+  <div class="intro">
+    <a href="/">Главная</a>
+    <h1>Установка</h1>
+    <p>На роутер с OpenWrt установите ядро Steer и панель SteerUI. Для Android нужен отдельный пакет приложения.</p>
+  </div>
+<nav class="jump" aria-label="Выбор устройства">
+  <a href="#router"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#router"/></svg> Роутер с OpenWrt</a>
+  <a href="#android"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg> Телефон с Android</a>
+</nav>
+<section id="router">
+  <h2>Роутер с OpenWrt</h2>
+  <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Инструкция для новой установки. Если у вас уже есть панель splify2, см. <a href="/transition/">переход на SteerUI</a>. Для podkop и forkop есть <a href="/docs/#connector">отдельный коннектор</a>.</div></aside>
+  <ol class="steps">
+    <li>
+      <h3>Узнайте архитектуру роутера</h3>
+      <p>Подключитесь к роутеру по SSH от имени <code>root</code> и выполните команду.</p>
+      <div class="snippet"><pre><code>grep -E &#x27;DISTRIB_RELEASE|DISTRIB_ARCH&#x27; /etc/openwrt_release
+command -v apk || command -v opkg</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+      <p>Запишите значение <code>DISTRIB_ARCH</code> целиком. Последняя строка покажет менеджер пакетов. OpenWrt 25.12 использует <code>apk</code>, версии 23.05 и 24.10 — <code>opkg</code>.</p>
+    </li>
+    <li>
+      <h3>Скачайте два файла</h3>
+      <p>Для <code>apk</code> выберите файлы <code>.apk</code>, для <code>opkg</code> — <code>.ipk</code>. Оба пакета должны быть одного формата.</p>
+      <ul class="downloads">
+        <li><a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.2">Ядро Steer <code>2.7.2</code> <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a><p>В разделе Assets найдите <code>steer-core</code> с точным значением вашей архитектуры в имени. Суммы SHA-256 есть в <a href="/releases/version.json">каталоге версий</a>.</p></li>
+        <li><a href="https://github.com/splify2/releases/tree/steerui-dist">Панель SteerUI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a><p>Файл <code>luci-app-steer</code> общий для всех архитектур. Сверьте номер с <code>VERSION</code>, а контрольную сумму с <code>SHA256SUMS</code> в той же ветке.</p></li>
+      </ul>
+      <p>Передайте оба файла на роутер в каталог <code>/tmp</code>, например через SCP. Убедитесь, что роутер может загрузить зависимости из репозиториев OpenWrt.</p>
+    </li>
+    <li id="packages">
+      <h3>Установите пакеты на роутере</h3>
+      <p>Перейдите в каталог с файлами и выполните только команду для вашего менеджера. В примере указана версия панели <code>0.1.0-r43</code>. Если номер в <code>VERSION</code> изменился, подставьте имя скачанного файла.</p>
+      <div class="snippet"><pre><code>cd /tmp</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+      <div class="chooser" hidden>
+        <label for="arch">Архитектура из DISTRIB_ARCH</label>
+        <select id="arch">
+          <option value="">Выберите архитектуру</option>
+          <option>aarch64_cortex-a53</option><option>aarch64_cortex-a72</option><option>aarch64_cortex-a73</option><option>aarch64_generic</option><option>arm_cortex-a7</option><option>arm_cortex-a7_neon-vfpv4</option><option>arm_cortex-a9</option><option>arm_cortex-a9_neon</option><option>arm_cortex-a9_vfpv3-d16</option><option>mips_24kc</option><option>mipsel_24kc</option><option>x86_64</option>
+        </select>
+      </div>
+      <p id="arch-info">Выберите архитектуру, чтобы подставить её вместо <code>ARCH</code> в команды.</p>
+      <noscript><p>Замените <code>ARCH</code> в команде на значение <code>DISTRIB_ARCH</code>.</p></noscript>
+      <div class="package"><b>OpenWrt с apk</b><div class="snippet"><pre><code>apk add --allow-untrusted ./steer-core-2.7.2-1_ARCH.apk ./luci-app-steer-0.1.0-r43.apk</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
+      <div class="package"><b>OpenWrt с opkg</b><div class="snippet"><pre><code>opkg install ./steer-core-2.7.2-1_ARCH.ipk ./luci-app-steer_0.1.0-r43_all.ipk</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
+      <p>Если вашей архитектуры нет среди пакетов, не берите сборку с похожим именем. Уточните совместимость в <a href="https://t.me/ssplify">чате</a>.</p>
+    </li>
+    <li>
+      <h3>Проверьте установку</h3>
+      <div class="snippet"><pre><code>steer version
+steer plugin list</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+      <p>Первая команда покажет версию ядра, вторая — список плагинов. Откройте веб-интерфейс роутера LuCI, выберите <b>Службы → SteerUI</b> и <a href="/steerui/">добавьте первое правило</a>.</p>
+    </li>
+  </ol>
+</section>
+<section id="android">
+  <h2>Телефон с Android</h2>
+  <p>Публичного APK SteerUI Mobile в каталоге релизов пока нет. Установку можно будет продолжить, когда появится пакет для Android.</p>
+  <ol class="steps">
+    <li><h3>Проверьте название релиза</h3><p>На <a href="https://github.com/splify2/releases/releases">странице релизов</a> найдите именно <b>SteerUI Mobile</b> для Android. Файлы <code>steer-core-*.apk</code> и <code>luci-app-steer-*.apk</code> предназначены для OpenWrt.</p></li>
+    <li><h3>Сверьте файл с описанием</h3><p>Когда выйдет релиз для Android, выберите указанный в нём APK и проверьте требования к телефону. Если сомневаетесь, уточните ссылку в <a href="https://t.me/ssplify">чате поддержки</a>.</p></li>
+    <li><h3>Откройте APK на телефоне</h3><p>Следуйте инструкции к выпуску и подсказкам установщика Android. После установки откройте SteerUI Mobile из списка приложений.</p></li>
+  </ol>
+  <a href="/mobile/">О SteerUI Mobile <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

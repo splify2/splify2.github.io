@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация · Steer</title>
+  <meta name="description" content="Выберите тему или найдите её по названию. Ссылки с диагональной стрелкой ведут в публичные репозитории на GitHub.">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap article wide">
+  <div class="intro">
+    <a href="/">Главная</a>
+    <h1>Документация</h1>
+    <p>Выберите тему или найдите её по названию. Ссылки с диагональной стрелкой ведут в публичные репозитории на GitHub.</p>
+  </div>
+<label class="filter" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><input type="search" aria-label="Поиск по оглавлению" placeholder="Поиск по оглавлению"></label>
+<p class="empty" role="status" hidden>Ничего не найдено. Попробуйте другое название или <a href="/help/">откройте помощь</a>.</p>
+<div class="guide">
+<section id="start"><h2>Начало работы</h2>
+<ul class="links">
+  <li data-terms="SteerUI, Android, программы для роутера"><a href="/#shots">Обзор Steer и интерфейсов <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="OpenWrt apk opkg IPK SteerUI Mobile Android"><a href="/install/">Установка на роутер и телефон <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="принцип работы VPN устройства"><a href="/steer/">Порядок правил и выбор маршрута <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="LuCI создание правила"><a href="/steerui/">Работа с панелью SteerUI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="мобильное приложение телефон"><a href="/mobile/">SteerUI Mobile для Android <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="помощь вопросы WARP"><a href="/help/">Ошибки установки и диагностика <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+</ul></section>
+<section id="core"><h2>Ядро Steer</h2>
+<ul class="links">
+  <li data-terms="руководство по настройке"><a href="https://github.com/splify2/steer/blob/main/docs/guide.md">Установка, плагины и команды <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="YAML JSON DNS группы выходов"><a href="https://github.com/splify2/steer/blob/main/docs/spec-v2.md">Формат правил и настроек v2 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="сокет ctl"><a href="https://github.com/splify2/steer/blob/main/docs/ctl.md">Управление и события <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="архитектура"><a href="https://github.com/splify2/steer/blob/main/docs/architecture.md">Устройство ядра <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="архив"><a href="https://github.com/splify2/steer/blob/main/docs/contract-v1.md">Прежний формат настроек v1 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="сервер и хаб"><a href="https://github.com/splify2/steer/blob/main/server/README.md">Серверные компоненты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="диагностика"><a href="https://github.com/splify2/steer/blob/main/docs/errors.md">Ошибки ядра <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+<section id="protocols"><h2>Подключения</h2>
+<ul class="links">
+  <li data-terms="импорт awg"><a href="https://github.com/splify2/steer/blob/main/docs/amnezia.md">WireGuard и AmneziaWG <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="vless"><a href="https://github.com/splify2/steer/blob/main/docs/vless.md">VLESS и Reality <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="quic"><a href="https://github.com/splify2/steer/blob/main/docs/hysteria2.md">hysteria2 <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="прокси"><a href="https://github.com/splify2/steer/blob/main/docs/proxy.md">Trojan, Shadowsocks, SOCKS, HTTP и VMess <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="warpbox"><a href="https://github.com/splify2/steer/blob/main/docs/warp.md">Cloudflare WARP <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="сеть нод протокол"><a href="https://github.com/splify2/steer/blob/main/docs/xsteer.md">Настройка xsteer в Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+<section id="network"><h2>Сеть xsteer</h2>
+<ul class="links">
+  <li data-terms="сеть нод xsteer"><a href="https://github.com/splify2/xsteer">Документация протокола <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="сервер xsteer"><a href="https://github.com/splify2/xsteer/blob/main/docs/deploy.md">Развёртывание хаба <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="устройство xsteer"><a href="https://github.com/splify2/xsteer/blob/main/docs/detect.md">Особенности протокола <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="xsteer"><a href="https://github.com/splify2/xsteer/blob/main/docs/windows.md">Клиент для Windows <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+<section id="plugins"><h2>Плагины и разработка</h2>
+<ul class="links">
+  <li data-terms="индекс"><a href="/extensions/">Каталог плагинов <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="разработка плагина"><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md">Первые шаги с plugin-sdk <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="manifest"><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/manifest.md">Манифест плагина <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="архив"><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/s2p.md">Формат пакета .s2p <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+<section id="connector"><h2>podkop и forkop</h2>
+<ul class="links">
+  <li data-terms="steer-box-connector sing-box"><a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md">Руководство по коннектору <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="пакеты"><a href="https://github.com/splify2/steer-box-connector/releases">Выпуски коннектора <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+<section id="legacy"><h2>Переход с splify2</h2>
+<ul class="links">
+  <li data-terms="сроки закрытия"><a href="/transition/">Что известно о переходе <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+  <li data-terms="архив"><a href="https://github.com/splify2/splify2/blob/main/docs/guide.md">Руководство по прежней панели <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="архив"><a href="https://github.com/splify2/splify2/blob/main/docs/rpcd-api.md">API rpcd прежней панели <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li data-terms="архив"><a href="https://github.com/splify2/splify2-lists">Прежний каталог списков <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+</ul></section>
+
+</div>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

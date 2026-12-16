@@ -1,13 +1,5 @@
 name: pages
 
-# Сайт: главная (index.html, assets/), документация, собранная из markdown репозиториев проектов, и
-# выпуски из splify2/releases (build.py). Стили и шрифты — дизайн-система Andromeda из splify2/andromeda (ui/andromeda)
-# (build.py кладёт её в assets/andromeda/). Пересборка — при изменении сайта, раз в сутки
-# (документация живёт в проектах), при новом выпуске и вручную.
-#
-# Новый выпуск: раз в час сверяется version.json сайта с version.json в splify2/releases; разошлись —
-# сайт пересобирается (секрет для этого не нужен). repository_dispatch с типом releases пересобирает
-# сразу — его может прислать publish.py токеном с доступом к этому репозиторию.
 on:
   push:
     branches: [main]
@@ -23,61 +15,56 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  # Часовой запуск: пересобирать, только если на сайте не тот version.json, что в splify2/releases.
-  check:
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
-      build: ${{ steps.cmp.outputs.build }}
-    steps:
-      - id: cmp
-        run: |
-          if [ "${{ github.event_name }}" != schedule ] || [ "${{ github.event.schedule }}" != '47 * * * *' ]; then
-            echo build=true >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          src=$(git ls-remote https://github.com/splify2/releases.git refs/heads/main | cut -f1)
-          curl -fsSL "https://raw.githubusercontent.com/splify2/releases/$src/version.json" -o new.json || { echo build=true >> "$GITHUB_OUTPUT"; exit 0; }
-          if curl -fsSL "https://splify2.github.io/releases/version.json?$src" -o cur.json && cmp -s new.json cur.json; then
-            echo build=false >> "$GITHUB_OUTPUT"
-          else
-            echo build=true >> "$GITHUB_OUTPUT"
-          fi
-  build:
-    needs: check
-    if: needs.check.outputs.build == 'true'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: true
+      unchanged: ${{ steps.catalog.outputs.unchanged }}
     steps:
       - uses: actions/checkout@v4
-      - name: Репозитории проектов и выпуски
+      # Установщики используют этот адрес как зеркало. При ошибке не заменяем
+      # уже опубликованный каталог устаревшей копией из дерева сайта.
+      - name: Сверить каталог релизов
+        id: catalog
         run: |
-          for r in splify2 andromeda steer steer-box-connector xsteer splify2-lists releases; do
-            git clone --depth 1 "https://github.com/splify2/$r.git" "src/$r"
-          done
-      - name: Документация и выпуски
+          rev=$(git ls-remote --exit-code https://github.com/splify2/releases.git refs/heads/main | cut -f1)
+          test -n "$rev"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/splify2/releases/$rev/version.json" -o releases/version.json
+          jq -e '.schema == 1 and (.products.steer.stable | length > 0)' releases/version.json
+          if [ "${{ github.event.schedule }}" = '47 * * * *' ] &&
+             curl -fsSL "https://splify2.github.io/releases/version.json?$rev" -o before.json &&
+             cmp -s before.json releases/version.json; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Скопировать статические файлы
+        if: steps.catalog.outputs.unchanged != 'true'
         run: |
-          pip install markdown pygments
-          SRC=src python3 build.py
-      - name: Сайт
-        run: |
-          mkdir -p _site
-          cp -r index.html assets docs releases .nojekyll _site/
-          # Снимок счётчика живых роутеров — на случай, когда сводка недоступна из браузера.
-          curl -fsS -m 20 https://dns.yo1nk.app/api/public -o _site/assets/live.json || rm -f _site/assets/live.json
+          mkdir _site
+          cp -R index.html 404.html .nojekyll assets docs extensions help install mobile releases steer steerui support transition _site/
+          # Необязательная сводка для прежних клиентов. На странице нет счётчика.
+          if curl -fsSL --max-time 20 https://dns.yo1nk.app/api/public -o stats.json &&
+             jq -e '.updated and .routers != null' stats.json; then
+            cp stats.json _site/assets/live.json
+          fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.catalog.outputs.unchanged != 'true'
         with:
           path: _site
-  deploy:
-    needs: build
+          include-hidden-files: true
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.unchanged != 'true'
     runs-on: ubuntu-latest
-    concurrency:
-      group: pages-deploy
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
+        id: deployment

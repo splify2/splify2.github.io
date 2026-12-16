@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>История версий · Steer</title>
+  <meta name="description" content="Изменения в стабильных версиях Steer. На странице каждого выпуска есть полный список изменений и файлы для роутера.">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a href="/docs/">Документация</a>
+      <a aria-current="page" href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap article wide">
+  <div class="intro">
+    <a href="/">Главная</a>
+    <h1>История версий</h1>
+    <p>Изменения в стабильных версиях Steer. На странице каждого выпуска есть полный список изменений и файлы для роутера.</p>
+  </div>
+<div class="actions"><a class="button primary" href="https://github.com/splify2/steer/releases">Релизы Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a><a class="button" href="https://github.com/splify2/releases/tree/steerui-dist">Пакеты SteerUI <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+<section id="steer" class="history">
+  <h2>Ядро Steer</h2>
+  <article id="steer-2.7.2">
+    <div><code>2.7.2</code><time datetime="2026-12-16">16 декабря 2026</time></div>
+    <div><h3>Совместимость плагинов</h3><p>После обновления с 2.7.1 ядро снова загружает плагины прежних сборок. Менеджер один раз обновляет общую сетевую библиотеку net1 до 1.18.0.</p><a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.2">Описание и пакеты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+  </article>
+  <article id="steer-2.7.1">
+    <div><code>2.7.1</code><time datetime="2026-12-16">16 декабря 2026</time></div>
+    <div><h3>Выбор пути в xsteer</h3><p>Единичный скачок задержки больше не вызывает серию предупреждений о перегрузке. В состоянии соединения видна причина последней смены пути.</p><a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.1">Описание и пакеты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+  </article>
+  <article id="steer-2.7.0">
+    <div><code>2.7.0</code><time datetime="2026-12-15">15 декабря 2026</time></div>
+    <div><h3>WireGuard и AmneziaWG</h3><p>Туннели могут работать через TUN, если в Linux нет подходящего модуля. В Steer появился импорт профилей из файлов wg-quick и ссылок vpn://.</p><a href="https://github.com/splify2/releases/releases/tag/steer-v2.7.0">Описание и пакеты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+  </article>
+  <article id="steer-2.6.0">
+    <div><code>2.6.0</code><time datetime="2026-12-15">15 декабря 2026</time></div>
+    <div><h3>Возобновление работы после паузы</h3><p>Steer проверяет простаивавшие соединения VLESS перед отправкой данных. Если оператор уже закрыл соединение, клиент создаёт новое.</p><a href="https://github.com/splify2/releases/releases/tag/steer-v2.6.0">Описание и пакеты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+  </article>
+  <article id="steer-2.5.1">
+    <div><code>2.5.1</code><time datetime="2026-12-15">15 декабря 2026</time></div>
+    <div><h3>Долгие запросы и WARP</h3><p>Исправлены обрывы TCP после двух минут ожидания. После обновления OpenWrt плагин WARP восстанавливает права доступа к каталогу с настройками.</p><a href="https://github.com/splify2/releases/releases/tag/steer-v2.5.1">Описание и пакеты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+  </article>
+
+</section>
+<section class="archive">
+  <h2>Архив выпусков</h2>
+  <p>Ранее опубликованные пакеты из <a href="/releases/version.json">каталога версий</a>. Текущие версии компонентов xsteer смотрите в <a href="https://github.com/splify2/xsteer/releases">репозитории протокола</a>.</p>
+  <h3>Steer</h3>
+<div class="versions"><a id="steer-2.5.0" href="https://github.com/splify2/releases/releases/tag/steer-v2.5.0"><code>2.5.0</code></a>
+<a id="steer-2.4.10" href="https://github.com/splify2/releases/releases/tag/steer-v2.4.10"><code>2.4.10</code></a>
+<a id="steer-2.4.9" href="https://github.com/splify2/releases/releases/tag/steer-v2.4.9"><code>2.4.9</code></a>
+<a id="steer-2.4.8" href="https://github.com/splify2/releases/releases/tag/steer-v2.4.8"><code>2.4.8</code></a>
+<a id="steer-2.4.7" href="https://github.com/splify2/releases/releases/tag/steer-v2.4.7"><code>2.4.7</code></a>
+</div>
+<h3 id="splify2">Прежняя панель splify2</h3>
+<div class="versions"><a id="splify2-26.11.7" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.7"><code>26.11.7</code></a>
+<a id="splify2-26.11.6" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.6"><code>26.11.6</code></a>
+<a id="splify2-26.11.5" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.5"><code>26.11.5</code></a>
+<a id="splify2-26.11.4" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.4"><code>26.11.4</code></a>
+<a id="splify2-26.11.2" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.2"><code>26.11.2</code></a>
+<a id="splify2-26.11.1" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.1"><code>26.11.1</code></a>
+<a id="splify2-26.11.0" href="https://github.com/splify2/releases/releases/tag/splify2-v26.11.0"><code>26.11.0</code></a>
+<a id="splify2-26.10.4" href="https://github.com/splify2/releases/releases/tag/splify2-v26.10.4"><code>26.10.4</code></a>
+<a id="splify2-26.10.3" href="https://github.com/splify2/releases/releases/tag/splify2-v26.10.3"><code>26.10.3</code></a>
+<a id="splify2-26.10.2" href="https://github.com/splify2/releases/releases/tag/splify2-v26.10.2"><code>26.10.2</code></a>
+</div>
+<h3 id="xsteer">Компоненты xsteer</h3>
+<div class="versions"><a id="xsteer-1.4.3" href="https://github.com/splify2/releases/releases/tag/xsteer-v1.4.3"><code>1.4.3</code></a>
+<a id="xsteer-1.4.2" href="https://github.com/splify2/releases/releases/tag/xsteer-v1.4.2"><code>1.4.2</code></a>
+<a id="xsteer-1.4.1" href="https://github.com/splify2/releases/releases/tag/xsteer-v1.4.1"><code>1.4.1</code></a>
+</div>
+<h3 id="steer-box-connector">Коннектор для podkop и forkop</h3>
+<div class="versions"><a id="steer-box-connector-2.0.5" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.5"><code>2.0.5</code></a>
+<a id="steer-box-connector-2.0.4" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.4"><code>2.0.4</code></a>
+<a id="steer-box-connector-2.0.3" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.3"><code>2.0.3</code></a>
+<a id="steer-box-connector-2.0.2" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.2"><code>2.0.2</code></a>
+<a id="steer-box-connector-2.0.1" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.1"><code>2.0.1</code></a>
+<a id="steer-box-connector-2.0.0" href="https://github.com/splify2/releases/releases/tag/steer-box-connector-v2.0.0"><code>2.0.0</code></a>
+</div>
+<h3 id="andromeda">Andromeda</h3>
+<div class="versions"><a id="andromeda-26.11.3" href="https://github.com/splify2/releases/releases/tag/andromeda-v26.11.3"><code>26.11.3</code></a>
+<a id="andromeda-26.11.2" href="https://github.com/splify2/releases/releases/tag/andromeda-v26.11.2"><code>26.11.2</code></a>
+<a id="andromeda-26.11.1" href="https://github.com/splify2/releases/releases/tag/andromeda-v26.11.1"><code>26.11.1</code></a>
+<a id="andromeda-26.11.0" href="https://github.com/splify2/releases/releases/tag/andromeda-v26.11.0"><code>26.11.0</code></a>
+</div>
+<h3 id="splify2-desktop">Прежнее приложение для компьютера</h3>
+<div class="versions"><a id="splify2-desktop-0.1.23" href="https://github.com/splify2/releases/releases/tag/splify2-desktop-v0.1.23"><code>0.1.23</code></a>
+<a id="splify2-desktop-0.1.22" href="https://github.com/splify2/releases/releases/tag/splify2-desktop-v0.1.22"><code>0.1.22</code></a>
+</div>
+
+  <ul class="links">
+  <li><a href="https://github.com/splify2/releases/releases">Все выпуски организации <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="/transition/">Что меняется для пользователей прежней панели <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
+</ul>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>
