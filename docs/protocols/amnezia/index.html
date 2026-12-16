@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AmneziaVPN, AmneziaWG и WireGuard · Steer</title>
+  <meta name="description" content="Для импорта на роутер экспортируйте из AmneziaVPN клиентскую конфигурацию. Steer принимает ссылку `vpn://` или один файл wg-quick для WireGuard или AmneziaWG. Для ключа подписки се">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/" aria-current="page">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Подключения</p>
+  <h1>AmneziaVPN, AmneziaWG и WireGuard</h1>
+<p>Для импорта на роутер экспортируйте из AmneziaVPN клиентскую конфигурацию. Steer принимает ссылку <code>vpn://</code> или один файл wg-quick для WireGuard или AmneziaWG. Для ключа подписки сервиса Amnezia нужен экспорт готового профиля из приложения.</p>
+<h2 id="импорт-на-роутере"><a class="anchor" href="#импорт-на-роутере" aria-hidden="true">#</a>Импорт на роутере</h2>
+<p>Скопируйте профиль в <code>/tmp/connection.txt</code> с правами <code>0600</code>. Передавайте содержимое через stdin, чтобы ключи не попали в список процессов или историю команд.</p>
+<div class="snippet"><pre><code data-lang="sh">steer amnezia-import &lt; /tmp/connection.txt
+mkdir -p -m 700 /etc/steer/awg/imported
+steer amnezia-import /etc/steer/awg/imported &lt; /tmp/connection.txt</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Первая команда показывает типы выходов. Последняя проверяет все контейнеры, сохраняет файлы и печатает фрагмент <a href="/docs/steer/spec-v2/">конфигурации v2</a> в JSON. Скопируйте нужные выходы в <code>outputs</code>. Импорт сам не применяет настройки. Пример для одного профиля AmneziaWG.</p>
+<div class="snippet"><pre><code data-lang="json">{&quot;outputs&quot;:{&quot;amnezia-1&quot;:{&quot;kind&quot;:&quot;awg&quot;,&quot;conf&quot;:&quot;/etc/steer/awg/imported/amnezia-1.conf&quot;}}}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>В каталоге должны быть свободны имена <code>amnezia-1.conf</code>, <code>amnezia-2.sub</code> и т. д. Номер соответствует порядку полученных выходов. Файлы создаются с режимом 0600. При ошибке записи Steer удаляет уже созданные этим вызовом файлы. Храните их как приватные ключи. Для нового импорта выберите другой каталог. Не передавайте содержимое профилей в журналы LuCI или Android.</p>
+<div class="table"><table><thead><tr><th>Экспорт</th><th>Выход</th><th>Содержимое файла</th></tr></thead><tbody><tr><td>AmneziaWG, AmneziaWG 2, WireGuard</td><td><code>kind: awg</code>, поле <code>conf</code></td><td><code>.conf</code> с адресами, ключами и настройками туннеля</td></tr><tr><td>Xray с VLESS</td><td><code>kind: tunnel</code>, <code>protocol: vless</code>, поле <code>subscription</code></td><td>Один исходящий узел Xray JSON, включая параметры Reality и транспорта</td></tr><tr><td>Shadowsocks, в том числе SSXray</td><td><code>kind: tunnel</code>, <code>protocol: shadowsocks</code>, поле <code>subscription</code></td><td>Одна строка <code>ss://</code></td></tr></tbody></table></div>
+<p>Проверьте плагины командой <code>steer plugin list</code>. Для WireGuard и AmneziaWG нужен <code>awg</code>, для VLESS — <code>vless</code>, для Shadowsocks — <code>proxy</code>. Ограничения транспортов и шифров задают те же плагины, которые читают другие подписки. Правила Xray, локальные слушатели и настройки администрирования сервера не переносятся. Контейнеры OpenVPN, Cloak, IKEv2 и других неподдерживаемых протоколов дают отказ для всей ссылки.</p>
+<p>Ключ подписки сервиса Amnezia содержит данные доступа к шлюзу. В нём нет клиентского профиля. Steer распознаёт <code>api_config</code> или <code>auth_data.api_key</code> без контейнеров, не обращается к сервису, не сохраняет ключ и просит экспортировать конфиг AmneziaWG в приложении Amnezia.</p>
+<p>Ссылка кодирует JSON как qCompress (четыре байта длины в сетевом порядке и поток zlib) в base64url. Проверяются размер, конец потока и Adler-32. Вход и распакованное тело ограничены 1 МиБ каждый, один <code>.conf</code> — 256 КиБ, число выходов — 32. Вложенный <code>last_config</code> может содержать клиентские поля или <code>config</code>. Поддерживается и непосредственный JSON Xray с <code>outbounds</code>.</p>
+<h2 id="выход-steer"><a class="anchor" href="#выход-steer" aria-hidden="true">#</a>Выход Steer</h2>
+<p>Для примера создайте <code>/etc/steer/lists/custom/selected.dom</code> с доменами по одному на строку. Укажите своё LAN-устройство и путь к профилю. Если конфигурация уже есть, добавьте только нужные элементы в <code>lists</code>, <code>outputs</code> и <code>rules</code>.</p>
+<div class="snippet"><pre><code data-lang="yaml">version: 2
+lan: { devices: [br-lan] }
+lists:
+  selected: { domains_file: lists/custom/selected.dom }
+outputs:
+  home:
+    kind: awg
+    conf: /etc/steer/awg/imported/amnezia-1.conf
+    userspace: auto
+    on_fail: drop
+rules:
+  - { name: selected, to: [selected], out: home }</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Сохраните конфигурацию и выполните <code>steer apply --dry-run</code>. Если проверка прошла, выполните <code>steer apply</code> и <code>steer status</code>. Каталоги <code>awg/</code> и <code>lists/custom/</code> входят в <a href="https://github.com/splify2/steer/tree/main/files/lib/upgrade/keep.d/steer">список для sysupgrade <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<div class="table"><table><thead><tr><th><code>userspace</code></th><th>Поведение</th></tr></thead><tbody><tr><td><code>auto</code> (по умолчанию)</td><td>На Linux Steer ищет подходящее семейство netlink. Для обычного профиля подходит и WireGuard. При отсутствии модуля или слишком старой версии AmneziaWG включается TUN. На Android всегда TUN.</td></tr><tr><td><code>required</code></td><td>Всегда использовать пакетный туннель.</td></tr><tr><td><code>off</code></td><td>Требовать модуль Linux. На Android это значение отвергается при разборе.</td></tr></tbody></table></div>
+<p>На OpenWrt для TUN нужны доступ к <code>/dev/net/tun</code>, права на настройку сети и драйвер TUN (обычно <code>kmod-tun</code>). Подходит штатная служба Steer с супервизором и сторожем. Сам по себе разовый <code>apply</code> не держит процесс туннеля. Помощник <code>awg-userspace</code> создаёт устройство, задаёт адреса и MTU, метит внешние сокеты и сообщает демону о готовности устройства. После этого трафик по правилам может вызвать первое рукопожатие. При повторных неудачах со всеми пирами с маршрутами помощник сообщает об отказе, а сторож применяет <code>on_fail</code>. При восстановлении приходит новое событие готовности. В режиме <code>over</code> внешний адрес выбирается только из IPv4.</p>
+<p>Минимальная сборка <code>base</code> без wolfSSL содержит импорт и управление модулями ядра. Пакетный туннель есть в полной сборке роутера, в Android и в net1. Управляемые плагином warpbox устройства подбора WARP по-прежнему используют модуль ядра. В статусе у TUN видны реализация и наличие устройства. Счётчики пиров из netlink доступны у ядерного пути.</p>
+<h3 id="формат-и-ограничения"><a class="anchor" href="#формат-и-ограничения" aria-hidden="true">#</a>Формат и ограничения</h3>
+<ul><li>Файл содержит <code>[Interface]</code> и до восьми секций <code>[Peer]</code>. Для передачи задайте <code>Address</code>, <code>PrivateKey</code>, а для пира — <code>PublicKey</code>, <code>AllowedIPs</code> и <code>Endpoint</code>. IPv6 у внешней точки пишется в квадратных скобках. Поддерживаются <code>ListenPort</code>, <code>PresharedKey</code>, IPv4 и IPv6 внутри туннеля. Пир выбирается по самому длинному совпавшему префиксу назначения. На приёме так же проверяется источник расшифрованного пакета.</li><li>MTU по умолчанию 1420. При большом <code>S4</code> уменьшите MTU с учётом внешнего IP, UDP, 32 байт WireGuard и префикса. Минимум в профиле 1280. Внутренние пакеты сверх MTU отбрасываются. До установления сеанса в очереди до 32 пакетов на пира.</li><li><code>PersistentKeepalive</code> по умолчанию выключен. Для активного сеанса остаются одноразовые таймеры WireGuard, включая подтверждение входящих данных, повтор рукопожатия и удаление ключей. В покое цикл спит в poll. Новый адрес пира принимается после проверки подлинности и защиты от повтора.</li><li>AmneziaWG поддерживает <code>Jc</code>, <code>Jmin</code>, <code>Jmax</code>, <code>S1</code>…<code>S4</code>, <code>H1</code>…<code>H4</code> (число или включительный диапазон), <code>I1</code>…<code>I5</code>. Специальные пакеты CPS отправляются перед случайными пакетами и запросом рукопожатия. Теги — <code>&lt;b 0xaaff&gt;</code>, <code>&lt;r N&gt;</code>, <code>&lt;rd N&gt;</code>, <code>&lt;rc N&gt;</code>, <code>&lt;t&gt;</code>, <code>&lt;d&gt;</code>, <code>&lt;ds&gt;</code>, <code>&lt;dz N&gt;</code>. При разных границах <code>Jmax</code> исключается. В userspace действует предел 1024 случайных пакета и 1 МиБ на их суммарный размер.</li><li>Для ненулевого <code>HeaderProtectionKey</code> каждый префикс S должен быть не короче 12 байт. Поддерживаются <code>ContentPaddingAddition</code>, <code>RandomTrailers</code>, <code>DisableCookies</code>, <code>RekeyAfterTime</code>, <code>RekeyTimeout</code>, <code>RejectAfterTime</code>, <code>KeepaliveTimeout</code>, <code>MaxHandshakeAttempts</code> и диапазон <code>PersistentKeepalive</code>. У пира <code>RelayKey</code> задаётся в base64, <code>RelayPath</code> — до 64 байт в hex. Принимающая сторона должна разрешить хвосты. Смешивание отключённого <code>AdvancedSecurity</code> у отдельного пира с общими параметрами обфускации требует ядерной реализации.</li><li>DNS остаётся за резолвером Steer или приложением. <code>Table</code>, <code>FwMark</code>, <code>SaveConfig</code> и скрипты wg-quick не применяются. При импорте эти директивы и комментарии удаляются.</li></ul>
+<h2 id="вход-из-android"><a class="anchor" href="#вход-из-android" aria-hidden="true">#</a>Вход из Android</h2>
+<p>Для JNI доступны <a href="https://github.com/splify2/steer/blob/main/src/lib/amnezia.h">amnezia.h <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> и <a href="https://github.com/splify2/steer/blob/main/src/proto/awg/awgfd.h">awgfd.h <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. <code>amnezia_import</code> получает буфер и длину в байтах. Успех — 0. В <code>result.output[i]</code> лежат <code>kind</code>, <code>protocol</code> (для awg — NULL), <code>text</code> и <code>len</code>. Вызов не пишет файлы и не открывает сокеты. После использования вызовите <code>amnezia_free(&amp;result)</code>. Входной буфер остаётся у приложения.</p>
+<p>Приложение создаёт TUN через VpnService.Builder, задаёт адреса, маршруты, MTU и DNS. Для выбора адресов и MTU доступен общий разбор <code>awg_conf_parse</code> из <a href="https://github.com/splify2/steer/blob/main/src/kinds/awg.h">awg.h <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. После него нужны <code>awg_secrets_wipe</code> и <code>awg_conf_free</code>. На рабочем потоке вызывается блокирующая функция.</p>
+<div class="snippet"><pre><code data-lang="c">struct awg_fd_options opts = {
+    .tun = tun_fd, .stop = stop_fd, .network = network_fd,
+    .arg = service, .protect = protect_udp, .state = tunnel_state
+};
+int rc = awg_run_fd(&amp;opts, output-&gt;text, output-&gt;len);</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ul><li><code>tun</code> — неблокирующий пакетный fd без PI. Любое событие на <code>stop</code> завершает цикл. Оба дескриптора закрывает приложение после возврата.</li><li><code>protect_udp</code> вызывает <code>VpnService.protect(fd)</code> до bind и возвращает <strong>0 при успехе</strong>. Отказ прерывает запуск. Если весь процесс уже исключён из VPN, колбэк можно опустить. Имена внешних точек разрешаются системным <code>getaddrinfo</code> при запуске и смене сети. Для них требуется рабочий DNS внешней сети.</li><li>При смене сети запишите байт в трубу или единицу в eventfd. Положительный <code>network</code> обозначает читающий неблокирующий fd. Значение −1 отключает уведомления. Цикл создаст новые UDP-сокеты и снова вызовет защиту.</li><li><code>state(arg, mtu)</code> сообщает готовность принимать пакеты. Ноль означает потерю связи. Результат <code>awg_run_fd</code> равен 0 при остановке, 1 при ошибке канала, 2 при ошибке профиля. События и защита выполняются в потоке вызова.</li></ul>
+<h2 id="проверка"><a class="anchor" href="#проверка" aria-hidden="true">#</a>Проверка</h2>
+<div class="snippet"><pre><code data-lang="sh">make amnezia-import-test
+AMNEZIAWG_GO=../amneziawg-go make awg-userspace-memory
+AMNEZIAWG_GO=../amneziawg-go make awg-userspace-interop</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Стенд использует Go, cgo и wolfSSL проекта. Для готового архива задайте <code>WOLFSSL_LIBRARY</code> с соседним файлом <code>.cflags</code>. В памяти обе стороны по очереди служат инициатором для WireGuard и AWG 2/3. Цель interop дополнительно открывает UDP на loopback и подаёт пакеты через socketpair в <code>awg_run_fd</code>. Права на создание настоящего TUN не нужны.</p>
+  <p class="edit"><a href="https://github.com/splify2/steer/blob/main/docs/amnezia.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/protocols/hysteria2-options/"><span>Назад</span>Параметры Hysteria2</a><a class="next" href="/docs/protocols/warp/"><span>Далее</span>WARP</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#импорт-на-роутере">Импорт на роутере</a></li><li class="l2"><a href="#выход-steer">Выход Steer</a></li><li class="l3"><a href="#формат-и-ограничения">Формат и ограничения</a></li><li class="l2"><a href="#вход-из-android">Вход из Android</a></li><li class="l2"><a href="#проверка">Проверка</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

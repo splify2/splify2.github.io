@@ -43,6 +43,18 @@ python3 tools/check_links.py --external
 
 Роутеры и установщики читают `/releases/version.json`. Обновляйте локальную копию из `main` репозитория релизов без переформатирования. При публикации задача берёт свежий файл из конкретного коммита этой ветки и проверяет его до выгрузки. HTML обновляется вручную. Сохранены `/assets/ru-map.json` и старые адреса изображений.
 
+## Документация
+
+Раздел `/docs/` собирается скриптом `tools/build_docs.py` из Markdown: страницы сайта лежат в `content/docs/`, остальные берутся из соседних клонов репозиториев splify2. Список страниц и порядок меню задаёт `NAV` в начале скрипта.
+
+```sh
+# клоны steer, xsteer, plugins, plugin-sdk, splify2-lists, steer-box-connector, luci-app-steer рядом с этим репозиторием
+python3 tools/build_docs.py --src ..
+python3 tools/check_links.py
+```
+
+Результат (`docs/**/index.html`, `docs/search.json`) коммитится вместе с исходниками.
+
 ## Лицензия
 
 Код сайта распространяется по лицензии [MIT](LICENSE). Тексты и иллюстрации распространяются по лицензии [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru). Исключение — логотип Steer и QR-коды для поддержки: их можно показывать только без изменений.

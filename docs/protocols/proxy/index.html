@@ -3,15 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://github.com/splify2/steer/blob/main/docs/proxy.md">
-  <link rel="canonical" href="https://github.com/splify2/steer/blob/main/docs/proxy.md">
   <title>Trojan, Shadowsocks, SOCKS, HTTP и VMess · Steer</title>
+  <meta name="description" content="Проверьте `steer plugin status proxy`. Если плагина нет, выполните `steer plugin install proxy`. [Менеджер](guide.md#плагины) установит и библиотеку `net1`.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
 </head>
 <body>
-  <header><a href="/">Steer</a> · <a href="/support/">Поддержать проект</a></header>
-  <p>Документ переехал. <a href="https://github.com/splify2/steer/blob/main/docs/proxy.md">Trojan, Shadowsocks, SOCKS, HTTP и VMess</a></p>
-  <footer>
-    <a href="/docs/">Документация</a> · <a href="/support/">Поддержать проект</a> · <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a> · <a href="https://t.me/ssplify">Чат в Telegram</a> · <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
-  </footer>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/" aria-current="page">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Подключения</p>
+  <h1>Trojan, Shadowsocks, SOCKS, HTTP и VMess</h1>
+<p>Проверьте <code>steer plugin status proxy</code>. Если плагина нет, выполните <code>steer plugin install proxy</code>. <a href="/docs/steer/#плагины">Менеджер</a> установит и библиотеку <code>net1</code>.</p>
+<p>В <a href="/docs/steer/spec-v2/">конфигурации</a> для выхода <code>kind: tunnel</code> выберите один из протоколов <code>trojan</code>, <code>shadowsocks</code>, <code>socks</code>, <code>http</code>, <code>vmess</code> в поле <code>protocol</code>. Клиент использует TUN, для него нужен <code>kmod-tun</code> из зависимостей <code>steer-core</code>.</p>
+<h2 id="что-поддерживается"><a class="anchor" href="#что-поддерживается" aria-hidden="true">#</a>Что поддерживается</h2>
+<div class="table"><table><thead><tr><th>Протокол</th><th>Транспорт и безопасность</th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td><code>trojan</code></td><td>tcp, grpc, xhttp, ws, httpupgrade; tls или reality (как у vless)</td><td>да</td><td>да (в потоке)</td></tr><tr><td><code>shadowsocks</code></td><td>голый tcp (шифрует сам протокол)</td><td>да</td><td>да, кроме 2022</td></tr><tr><td><code>socks</code></td><td>голый tcp</td><td>да</td><td>socks5 (ASSOCIATE), не socks4</td></tr><tr><td><code>http</code></td><td>tcp или tls (CONNECT)</td><td>да</td><td>нет</td></tr><tr><td><code>vmess</code></td><td>tcp, grpc, xhttp, ws, httpupgrade; tls (как у vless)</td><td>да</td><td>да (в потоке)</td></tr></tbody></table></div>
+<ul><li><strong>trojan</strong>: пароль на проводе — <code>SHA-224(пароль)</code> в hex; адрес назначения — SOCKS5. UDP — пакеты <code>[адрес][длина][CRLF][данные]</code> в потоке. Поддержаны те же транспорты и безопасность, что у VLESS (reality в том числе), так как слой транспорта общий.</li><li><strong>shadowsocks</strong>: AEAD-шифры <code>aes-128-gcm</code>, <code>aes-256-gcm</code>, <code>chacha20-ietf-poly1305</code> (ключ из пароля — EVP_BytesToKey на MD5, подключ сессии — HKDF-SHA1); SIP022 <code>2022-blake3-aes-128-gcm</code>, <code>2022-blake3-aes-256-gcm</code>, <code>2022-blake3-chacha20-poly1305</code>, включая многопользовательский <code>iPSK:uPSK</code> (EIH на один уровень реле); <code>none</code>/<code>plain</code> без шифрования. PSK у 2022 — base64 (16 или 32 байта).</li><li><strong>socks</strong>: socks5 с авторизацией имя/пароль и без; socks4 и socks4a. У socks5 работает UDP ASSOCIATE (управляющее TCP-соединение плюс сокет к ретранслятору).</li><li><strong>http</strong>: прокси HTTP CONNECT, по желанию поверх TLS (<code>https://</code>), с базовой авторизацией (<code>user:pass@</code>).</li><li><strong>vmess</strong>: AEAD-заголовок (alterId 0), шифр тела <code>aes-128-gcm</code> или <code>chacha20-poly1305</code> (<code>auto</code> — aes-128-gcm); те же транспорты, что у VLESS.</li></ul>
+<p><strong>ICMP не пересылается</strong>: всё, что не TCP и не UDP, получает ICMP «порт недостижим», как у VLESS.</p>
+<h2 id="что-не-поддерживается-и-почему"><a class="anchor" href="#что-не-поддерживается-и-почему" aria-hidden="true">#</a>Что НЕ поддерживается и почему</h2>
+<ul><li><strong>shadowsocks 2022 UDP</strong>: формат UDP у 2022 иной (сессии, счётчик пакетов, заголовок под AES-ECB и XChaCha для chacha-варианта) и существенно сложнее потокового. TCP у таких узлов работает; UDP такого узла отклоняется с причиной в журнале, датаграммы через него не идут.</li><li><strong>socks4/4a UDP</strong>: socks4 не знает UDP вовсе — датаграммы отклоняются.</li><li><strong>socks4/4a и IPv6</strong>: в socks4 адресов IPv6 нет — поток клиента к адресу IPv6 через такой узел не открывается (у IPv4 всё как прежде); остальные протоколы несут адрес IPv6 клиента в своей форме (socks5, trojan и shadowsocks — ATYP 4, vmess — тип 3, http — <code>CONNECT [адрес]:порт</code>).</li><li><strong>http CONNECT UDP</strong>: у CONNECT нет UDP — датаграммы отклоняются.</li><li><strong>vmess security <code>none</code> и <code>zero</code></strong>: тело без AEAD; podkop и коннектор их не выдают, а без шифра тела у vmess нет и проверки. Такой узел пропускается с причиной.</li><li><strong>vmess alterId ≠ 0</strong>: старый формат заголовка (MD5) снят в самом vmess; поддержан только AEAD (alterId 0).</li><li><strong>shadowsocks <code>?plugin=</code></strong>: обфускаторы ss (v2ray-plugin, obfs) — отдельная связка, которой нет; узел с <code>plugin=</code> пропускается с причиной, а не идёт на сервер, который плагина ждёт.</li></ul>
+<h2 id="форматы-узла-share-ссылки"><a class="anchor" href="#форматы-узла-share-ссылки" aria-hidden="true">#</a>Форматы узла (share-ссылки)</h2>
+<p>Подписка — список share-ссылок по строкам, тот же список в base64. Чужие ссылки считаются (в <code>foreign</code>) и не мешают; узлы наших протоколов, которые клиент не потянет, получают причину пропуска (<code>proxy-nodes</code>, поле <code>skipped_reasons</code>).</p>
+<h3 id="trojan"><a class="anchor" href="#trojan" aria-hidden="true">#</a>trojan</h3>
+<div class="snippet"><pre><code>trojan://пароль@хост:порт?security=tls&amp;sni=&amp;type=&amp;path=&amp;host=&amp;…#имя</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Та же форма и те же параметры транспорта, что у <code>vless://</code> (<a href="/docs/protocols/vless/">docs/vless.md</a>): <code>type</code> (tcp, grpc, xhttp, ws, httpupgrade), <code>security</code> (tls, reality: <code>pbk</code>, <code>sid</code>), <code>sni</code>, <code>fp</code>, <code>path</code>, <code>host</code>, <code>serviceName</code>, <code>authority</code>, <code>mode</code>, <code>extra</code>, <code>alpn</code>, <code>pcs</code>/<code>vcn</code> (проверка сертификата), <code>allowInsecure</code>. Пароль — весь userinfo до <code>@</code>, с процентным кодированием. trojan без TLS не бывает. Узел с <code>allowInsecure</code> пригоден, только если у выхода стоит <code>insecure: true</code>, иначе пропускается с причиной «allowInsecure: включите insecure у выхода явно» — как у VLESS.</p>
+<h3 id="shadowsocks-sip002"><a class="anchor" href="#shadowsocks-sip002" aria-hidden="true">#</a>shadowsocks (SIP002)</h3>
+<div class="snippet"><pre><code>ss://base64url(метод:пароль)@хост:порт#имя
+ss://метод:пароль@хост:порт#имя            (userinfo процентно, без base64)</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Для 2022 пароль — base64 PSK (<code>ss://2022-blake3-aes-128-gcm:&lt;base64-16-байт&gt;@…</code>), многопользовательский — <code>iPSK:uPSK</code> (<code>…:&lt;base64&gt;:&lt;base64&gt;@…</code>). Параметр <code>?plugin=</code> отвергается с причиной.</p>
+<h3 id="socks"><a class="anchor" href="#socks" aria-hidden="true">#</a>socks</h3>
+<div class="snippet"><pre><code>socks5://[user:pass@]хост:порт#имя
+socks://хост:порт          (= socks5)
+socks4://хост:порт#имя
+socks4a://хост:порт#имя</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>У socks4 пароля нет (ссылка с паролем пропускается).</p>
+<h3 id="http"><a class="anchor" href="#http" aria-hidden="true">#</a>http</h3>
+<div class="snippet"><pre><code>http://[user:pass@]хост:порт#имя
+https://[user:pass@]хост:порт?sni=#имя     (CONNECT поверх TLS)</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>У <code>https://</code> — те же параметры проверки сертификата, что у trojan (<code>sni</code>, <code>pcs</code>/<code>vcn</code>, <code>allowInsecure</code>), и то же правило для <code>allowInsecure</code>: узел пригоден только при <code>insecure: true</code> у выхода. Без <code>sni</code> имя берётся из адреса; адрес-IP без <code>sni</code> — пропуск («tls по адресу без sni: нечем сверить»).</p>
+<h3 id="vmess-v2rayn"><a class="anchor" href="#vmess-v2rayn" aria-hidden="true">#</a>vmess (v2rayN)</h3>
+<div class="snippet"><pre><code>vmess://base64(JSON)</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>JSON v2rayN: <code>add</code>, <code>port</code>, <code>id</code>, <code>aid</code> (только 0), <code>scy</code> (auto, aes-128-gcm, chacha20-poly1305), <code>net</code> (tcp, ws, grpc, httpupgrade; <code>h2</code> читается как xhttp), <code>type</code>, <code>host</code>, <code>path</code>, <code>tls</code>, <code>sni</code>, <code>fp</code>, <code>ps</code> (имя). <code>alpn</code> не читается; <code>tls=reality</code> — узел пропускается с причиной (в JSON v2rayN нет ключа Reality). Признака <code>allowInsecure</code> у ссылки vmess ядро не читает: сертификат узла vmess не проверяется только при <code>insecure: true</code> у выхода.</p>
+<h2 id="выход-в-спеке"><a class="anchor" href="#выход-в-спеке" aria-hidden="true">#</a>Выход в спеке</h2>
+<div class="snippet"><pre><code data-lang="yaml">outputs:
+  nl:  { kind: tunnel, protocol: trojan,      subscription: sub/nl, nodes: [0, 2], over: wg0 }
+  ss:  { kind: tunnel, protocol: shadowsocks, subscription: sub/ss }
+  vm:  { kind: tunnel, protocol: vmess,       subscription: sub/vm, insecure: true }</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Ключи те же, что у VLESS: <code>subscription</code>, <code>nodes</code> (номера пригодных узлов; пусто — первый отвечающий), <code>device</code>, <code>over</code>, <code>exclude</code>, <code>only</code> и <code>exclude_name</code> (какие узлы брать: страна по флагу в имени, кусок имени; <a href="/docs/steer/spec-v2/">spec-v2.md</a>), <code>pick</code>, <code>tolerance</code>, <code>active</code>, <code>by</code>, <code>interval</code>, <code>silence</code> (пул узлов: сколько узлов работают сразу, как делятся соединения, как клиент за ними следит — <a href="/docs/steer/spec-v2/">docs/spec-v2.md</a>, «Пул узлов туннеля»). Ключа <code>transport</code> у прокси нет — транспорт берётся из ссылки узла. <code>insecure</code> есть только у протоколов с TLS (trojan, vmess, http) — у ss и socks его нет. Без плагина proxy выход недоступен, <code>apply</code> отказывает словами «нужен плагин proxy — поставить».</p>
+<h2 id="подъём-перебор-узлов-слежка"><a class="anchor" href="#подъём-перебор-узлов-слежка" aria-hidden="true">#</a>Подъём, перебор узлов, слежка</h2>
+<p>Программу туннеля (<code>bin/proxy proxy &lt;выход&gt; --conf &lt;файл&gt;</code> из каталога плагина) поднимает демон. Она читает подписку, берёт кандидатов (<code>nodes</code> либо все пригодные) и проверяет их наперегонки, как VLESS: рукопожатие и запрос через узел к 1.1.1.1:80, срок — 8 секунд на узел. Первый ответивший — узел выхода. Затем поднимается устройство, демону уходит <code>up</code> с именем устройства (маршрут ставит демон), заводится слежка — тем же пулом узлов, что у VLESS (<a href="/docs/protocols/vless/">docs/vless.md</a>, «Узлы выхода: сколько сразу и как за ними следят»): <code>active</code> узлов сразу, проверка каждого раз в <code>interval</code>, обрыв повисших соединений по порогу <code>silence</code>, мёртвый узел — сброс его соединений и замена следующим кандидатом без перезапуска процесса; <code>down</code> демону — когда живых узлов не осталось.</p>
+<p>Исключение — явный <code>nodes: [N]</code>: устройство может принимать трафик до проверки, но это не даёт <code>up</code> или активный узел в статусе. Пока ожидается ответ, файл состояния содержит <code>health_pending: true</code>. <a href="/docs/protocols/vless/">Пакетная проверка</a> различает эту фазу, подтверждённый отказ и восстановление на настоящем SOCKS5.</p>
+<p>Команды: <code>steer proxy-nodes &lt;выход|/файл&gt; [--insecure]</code> — узлы подписки JSON-ом; <code>steer proxy-probe &lt;выход|/файл&gt; [--node N] [--timeout С] [--insecure]</code> — проверка узлов с задержкой и причиной отказа. По файлу номера узлов сквозные по пяти протоколам, у выхода — внутри его протокола (порядок внутри протокола один). <code>--insecure</code> — только с файлом: узлы trojan и https с <code>allowInsecure</code> входят в перечень, как у выхода с <code>insecure: true</code>, и номера совпадают с его номерами; с именем выхода — отказ. У узла печатаются, кроме общих полей, <code>transport</code>, у shadowsocks — <code>method</code> (шифр), у vmess — <code>cipher</code> (шифр тела), у узлов с TLS или Reality — <code>fp</code>, если задан, и <code>&quot;insecure&quot;:true</code> у узла с <code>allowInsecure</code> (<a href="/docs/steer/contract-v1/">contract-v1.md</a>, раздел 6).</p>
+<h2 id="status-и-diag"><a class="anchor" href="#status-и-diag" aria-hidden="true">#</a>status и diag</h2>
+<p>В <code>steer status</code> у выхода — <code>plugin</code> (<code>id</code>, <code>version</code>, <code>state</code>) и объект с именем протокола (<code>trojan</code>, <code>shadowsocks</code>, <code>socks</code>, <code>http</code> или <code>vmess</code>; пока клиент жив): <code>node</code> (первый активный), <code>protocol</code>, <code>up</code>, <code>want</code>, <code>slots</code>, <code>by</code> и <code>active</code> — активные узлы с номерами и именами (при <code>pick: latency</code> — ещё <code>pick</code> и <code>latency</code>), как у объекта <code>vless</code> (<a href="/docs/protocols/vless/">docs/vless.md</a>). <code>steer diag</code> проверяет, что клиент запущен и соединение поднято, и предупреждает, пока активных узлов меньше <code>active</code>.</p>
+<h2 id="ограничения"><a class="anchor" href="#ограничения" aria-hidden="true">#</a>Ограничения</h2>
+<ul><li>Имён клиент не передаёт: сервер видит адрес назначения (IPv4 или IPv6, кроме socks4 — выше).</li><li>Узел может быть по имени, адресу IPv4 или адресу IPv6 (<code>[2001:db8::1]:1080</code> в ссылке; имя только с AAAA тоже годится) — как у VLESS, см. <a href="/docs/protocols/vless/#адрес-узла-имя-ipv4-ipv6">Адрес узла</a>, в том числе правило «с <code>over</code> — только IPv4». Ответ SOCKS5 на UDP ASSOCIATE с адресом IPv6 понимается.</li><li>Телефонная сборка (профиль android) плагина не содержит — как и плагина <code>hysteria2</code>.</li></ul>
+  <p class="edit"><a href="https://github.com/splify2/steer/blob/main/docs/proxy.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/protocols/warp/"><span>Назад</span>WARP</a><a class="next" href="/docs/protocols/xsteer/"><span>Далее</span>xsteer на роутере</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#что-поддерживается">Что поддерживается</a></li><li class="l2"><a href="#что-не-поддерживается-и-почему">Что НЕ поддерживается и почему</a></li><li class="l2"><a href="#форматы-узла-share-ссылки">Форматы узла (share-ссылки)</a></li><li class="l3"><a href="#trojan">trojan</a></li><li class="l3"><a href="#shadowsocks-sip002">shadowsocks (SIP002)</a></li><li class="l3"><a href="#socks">socks</a></li><li class="l3"><a href="#http">http</a></li><li class="l3"><a href="#vmess-v2rayn">vmess (v2rayN)</a></li><li class="l2"><a href="#выход-в-спеке">Выход в спеке</a></li><li class="l2"><a href="#подъём-перебор-узлов-слежка">Подъём, перебор узлов, слежка</a></li><li class="l2"><a href="#status-и-diag">status и diag</a></li><li class="l2"><a href="#ограничения">Ограничения</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
 </body>
 </html>

@@ -3,15 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md">
-  <link rel="canonical" href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md">
-  <title>Руководство по коннектору · Steer</title>
+  <title>steer-box-connector · Steer</title>
+  <meta name="description" content="Коннектор для [podkop](https://github.com/itdoginfo/podkop) и [forkop](https://github.com/ushan0v/forkop) на OpenWrt заменяет пакет `sing-box`. Он переводит конфигурацию панели в п">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
 </head>
 <body>
-  <header><a href="/">Steer</a> · <a href="/support/">Поддержать проект</a></header>
-  <p>Документ переехал. <a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md">Руководство по коннектору</a></p>
-  <footer>
-    <a href="/docs/">Документация</a> · <a href="/support/">Поддержать проект</a> · <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a> · <a href="https://t.me/ssplify">Чат в Telegram</a> · <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
-  </footer>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/" aria-current="page">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Плагины и списки</p>
+  <h1>steer-box-connector</h1>
+<p>Коннектор для <a href="https://github.com/itdoginfo/podkop">podkop <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> и <a href="https://github.com/ushan0v/forkop">forkop <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> на OpenWrt заменяет пакет <code>sing-box</code>. Он переводит конфигурацию панели в правила <a href="https://github.com/splify2/steer">Steer <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<p><a href="https://t.me/ssplify">Чат в Telegram <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://github.com/splify2/steer-box-connector/issues">GitHub Issues <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://pay.cloudtips.ru/p/fb925110">Поддержать проект <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+<h2 id="установка"><a class="anchor" href="#установка" aria-hidden="true">#</a>Установка</h2>
+<p><strong>Коннектор 2.0.5 требует <code>steer-core</code> той же версии и сборки. С ядром Steer 2.7.x этот пакет несовместим.</strong> Если вы используете отдельную службу <code>steer</code>, сначала прочитайте <a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md#перед-установкой">ограничения <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<p>Скачайте <code>steer-box-connector-test-2.0.5.tar.gz</code> из <a href="https://github.com/splify2/steer-box-connector/releases/tag/v2.0.5">релиза 2.0.5 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. Распакуйте архив на роутере и запустите установщик от <code>root</code>.</p>
+<div class="snippet"><pre><code data-lang="sh">tar -xzf steer-box-connector-test-2.0.5.tar.gz
+cd steer-box-connector-test-2.0.5
+sh install.sh</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<h2 id="поддержка"><a class="anchor" href="#поддержка" aria-hidden="true">#</a>Поддержка</h2>
+<p>Задайте вопрос в <a href="https://t.me/ssplify">Telegram <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. В <a href="https://github.com/splify2/steer-box-connector/issues">GitHub Issues <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> укажите версию OpenWrt, архитектуру, название панели и полный вывод <code>sing-box version</code>. Приложите <code>logread -e sing-box | tail -200</code> без ключей и адресов серверов.</p>
+<p><a href="https://pay.cloudtips.ru/p/fb925110">Поддержать проект через CloudTips <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+<h2 id="использование"><a class="anchor" href="#использование" aria-hidden="true">#</a>Использование</h2>
+<ol><li>Выполните <code>sing-box version</code>. Строка <code>Revision</code> должна содержать <code>steer-box-connector</code> и сборку Steer.</li><li>Проверьте состояние в <strong>LuCI → Services → Steer Connector</strong>. Правила меняйте в podkop или forkop.</li><li>После обновления прошивки или панели повторно проверьте версию. Менеджер пакетов может вернуть обычный <code>sing-box</code>.</li></ol>
+<p><strong>Ограничение.</strong> В правилах маршрутизации коннектор пропускает действие <code>reject</code>, включая блокировку QUIC. Проверьте предупреждения в журнале.</p>
+<h2 id="документация"><a class="anchor" href="#документация" aria-hidden="true">#</a>Документация</h2>
+<p><a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md">Возможности и ограничения <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md#как-вернуть-sing-box">Возврат к sing-box <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://github.com/splify2/steer-box-connector/blob/main/bundle/README.txt">Состав комплекта <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://github.com/splify2/steer-box-connector/blob/main/CHANGELOG.md">История версий <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+<h2 id="для-разработчиков"><a class="anchor" href="#для-разработчиков" aria-hidden="true">#</a>Для разработчиков</h2>
+<p><a href="https://github.com/splify2/steer-box-connector/blob/main/docs/guide.md#сборка">Сборка <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> требует Docker и подмодуля <code>steer</code>. В <code>main</code> он указывает на Steer 2.0.0. Для комплекта 2.0.5 нужна ревизия <code>239c289</code>.</p>
+<h2 id="лицензия"><a class="anchor" href="#лицензия" aria-hidden="true">#</a>Лицензия</h2>
+<p><a href="https://github.com/splify2/steer-box-connector/tree/main/LICENSE">GPL-3.0 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+  <p class="edit"><a href="https://github.com/splify2/steer-box-connector/blob/main/README.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/lists/"><span>Назад</span>Списки доменов</a><a class="next" href="/docs/sdk/"><span>Далее</span>SDK плагинов</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#установка">Установка</a></li><li class="l2"><a href="#поддержка">Поддержка</a></li><li class="l2"><a href="#использование">Использование</a></li><li class="l2"><a href="#документация">Документация</a></li><li class="l2"><a href="#для-разработчиков">Для разработчиков</a></li><li class="l2"><a href="#лицензия">Лицензия</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
 </body>
 </html>

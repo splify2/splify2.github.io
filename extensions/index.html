@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Плагины Steer · Steer</title>
   <meta name="description" content="Плагины добавляют поддержку протоколов и общие библиотеки. В пакет ядра уже входят подписанные архивы для вашей архитектуры.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -13,8 +15,8 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
-    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
     <nav id="navigation" aria-label="Основное меню">
       <details class="products">
         <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
@@ -64,16 +66,16 @@
 <section>
   <h2>Проверка и установка</h2>
   <p>Подключитесь к роутеру по SSH и выведите список плагинов. Если нужный плагин уже установлен, повторно добавлять его не нужно.</p>
-  <div class="snippet"><pre><code>steer plugin list</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <div class="snippet"><pre><code>steer plugin list</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
   <p>Для установки укажите идентификатор из каталога. Например, для VLESS выполните команду ниже.</p>
-  <div class="snippet"><pre><code>steer plugin install vless</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <div class="snippet"><pre><code>steer plugin install vless</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
   <p>В локальном пакете может уже быть нужный архив. Если его нет, для загрузки потребуется интернет.</p>
 </section>
 <section>
   <h2>Для разработчиков</h2>
   <p>В plugin-sdk есть описание манифеста, формата архива <code>.s2p</code> и API ядра. Публичный индекс и его подпись хранятся отдельно от этого сайта.</p>
   <ul class="links">
-  <li><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md">Руководство по разработке <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="/docs/sdk/guide/">Руководство по разработке <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
   <li><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/index.md">Формат индекса <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
   <li><a href="https://github.com/splify2/plugins/tree/gh-pages">Индекс, подпись и архивы <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
   <li><a href="https://github.com/splify2/plugins/issues">Сообщить о проблеме с каталогом <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
@@ -82,7 +84,7 @@
 </main>
 <footer>
   <div class="wrap foot">
-    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
     <nav aria-label="Продукты">
       <a href="/steer/">Steer</a>
       <a href="/steerui/">SteerUI</a>

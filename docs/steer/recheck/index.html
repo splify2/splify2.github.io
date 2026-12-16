@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReCheck: обработка выбранного прямого трафика · Steer</title>
+  <meta name="description" content="ReCheck обрабатывает трафик через NFQUEUE. Плагин не входит в `steer-core`. Версия 0.3.5 опубликована в [дополнительном каталоге](https://splify2.github.io/splify2-extended-plugins">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/" aria-current="page">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Steer</p>
+  <h1>ReCheck: обработка выбранного прямого трафика</h1>
+<p>ReCheck обрабатывает трафик через NFQUEUE. Плагин не входит в <code>steer-core</code>. Версия 0.3.5 опубликована в <a href="https://splify2.github.io/splify2-extended-plugins/index.json">дополнительном каталоге</a> и требует <code>steer-api ^1.7</code>. Проверьте <code>steer version --json</code> и наличие сборки для вашей архитектуры.</p>
+<h2 id="установка-и-спека"><a class="anchor" href="#установка-и-спека" aria-hidden="true">#</a>Установка и спека</h2>
+<p>На устройстве нужен <code>libopenssl3</code> с включённым QUIC API OpenSSL 3.2 или новее. Того же имени пакета с OpenSSL 3.0 недостаточно: при установке проверяется загрузка бинарника без открытия очередей. Манифест также требует <code>ca-bundle</code>, <code>kmod-nft-queue</code>, <code>kmod-nfnetlink-queue</code>, <code>kmod-nf-conntrack-netlink</code>. Установите подписанный архив для своей архитектуры через <code>steer plugin install --file …</code> с доверенным ключом. До перехода остановите, отключите и удалите самостоятельный пакет <code>recheck</code>; его procd, UCI, WAN-hotplug и rpcd плагину не нужны. Не устанавливайте старый standalone поверх плагина. Для обратного перехода сначала уберите ссылки на выход из спеки, примените её, удалите плагин и только затем включите самостоятельную службу.</p>
+<div class="snippet"><pre><code data-lang="yaml">version: 2
+lan: {devices: [br-lan]}
+outputs:
+  adaptive:
+    kind: recheck
+    on_fail: direct
+    persist: false
+    cache-limit: 256
+rules:
+  - {name: client-traffic, to: all, out: adaptive}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Это не туннель. Выберите правилами только тот трафик, который должен попасть в обработку. Каждый выход получает отдельные очереди, процесс и состояние. Ключи задаются <strong>прямо в выходе</strong>, не в <code>opts</code> или shell-строке:</p>
+<div class="table"><table><thead><tr><th>Ключ</th><th>Смысл</th></tr></thead><tbody><tr><td><code>interface</code></td><td>Физическое имя L3-устройства Linux (до 15 символов), не имя секции UCI. Не задано — маршрутизация ядра без привязки сокета к устройству.</td></tr><tr><td><code>on_fail</code></td><td><code>direct</code>: без слушателя префиксная очередь пропускает пакеты (<code>bypass</code>); <code>drop</code> (умолчание): очереди префикса без bypass, движок в строгом режиме. <code>zapret</code> отвергается. Очередь наблюдения всегда <code>bypass</code>.</td></tr><tr><td><code>strict</code></td><td><code>true</code> отключает fail-open <strong>при переполнении</strong> префиксной очереди, даже с <code>on_fail: direct</code>. Наличие слушателя и переполнение — разные случаи.</td></tr><tr><td><code>persist</code></td><td><code>false</code> (умолчание): checkpoint в runtime-каталоге выхода; <code>true</code>: <code>&lt;plugin_conf&gt;/&lt;выход&gt;.checkpoint</code>. Это разрешение сохранять обучение, не запись при каждом WAN-событии.</td></tr><tr><td><code>watch-active</code>, <code>probe-resource</code></td><td>Активная проверка зависшего потока выключена по умолчанию. Для неё нужен список из 1–4 HTTPS URL с путём, например <code>[&quot;https://example.org/health&quot;]</code>. Для одной пары host/port допускается один ресурс. Указывайте только ресурс, для которого разрешены повторные GET.</td></tr><tr><td><code>cache-limit</code>, <code>family-limit</code>, <code>predict-limit</code></td><td>Число записей соответствующей таблицы обучения; 0 (умолчание) — без заданного лимита; положительное значение — от 16.</td></tr><tr><td><code>queue-len</code></td><td>Предел длины префиксной очереди, 1…1048576. Если опущен — умолчание движка.</td></tr><tr><td><code>priors</code>, <code>ca</code></td><td>Необязательные пути к начальному снимку опыта и доверенным CA. Абсолютный путь либо путь относительно каталога спеки.</td></tr></tbody></table></div>
+<p>Прежние <code>opts_file</code> и <code>strategy</code> не исполняются. Перенесите настройки в спеку <code>version: 2</code>: например, <code>interface=wan0</code> → <code>interface: wan0</code>, строку <code>strict</code> → <code>strict: true</code>. <code>epoch</code>, <code>path-file</code>, <code>pid-file</code>, номера очередей и путь <code>state</code> руками не задают. <code>steer spec-schema</code> показывает доступные ключи установленного плагина.</p>
+<h2 id="что-проверять-при-эксплуатации"><a class="anchor" href="#что-проверять-при-эксплуатации" aria-hidden="true">#</a>Что проверять при эксплуатации</h2>
+<p><code>steer status</code> → <code>outputs.&lt;имя&gt;</code>: <code>kind</code>, <code>queue</code>, <code>watch_queue</code>, <code>up</code>, <code>plugin.id</code>, <code>plugin.version</code> и при наличии снимка <code>plugin.state.{pid,ready,epoch,interface}</code>. PID относится к движку, <code>interface: &quot;-&quot;</code> означает автоматический маршрут. <code>ready</code> — сообщение движка; <strong><code>up</code></strong> дополнительно проверяет, что обе назначенные очереди зарегистрированы в ядре и их сокетами владеет этот процесс. Это не результат внешней проверки доступности сайта. <code>steer diag</code> отдельно проверяет <code>queue_handler</code> и защиту fw4 от offload. При ошибке загрузчика libssl, занятой очереди или неверном файле CA смотрите журнал помощника. Для счётчиков пакетов помощник включает <code>nf_conntrack_acct</code>; проверяйте на новых соединениях.</p>
+<p>В режиме <code>steerd daemon --supervise</code> сообщения rtnetlink об адресах и default-маршрутах main будят помощник. Он сравнивает маршрут, ifindex и адреса WAN; обновление времени жизни аренды само по себе эпоху не меняет. При смене пути атомарно заменяет runtime-файл <code>&lt;выход&gt;.path</code> и передаёт <code>SIGHUP</code> своему дочернему движку. Новый epoch попадает в статус после подтверждения движка; PID и привязки очередей сохраняются. Отклонённая смена не выдаётся за успешную. При фиксированном <code>interface</code> имя не подменяется другим устройством. Для автоматического переключения устройств оставьте ключ незаданным.</p>
+<p>Для помеченного потока steer устанавливает <code>0x80000000</code> <strong>в ct mark</strong> до fw4 forward. Общий с torrent include при каждом fw4 reload восстанавливает условие <code>ct mark &amp; 0x80000000 == 0</code> в штатном правиле добавления в flowtable. Он не выключает offload для остальных соединений и не переписывает пользовательское правило неизвестного формата. Последнее — повод проверить <code>diag</code> и вручную добавить эквивалентное исключение во все собственные пути offload. Существующие offloaded соединения это не возвращает в slow path. UCI меняется при добавлении/снятии include, но не при каждом reload; текущая активность и WAN-state находятся в RAM.</p>
+<h2 id="контракт-queue_handler-steer-api-17"><a class="anchor" href="#контракт-queue_handler-steer-api-17" aria-hidden="true">#</a>Контракт <code>queue_handler</code> (steer-api 1.7)</h2>
+<p>Обычный nft-шаблон плагина не владеет порядком base hooks относительно conntrack, SNAT и fw4. Поэтому API предоставляет тип <strong>обработчика очередей</strong>, а не загрузку произвольного ruleset и не особый <code>kind</code> ядра. Запись <code>steer.kinds[]</code> объявляет <code>caps: [mark, ctmark]</code> (без <code>device</code>), <code>helper</code>, <code>resources: {queues: 2}</code> и объект <code>queue_handler</code>:</p>
+<div class="snippet"><pre><code data-lang="json">{&quot;original_packets&quot;:12,&quot;reply_packets&quot;:8,&quot;watch_packets&quot;:65,&quot;probe_bit&quot;:&quot;0x1000&quot;,&quot;generated_mask&quot;:&quot;0xe0000000&quot;}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Первые два числа — длины TCP/UDP-префиксов, третье — верхняя граница последующего TCP-наблюдения (после неё только FIN/RST). Основа отбора — поле выхода в <code>ct mark</code>. <code>output.queues[0]</code> и <code>[1]</code> в <code>{conf}</code> — номера префикса и наблюдения. Штатный allocator хранит их по паре <strong>плагин/имя выхода</strong> независимо от его mark-слота; нельзя вычислять второй номер как <code>первый + 1</code>. Плагин получает назначенную метку слота в <code>output.mark</code> для проб. Полное, а не частичное, совпадение <code>generated_mask</code> снимает сгенерированный пакет с conntrack в OUTPUT до defrag; <code>probe_bit</code> выделяет пробу и исключает её из наблюдения. Эти фиксированные маски — часть соглашения с внешним движком: не используйте их для другой цели в собственных правилах или mwan3. В postrouting префикс обрабатывается после SNAT; флаг пропуска системного zapret очищается перед передачей движку.</p>
+<p>Помощник говорит обычный <code>hello</code> по <code>STEER_EVENT_FD</code>, публикует <code>&lt;plugin_state&gt;/&lt;выход&gt;.status.json</code> с <code>pid</code> слушателя и <code>ready</code>, затем событие <code>up</code>. Сигнал <code>SIGUSR1</code> от демона — просьба сверить путь, не команда принудительно создать новый epoch. При остановке помощник завершает и дожидается дочернего процесса. Если помощник убит, Linux завершает дочерний движок через <code>Pdeathsig</code>.</p>
+<h2 id="сборка-и-проверки"><a class="anchor" href="#сборка-и-проверки" aria-hidden="true">#</a>Сборка и проверки</h2>
+<div class="snippet"><pre><code data-lang="sh"># В дереве steer: Docker/zig, Go 1.18+, инструмент s2p; без OpenWrt SDK.
+STEER_ARCH=x86_64 S2P=/путь/к/plugin-sdk/bin/s2p \
+  RECHECK_SRC=/путь/к/исходникам/recheck sh build.sh
+# Без S2P_KEY частный архив и семя подписаны одним тестовым ключом.
+/путь/к/plugin-sdk/bin/s2p verify out-private/recheck-0.2.1-x86_64.s2p \
+  --pub build/s2p-testkey/test.pub
+make -j5 all test
+(cd tools/recheck-helper &amp;&amp; go test ./...)</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p><code>RECHECK_SRC</code> — явно выбранное приватное дерево (читается без изменений); без него этап пропускается. Для распространяемого пакета передайте свой <code>S2P_KEY</code>. Поддержанные цели этого рецепта — <code>x86_64</code> и <code>aarch64_cortex-a53</code>. В контейнере используются заголовки и разделяемые библиотеки OpenSSL целевой архитектуры из подписанного Alpine-репозитория; компиляция требует QUIC API. Go-адаптер (GPL) и <code>steer-dpi-live</code> — два исполняемых файла; лицензии и NOTICE находятся в архиве. Промежуточный результат — <code>build/libs/&lt;арх&gt;/plugins/recheck/bin</code>, готовый — <code>out-private/recheck-&lt;версия ReCheck&gt;-&lt;арх&gt;.s2p</code>. Каталог намеренно находится <strong>вне</strong> <code>out/</code>: скрипт сборки публичного индекса обходит <code>out/</code> рекурсивно. Не копируйте туда частный архив.</p>
+<h2 id="команды-панели"><a class="anchor" href="#команды-панели" aria-hidden="true">#</a>Команды панели</h2>
+<p><code>steer recheck-info &lt;выход&gt;</code> (также команда ctl <code>recheck-info &lt;выход&gt;</code>) возвращает один JSON в stdout, код 0. Пример:</p>
+<div class="snippet"><pre><code data-lang="json">{
+  &quot;output&quot;: &quot;adaptive&quot;, &quot;pid&quot;: 1234, &quot;ready&quot;: true, &quot;epoch&quot;: 42, &quot;interface&quot;: &quot;-&quot;,
+  &quot;counters&quot;: {&quot;prefix_packets&quot;: 100, &quot;watch_packets&quot;: 20, &quot;verdicts&quot;: 120, &quot;probes&quot;: 2},
+  &quot;counters_at&quot;: 1800000360,
+  &quot;saved_at&quot;: 1800000000,
+  &quot;sites&quot;: [
+    {
+      &quot;target&quot;: &quot;rr.googlevideo.com&quot;, &quot;proto&quot;: &quot;QUIC&quot;, &quot;addresses&quot;: 1,
+      &quot;recipe&quot;: &quot;Ложный QUIC&quot;, &quot;state&quot;: &quot;trial&quot;, &quot;until&quot;: 1800086400,
+      &quot;stage&quot;: &quot;unfit_test&quot;, &quot;variant&quot;: 1,
+      &quot;recipe_id&quot;: 101, &quot;recipe_name&quot;: &quot;Ложный QUIC Google ×1&quot;,
+      &quot;active_until&quot;: 1800000300, &quot;retained_until&quot;: 1800086400,
+      &quot;saved_probe&quot;: {
+        &quot;recipe_id&quot;: 107, &quot;recipe_name&quot;: &quot;Ложный QUIC default ×2&quot;, &quot;variant&quot;: 1,
+        &quot;stage&quot;: &quot;unfit_test&quot;, &quot;reason&quot;: 2,
+        &quot;reason_text&quot;: &quot;Непригодный тест: прямой путь и рецепт дали одинаковый непоказательный ответ&quot;,
+        &quot;http_status&quot;: 403, &quot;body_bytes&quot;: 0, &quot;evidence_until&quot;: 1800086400
+      },
+      &quot;live_probe&quot;: {
+        &quot;at&quot;: 1800000355, &quot;recipe_id&quot;: 106, &quot;recipe_name&quot;: &quot;Ложный QUIC Google ×2&quot;,
+        &quot;variant&quot;: 2, &quot;stage&quot;: &quot;none&quot;, &quot;reason&quot;: 7, &quot;reason_text&quot;: &quot;Таймаут&quot;,
+        &quot;http_status&quot;: 0, &quot;body_bytes&quot;: 0
+      }
+    }
+  ],
+  &quot;events&quot;: [
+    {
+      &quot;at&quot;: 1800000355, &quot;target&quot;: &quot;rr.googlevideo.com&quot;, &quot;kind&quot;: &quot;probe-evidence&quot;, &quot;text&quot;: &quot;Таймаут&quot;,
+      &quot;probe&quot;: {
+        &quot;proto&quot;: &quot;QUIC&quot;, &quot;variant&quot;: 2, &quot;epoch&quot;: 42, &quot;recipe_id&quot;: 106,
+        &quot;recipe_name&quot;: &quot;Ложный QUIC Google ×2&quot;, &quot;stage&quot;: &quot;none&quot;,
+        &quot;reason&quot;: 7, &quot;reason_text&quot;: &quot;Таймаут&quot;, &quot;http_status&quot;: 0, &quot;body_bytes&quot;: 0
+      }
+    }
+  ]
+}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ul><li><code>presets</code> — состояние фонового подбора (<code>running</code>, <code>phase</code>) и результаты по наборам хостов. В ReCheck 0.3.4 для TCP это <code>sites</code>, <code>cdn</code> и <code>youtube</code>; для QUIC — <code>quic.sites</code> и <code>quic.youtube</code> (<code>quic: null</code>, если QUIC-пробы отключены).</li><li>Начиная с ReCheck 0.3.5, <code>unresolved</code> — число имён без настоящего DNS-адреса («не удалось узнать адрес»). Они не входят ни в <code>hosts</code> (число хостов с адресом), ни в <code>dead</code> (хосты с адресом, не открывшиеся ни напрямую, ни с обходом). Для 0.3.4 без <code>unresolved</code> поле <code>hosts</code> по-прежнему означает размер всего набора.</li><li><code>direct</code> — число прямых успехов. Счёт <code>ok/total</code> показывает, сколько хостов открыл выбранный рецепт (<code>name</code>) из тех, которым помог хотя бы один рецепт. Вывод «обход не нужен» даёт только <code>no_bypass: true</code>, а не счёт <code>0/0</code>. У TCP/CDN <code>freeze_checked</code> указывает, проводилась ли проверка на зависание передачи; отсутствие поля отличается от <code>false</code>. В ответе ReCheck 0.3.3 нет <code>cdn</code> и новых полей: остаются <code>name</code>, <code>ok</code>, <code>total</code>, <code>at</code>.</li><li><code>counters</code> накопительные за жизнь движка: пакеты каждой очереди, вердикты обеих очередей, успешно начатые активные пробы (включая контрольные). <code>counters_at</code> — когда адаптер получил ответ движка. Это не счётчики <code>nft</code> для пакетов, прошедших без слушателя.</li><li><code>sites</code> — <strong>сохранённый снимок</strong> DPI7/DPI8/DPI9 на <code>saved_at</code>, а не текущее состояние движка или новая запись на флеш. До первого сохранения или без читаемого снимка: <code>sites: []</code>, <code>saved_at: null</code>. Возвращаются до 64 групп текущей эпохи по имени и протоколу (<code>TCP</code>, <code>QUIC</code>, <code>UDP</code>). Отсутствие строки не означает блокировку. Без имени DNS показывается «Без имени», а не IP.</li><li>Поля <code>target</code>, <code>proto</code>, <code>addresses</code>, <code>recipe</code>, <code>state</code> (<code>confirmed</code>, <code>trial</code>, <code>none</code>) и <code>until</code> сохранены. <code>until</code> — старый групповой максимум по аренде и хранению; по нему нельзя судить об активном применении. <code>recipe_id</code> и <code>recipe_name</code> относятся к сохранённому победителю, а если его нет — к пробе представительной строки. <code>active_until</code> (аренда) и <code>retained_until</code> (хранение записи) относятся к одной представительной строке: сначала выбирается подтверждённый победитель, затем пробный, затем запись без победителя; при равном ранге предпочтение у более новой сохранённой пробы.</li><li><code>stage</code> описывает доказательство представительной строки: <code>confirmed</code>, <code>provisional</code>, <code>handshake_only</code> («рукопожатие прошло, передача не проверена»), <code>unfit_test</code> («непригодный тест») или <code>none</code>. Даже <code>confirmed</code> не означает, что аренда ещё действует. <code>variant</code>: <code>0</code> — TCP, <code>1</code>/<code>2</code> — QUIC v1/v2, <code>3</code> — STUN, <code>4</code> — Discord discovery.</li><li><code>saved_probe</code> — новейший ещё хранимый результат DPI9 для группы, <code>live_probe</code> — последняя полученная проба из ограниченной памяти адаптера (до 64 групп), с Unix-временем получения <code>at</code>. Каждая из проб может относиться к другому адресу, варианту или рецепту, чем представительная строка. Они не меняют сохранённую аренду и стадию. <code>null</code> — наблюдения нет: в частности, DPI7/DPI8 его не сохраняют. Время попытки не восстанавливается из <code>saved_at</code> или <code>evidence_until</code> (срок хранения результата). Все времена — секунды Unix; нулевой срок означает отсутствие срока в записи.</li><li>В пробе <code>recipe_id: 0</code> означает прямую проверку, <code>http_status: 0</code> — нет итогового HTTP-статуса, <code>body_bytes</code> — число байтов тела, учтённых пробой, а не объём пользовательского трафика. <code>reason</code> — код движка, <code>reason_text</code> — его пояснение; <code>stage</code> здесь описывает только доказательство этой пробы, а не выбор рецепта.</li><li><code>events</code> — до 32 событий stdout <strong>этого</strong> дочернего движка, новые первыми. <code>kind</code>: <code>direct</code>, <code>blocked</code>, <code>search</code>, <code>trial</code>, <code>confirmed</code>, <code>probe-evidence</code>. Последний вид содержит <code>probe</code> с результатом текущей эпохи и доступен даже до появления строки в checkpoint. Текст и названия рецептов берутся из словаря; строки журнала, IP, URL ресурсов, ключи и исходный checkpoint не выдаются.</li><li><code>steer recheck-forget &lt;выход&gt;</code> (также через ctl) отвечает <code>{&quot;ok&quot;:true}</code> с кодом 0 после подтверждения от движка. Очищает обучение, локальную историю панели и checkpoint этого выхода (включая прежнее расположение при переключении <code>persist</code>). PID, очереди, эпоха и накопительные счётчики сохраняются. Новые соединения могут сразу начать новое обучение.</li><li>Если нет работающего выхода ReCheck с таким именем, обе команды возвращают <code>{&quot;ok&quot;:false,&quot;code&quot;:&quot;not_running&quot;,&quot;message&quot;:&quot;Выход ReCheck не запущен&quot;}</code> в stdout и код 1. <code>busy</code> при незавершённой миграции, <code>forget_failed</code> при ошибке удаления и <code>unavailable</code> при сбое обмена — та же форма отказа, не подтверждение очистки.</li><li>Если за 5 секунд движок не завершил ответ, панель возвращает <code>unavailable</code> с указанием на таймаут. Адаптер закрывает канал и завершает зависший движок. Супервизор заново запускает помощника с новым каналом. Запоздалый ответ не попадёт в следующую команду. После таймаута <code>recheck-forget</code> результат очистки неизвестен, команда автоматически не повторяется.</li></ul>
+<p>Отдельный owner-only Unix-сокет находится в <code>plugin_state</code> конкретного помощника. Для счётчиков и сброса он обращается к своему дочернему процессу через унаследованный дескриптор, а не посылает сигналы PID из файла. <code>ubus recheck</code> не нужен. При <code>STEER_RELEASE=1</code> локальный ключ не подставляется: нужен явный <code>S2P_KEY</code>, а для индекса семени — <code>S2P_KEY_INDEX</code>.</p>
+<h3 id="dns-для-фонового-подбора"><a class="anchor" href="#dns-для-фонового-подбора" aria-hidden="true">#</a>DNS для фонового подбора</h3>
+<p><code>steer resolve [--json] [--timeout MS] [--spec ФАЙЛ] [--state-dir КАТАЛОГ] ИМЯ…</code> принимает от 1 до 128 имён. Запросы A и AAAA идут в <code>dns.upstream</code> (либо в явно заданный <code>dns.other</code>, если нет <code>dns.upstream</code>), с теми же транспортом, группой, <code>ips</code>, bootstrap и меткой выхода, что у dnsd. Доменные каналы и системный резолвер не используются. Адреса из <code>198.18.0.0/15</code> и <code>fdfe:dcba:9876::/96</code> отбрасываются.</p>
+<p>Общий срок сетевых запросов — 30 с по умолчанию (<code>--timeout</code>: 100–60000 мс). По умолчанию выводится <code>ИМЯ&lt;TAB&gt;IP</code> на каждый адрес; <code>--json</code> выводит строку вида <code>{&quot;results&quot;:[{&quot;name&quot;:&quot;example.org&quot;,&quot;addresses&quot;:[&quot;192.0.2.8&quot;]}],&quot;unresolved&quot;:0}</code>. Код возврата <code>0</code> — у всех имён есть адрес, <code>1</code> — часть или все не разрешились либо произошёл сбой, <code>2</code> — неверные аргументы или спека. При частичном результате доступные адреса не теряются.</p>
+<p>ReCheck вызывает команду в фоновом подпроцессе, со спекой и каталогом состояния запустившего его steer. При ошибке он не переключается на DNS провайдера.</p>
+  <p class="edit"><a href="https://github.com/splify2/steer/blob/main/docs/recheck.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/steer/errors/"><span>Назад</span>Коды ошибок</a><a class="next" href="/docs/steer/ctl/"><span>Далее</span>Управляющий сокет</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#установка-и-спека">Установка и спека</a></li><li class="l2"><a href="#что-проверять-при-эксплуатации">Что проверять при эксплуатации</a></li><li class="l2"><a href="#контракт-queue_handler-steer-api-17">Контракт queue_handler (steer-api 1.7)</a></li><li class="l2"><a href="#сборка-и-проверки">Сборка и проверки</a></li><li class="l2"><a href="#команды-панели">Команды панели</a></li><li class="l3"><a href="#dns-для-фонового-подбора">DNS для фонового подбора</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

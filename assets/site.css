@@ -404,3 +404,11 @@ ul,ol { list-style: none; padding: 0 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
 }
+.brand .mark { color: inherit }
+/* На узком экране шапка остаётся в одну строку: «Поддержать» сворачивается в значок. */
+@media (max-width: 400px) {
+  .support { width: 40px; height: 40px; margin-right: 0; justify-content: center; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface) }
+  .support > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+}
+/* Кнопки, которым нужен JS, скрыты без него. Класс .js ставится в <head>, поэтому макет не прыгает. */
+html:not(.js) .burger, html:not(.js) .copy { display: none }

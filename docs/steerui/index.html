@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SteerUI · Steer</title>
+  <meta name="description" content="SteerUI — веб-интерфейс Steer в LuCI на роутере с OpenWrt. В нём настраиваются правила маршрутизации, подключения VPN, DNS, устройства и плагины Steer. Ядро Steer ставится отдельны">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/" aria-current="page">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · SteerUI</p>
+  <h1>SteerUI</h1>
+<p>SteerUI — веб-интерфейс Steer в LuCI на роутере с OpenWrt. В нём настраиваются правила маршрутизации, подключения VPN, DNS, устройства и плагины Steer. Ядро Steer ставится отдельным пакетом.</p>
+<p><a href="https://t.me/ssplify">Чат в Telegram <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://github.com/splify2/steer/issues">GitHub Issues <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> · <a href="#поддержать-проект">Криптовалюта</a></p>
+<img loading="lazy" src="/assets/img/shots/rules-light.png" width="860" height="658" alt="Раздел «Правила и VPN» в SteerUI">
+<h2 id="что-умеет"><a class="anchor" href="#что-умеет" aria-hidden="true">#</a>Что умеет</h2>
+<ul><li>Правила для всей сети, отдельных устройств и сервисов: что открывать напрямую, что через VPN. Порядок правил виден, первое совпавшее срабатывает.</li><li>Подключения: VLESS, Hysteria2, WireGuard, AmneziaWG (включая ссылки AmneziaVPN <code>vpn://</code>), proxy, WARP, xsteer.</li><li>DNS: серверы, связки «имя → адрес», журнал.</li><li>Устройства сети и их правила.</li><li>ReCheck: проверка доступности сервисов напрямую и через VPN.</li><li>Плагины Steer: установка и обновление из каталога.</li><li>Все изменения копятся как черновик и применяются одной кнопкой «Сохранить и применить».</li></ul>
+<h2 id="требования"><a class="anchor" href="#требования" aria-hidden="true">#</a>Требования</h2>
+<ul><li>OpenWrt 23.05 или 24.10 (<code>opkg</code>), 25.12 (<code>apk</code>).</li><li>Ядро Steer 2.7.x. На более старых ядрах часть функций скрыта, см. <a href="/docs/steerui/guide/#версии-ядра">руководство</a>.</li><li>Пакеты <code>luci-base</code>, <code>rpcd</code>, <code>rpcd-mod-ucode</code>, <code>ucode</code>, <code>firewall4</code> и остальные зависимости из <code>ci/package.conf</code> ставятся из репозиториев OpenWrt автоматически.</li></ul>
+<h2 id="установка"><a class="anchor" href="#установка" aria-hidden="true">#</a>Установка</h2>
+<ol><li>Установите ядро Steer по <a href="https://splify2.github.io/install/">инструкции на сайте</a>.</li><li>Скачайте пакет SteerUI из ветки <a href="https://github.com/splify2/releases/tree/steerui-dist"><code>steerui-dist</code> <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> репозитория <code>releases</code>: <code>.apk</code> для OpenWrt 25.12, <code>.ipk</code> для 23.05 и 24.10. Пакет общий для всех архитектур. Номер версии — в файле <code>VERSION</code>, контрольные суммы — в <code>SHA256SUMS</code>.</li><li>Скопируйте файл в <code>/tmp</code> на роутере и установите:</li></ol>
+<div class="snippet"><pre><code data-lang="sh"># OpenWrt 25.12
+apk add --allow-untrusted /tmp/luci-app-steer-0.1.0-r43.apk</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<div class="snippet"><pre><code data-lang="sh"># OpenWrt 24.10 или 23.05
+opkg install /tmp/luci-app-steer_0.1.0-r43_all.ipk</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ol start="4"><li>Перечитайте rpcd и сбросьте кэш меню LuCI:</li></ol>
+<div class="snippet"><pre><code data-lang="sh">/etc/init.d/rpcd reload
+rm -f /tmp/luci-indexcache.*</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ol start="5"><li>Откройте LuCI → «Службы» → «SteerUI».</li></ol>
+<p>Обновление — та же установка поверх. <code>apk</code> не переустанавливает тот же номер версии, поэтому берите пакет с новым номером. Удаление: <code>apk del luci-app-steer</code> или <code>opkg remove luci-app-steer</code>.</p>
+<p>Если на роутере стоит панель splify2, SteerUI работает только на чтение. Порядок перехода — на <a href="https://splify2.github.io/transition/">сайте</a>.</p>
+<h2 id="документация"><a class="anchor" href="#документация" aria-hidden="true">#</a>Документация</h2>
+<ul><li><a href="/docs/steerui/guide/">Руководство по разделам</a>: AmneziaWG и WireGuard, связки DNS, xsteer.</li><li><a href="https://github.com/splify2/luci-app-steer/blob/main/docs/rpc-v2.md">Контракт RPC v2 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>: объект <code>steer-ui</code> в ubus, права доступа, форматы.</li><li><a href="https://github.com/splify2/luci-app-steer/blob/main/docs/rpc.md">Контракт RPC v1 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> для старых ядер.</li><li><a href="https://github.com/splify2/luci-app-steer/blob/main/tests/qemu/README.md">Стендовые проверки в QEMU <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</li><li><a href="https://splify2.github.io/docs/">Документация Steer</a>.</li></ul>
+<h2 id="как-устроено"><a class="anchor" href="#как-устроено" aria-hidden="true">#</a>Как устроено</h2>
+<p>Фронтенд — приложение Preact в <code>ui/</code>, собирается в статические файлы <code>htdocs/</code>. Бэкенд — скрипт ucode для rpcd, публикует объект <code>steer-ui</code> (<code>root/usr/share/rpcd/ucode/</code>). Бэкенд вызывает команды ядра <code>steer</code> и не меняет конфигурацию netifd. Для AWG и устройств плагинов пакет держит собственную <a href="https://github.com/splify2/luci-app-steer/blob/main/docs/rpc-v2.md#зона-fw4">зону fw4 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<h2 id="сборка"><a class="anchor" href="#сборка" aria-hidden="true">#</a>Сборка</h2>
+<p>Linux, Node ≥ 22.12, npm, GNU tar/gzip; при сборке не от root — <code>fakeroot</code>. IPK (<code>all</code>, OpenWrt 23.05/24.10) собирает штатный OpenWrt <code>ipkg-build</code>, APK (<code>noarch</code>, 25.12) — <code>apk mkpkg</code> из apk-tools v3. Оба формата используют одно дерево файлов. <code>ipkg-build</code> один раз загружается в <code>build/</code> с проверкой SHA-256. На Linux x86_64 при отсутствии <code>apk</code> сборка так же кэширует статическую Alpine-версию; для своей версии задайте <code>APK=/путь/к/apk</code>.</p>
+<div class="snippet"><pre><code data-lang="sh">ci/build-package.sh all                 # или ipk / apk; то же: make packages
+. ci/package.conf
+ci/test-package.sh build/packages/*-r&quot;${STEER_RELEASE}&quot;_all.ipk build/packages/*-r&quot;${STEER_RELEASE}&quot;.apk</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>С <code>STEER_UI_DIST</code> можно передать абсолютный путь к уже собранному <code>ui/dist</code>. Пакеты не подписаны, если для APK не передан <code>APK_SIGN_KEY</code>. На роутере Node не требуется; Steer устанавливается отдельно. После установки/удаления перечитайте rpcd (<code>/etc/init.d/rpcd reload</code>) и очистите кэш меню (<code>rm -f /tmp/luci-indexcache.*</code>).</p>
+<h2 id="тесты"><a class="anchor" href="#тесты" aria-hidden="true">#</a>Тесты</h2>
+<div class="snippet"><pre><code data-lang="sh">npm --prefix ui ci &amp;&amp; npm --prefix ui test &amp;&amp; npm --prefix ui run build
+ci/build-ucode.sh /tmp/steer-ui-ucode
+UCODE=/tmp/steer-ui-ucode/prefix/bin/ucode UCODE_CHECK_ENTRY=1 ci/test-ucode.sh
+node tests/bridge.mjs                         # имена и порядок аргументов LuCI</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Для дополнительной проверки импорта на настоящем ядре задайте <code>AMNEZIA_CLI=/путь/к/steerd</code> при запуске <code>ci/test-ucode.sh</code>. В dev-режиме параметр <code>dev.html?core=2.7</code> включает демонстрационные данные нового ядра.</p>
+<p>Стендовые проверки: <a href="https://github.com/splify2/luci-app-steer/blob/main/tests/qemu/README.md">инструкция QEMU <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>, <a href="https://github.com/splify2/luci-app-steer/blob/main/docs/qa/rpc-v2-openwrt.json">протокол ubus OpenWrt 24.10.8 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<h2 id="лицензия"><a class="anchor" href="#лицензия" aria-hidden="true">#</a>Лицензия</h2>
+<p><a href="https://github.com/splify2/luci-app-steer/tree/main/LICENSE">GPL-2.0-only <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. Флаги стран в <code>ui/src/assets/flags</code> — по их <a href="https://github.com/splify2/luci-app-steer/blob/main/ui/src/assets/flags/LICENSE.md">лицензии <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<h2 id="поддержка"><a class="anchor" href="#поддержка" aria-hidden="true">#</a>Поддержка</h2>
+<p>Вопросы задавайте в <a href="https://t.me/ssplify">Telegram <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. В <a href="https://github.com/splify2/steer/issues">issue <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> укажите модель роутера, версию OpenWrt, версию SteerUI, вывод <code>steer version</code> и <code>steer diag</code>. Уберите ключи, адреса серверов и ссылки подписок.</p>
+<h2 id="поддержать-проект"><a class="anchor" href="#поддержать-проект" aria-hidden="true">#</a>Поддержать проект</h2>
+<p>Как поддержать разработку: <a href="https://github.com/splify2/luci-app-steer/tree/main//support">CloudTips, Bitcoin, TON, USDT, Ethereum <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+  <p class="edit"><a href="https://github.com/splify2/luci-app-steer/blob/main/README.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/install/"><span>Назад</span>Установка</a><a class="next" href="/docs/steerui/guide/"><span>Далее</span>Разделы панели</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#что-умеет">Что умеет</a></li><li class="l2"><a href="#требования">Требования</a></li><li class="l2"><a href="#установка">Установка</a></li><li class="l2"><a href="#документация">Документация</a></li><li class="l2"><a href="#как-устроено">Как устроено</a></li><li class="l2"><a href="#сборка">Сборка</a></li><li class="l2"><a href="#тесты">Тесты</a></li><li class="l2"><a href="#лицензия">Лицензия</a></li><li class="l2"><a href="#поддержка">Поддержка</a></li><li class="l2"><a href="#поддержать-проект">Поддержать проект</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

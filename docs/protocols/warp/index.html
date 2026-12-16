@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloudflare WARP (плагин warpbox) · Steer</title>
+  <meta name="description" content="Выход `kind: warp` регистрирует устройства WARP и выбирает доступные точки входа. На роутере проверьте [зависимости](#что-нужно-на-роутере). В этом фрагменте [конфигурации](spec-v2">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/" aria-current="page">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Подключения</p>
+  <h1>Cloudflare WARP (плагин warpbox)</h1>
+<p>Выход <code>kind: warp</code> регистрирует устройства WARP и выбирает доступные точки входа. На роутере проверьте <a href="#что-нужно-на-роутере">зависимости</a>. В этом фрагменте <a href="/docs/steer/spec-v2/">конфигурации</a> список <code>blocked</code> уже объявлен в <code>lists</code>.</p>
+<div class="snippet"><pre><code data-lang="yaml">outputs:
+  cf: { kind: warp }
+rules:
+  - { to: [blocked], out: cf }</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<h2 id="порядок-и-проверка-страны"><a class="anchor" href="#порядок-и-проверка-страны" aria-hidden="true">#</a>Порядок и проверка страны</h2>
+<p>Старая спека <code>cf: {kind: warp}</code> сохраняет один управляемый туннель, прежний подбор кандидатов, оптимизацию и ремонт. Чтобы переставить работающие туннели без смены их устройств, ключей и привязок уже открытых соединений, меняйте <strong>только</strong> <code>member_order</code>:</p>
+<div class="snippet"><pre><code data-lang="yaml">outputs:
+  cf:
+    kind: warp
+    source: managed
+    count: 3
+    pick: order
+    member_order: [2, 1, 3]
+    geo_policy: enforce
+    exclude_countries: [RU]
+    optimization: false
+    repair: {mode: off}
+    on_fail: drop</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Слоты нумеруются от 1; перестановка должна содержать каждый слот ровно один раз. При изменении <code>count</code> исправьте список явно. При <code>pick: latency</code> порядок можно сохранить, но он не определяет выбор. <code>optimization: false</code> запрещает автоматический переезд здорового туннеля на более быструю точку; <code>repair.mode: off</code> отключает ремонт, а не первоначальную настройку, проверку или переключение группы.</p>
+<p>С 2.4.3 <code>countries</code> и <code>exclude_countries</code> проверяют <strong>страну колонии</strong> (<code>colo_country</code>), а не страну IP, которую видят сайты (<code>seen_country</code>). Например, HEL (FI) подходит при <code>exclude_countries: [RU]</code>, даже если сайты видят RU. При равных потерях и RTT известный <code>seen_country</code> вне списка исключений выше; страна выхода не даёт и не отнимает допуск.</p>
+<p>У AWG зарубежная колония предпочтительнее российской и без фильтра. Если подходящей зарубежной точки нет, рабочая российская может поднять новый туннель или заменить мёртвый. В журнале и в <code>warp-status</code> у неё причина <code>ru_colo_fallback</code>. Такой резерв не вытесняет живую точку. Через <code>repair.delay_s</code> плагин снова ищет зарубежную колонию, сохраняя связь до подтверждения замены. Закреплённую точку автоматически не меняет. При <code>countries: [RU]</code> российская колония является обычной целью.</p>
+<p>При стандартной политике <code>candidate_only</code> плагин фильтрует кандидатов и проверяет страну через живой туннель. Если колония запрещена, он ищет подходящую замену. До её подтверждения действующий туннель продолжает работать. Для пустого списка <code>countries</code> сохраняется исключение, позволяющее выбрать российский резерв даже при <code>exclude_countries: [RU]</code>. Список разрешённых стран без RU запрещает такой выбор.</p>
+<p>При <code>geo_policy: enforce</code> исключений из фильтра нет. В частности, <code>exclude_countries: [RU]</code> запрещает и российский резерв. При непустом фильтре для допуска через живой туннель нужны подтверждённый WARP и разрешённая страна колонии по замеру моложе 180 с. Если нет допустимого слота, действует заданный <code>on_fail</code>. Значение <code>direct</code> <strong>намеренно</strong> разрешает прямой путь. Строгого режима по <code>seen_country</code> нет. См. <a href="https://github.com/splify2/steer/blob/main/docs/warp-owner.md">API владельца WARP <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<h2 id="как-устроено"><a class="anchor" href="#как-устроено" aria-hidden="true">#</a>Как устроено</h2>
+<p><code>kind: warp</code> — это группа (<code>pick: latency</code>) из <code>count</code> туннелей <code>cf.1</code>, <code>cf.2</code>, … вида <code>awg</code> (у <code>transport: masque</code> — устройства TUN плагина). По умолчанию туннель один (<code>cf.1</code>): самую быструю точку входа плагин держит у этого же устройства сам (ниже, «Самая быстрая точка»). Устройства, метки, таблицы, здоровье и выбор живого члена у них те же, что у любого выхода <code>awg</code> и любой группы ядра steer: плагин не заводит ни интерфейсов netifd, ни зон и правил фаервола. Группу из выхода <code>kind: warp</code> разворачивает хук <code>expand</code> плагина (<code>warp-expand</code>, <code>src/proto/warp/wbexpand.c</code>) при подготовке спеки, а ядро только применяет развёрнутое; помощник группы — программа плагина: ядро поднимает её само и даёт ей {conf} группы с членами (устройство, файл настройки, метка сокетов каждого). Состояние подбора помощник пишет в файл состояния (<code>status</code> выхода — поле <code>plugin.state</code>), а о переписанном файле члена говорит событием <code>revive</code>.</p>
+<p>Что делает плагин:</p>
+<ol><li><p><strong>Регистрация.</strong> На каждый туннель — своё устройство WARP. Ключ X25519 создаётся на роутере, в API Cloudflare уходит только открытая половина. Сразу после регистрации устройство включается вторым запросом. Плагин перебирает API и реле на путях регистрации. Если они недоступны, перед внешним ключом плагин пробует временный туннель. По умолчанию для него встроен общий загрузочный профиль <a href="https://github.com/StressOzz/Zapret-Manager">Zapret-Manager <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> (StressOzz, Apache-2.0). Чтобы отключить его, задайте <code>&quot;builtin_bootstrap&quot;: false</code> в объекте <code>registration_policy</code> файла <code>conf/warpbox/settings.json</code>. Тогда без своего профиля плагин пропустит этот шаг.</p>
+<p>Свой профиль в <code>/etc/steer/warp/bootstrap.reg</code> имеет приоритет при обоих значениях настройки. Владелец файла — пользователь процесса, права 0600. Формат как у регистрации AWG, по строке <code>priv=…</code>, <code>peer_pub=…</code> и <code>v4=…</code>. Укажите закрытый ключ X25519 и открытый ключ пира в base64 и назначенный IPv4 без префикса. Если файл не читается, повреждён или профиль уже занят слотом либо разведкой, плагин пропустит шаг. Встроенный профиль используется только при отсутствии файла.</p>
+<p>В отдельном сетевом пространстве плагин перебирает три адреса, порты 2408, 500, 4500 и 1701, при поддержке AWG также маски I1. После рукопожатия проверяет доступность API по HTTPS. Через это устройство идут только запросы регистрации и их DNS. Ключ нового слота создаётся локально. Перед его проверкой и при любом отказе плагин снимает временное устройство. Готовый внешний ключ разрешается только для первичной регистрации AWG явной настройкой <code>registration_policy.fallback: allow_external_key</code> в <code>conf/warpbox/settings.json</code>.</p>
+<p>Общий бюджет роутера по умолчанию допускает до 12 новых попыток за 24 часа с интервалом от 120 с. Обычная ротация слота возможна раз в сутки. При HTTP 429 на POST основного API в текущем цикле остаётся реле <code>edge-client-api.vercel.app</code> с тем же ключом и квитанцией. Общая пауза сохраняется даже при успехе реле. При 429 на PATCH продолжается сохранённый шаг после паузы. Неизвестный результат POST не даёт разрешения на новую регистрацию. Регистрация хранится в <code>/etc/steer/warp/&lt;группа&gt;-&lt;n&gt;.reg</code> (права 0600). Новая делается только по необходимости: удалить устройство у Cloudflare нельзя.</p></li><li><p><strong>Подбор точек.</strong> Кандидаты — адреса WARP из пулов 162.159.192/193/195, 188.114.96–99 и нескольких 8.x. Открытые порты (2408, 500, 1701, 4500, а если все закрыты — ещё 50 запасных) ищутся разом на адресах трёх разных пулов; найденное помнится 12 часов. Затем рукопожатие проверяется сразу со всеми кандидатами, по 16 за раз, и ответившие проверяются по одной:</p>
+<ul><li>потери и задержка — 10 эхо-запросов к 1.1.1.1 через туннель; точка, где ответы пошли и оборвались (так туннель рвёт DPI), отбрасывается;</li><li>HTTPS через туннель, колония Cloudflare, страна, которую видят сайты, и то, что WARP включён (<code>warp=on</code> в <code>cdn-cgi/trace</code>);</li><li>город и страна колонии (<code>speed.cloudflare.com/meta</code>).</li></ul>
+<p>Подбор идёт на временных устройствах в отдельном пространстве сети плагина, поэтому туннели, которые сейчас несут трафик, он не трогает. Туннелям группы достаются по возможности разные колонии.</p></li><li><strong>Файл туннеля</strong> <code>/etc/steer/warp/&lt;группа&gt;-&lt;n&gt;.conf</code> (формат awg-quick, 0600). Если в ядре есть AmneziaWG, в файле параметры обфускации и маска первого пакета I1. Без AmneziaWG пишется обычный WireGuard. Записав файл, плагин просит ядро перенастроить туннель.</li><li><p><strong>Отказ и ремонт.</strong> Примерно раз в 30 с сторож проверяет слот. Для AWG отказ означает, что рукопожатия нет, оно старше 300 с или через туннель нет эха от обоих адресов <code>1.1.1.1</code> и <code>8.8.8.8</code>. При ответе первого адреса второй не опрашивается. Отказ сразу выводит слот из выбора. У MASQUE остаются проверки CONNECT и трафика.</p>
+<p>По умолчанию AWG ждёт 300 с непрерывного отказа. Пауза до первой попытки и от начала предыдущей задаётся в секундах, например <code>repair: {mode: legacy, delay_s: 600}</code>. Попытки 1 и 2 меняют точку с прежним ключом. С третьей плагин запрашивает новые ключи и точку. После четвёртой неудачи повторяет ремонт раз в сутки. Регистрационный бюджет и паузы провайдера могут увеличить ожидание. Для проверки нового комплекта даётся около минуты на рукопожатие и эхо, затем проверяется география через сам туннель. При неудаче плагин возвращает и проверяет прежние ключи, точку и маску.</p>
+<p><code>repair: {mode: scheduled, delay_s: 300}</code> требует потребителя и позволяет задать <code>max_attempts</code> от 1 до 4 или запретить автоматическую ротацию через <code>rotate_from: null</code>. Без WAN или пути <code>over</code> попытка откладывается. Для ремонта нужны супервизор и watch. <code>repair.mode: off</code> отключает ремонт, проверки здоровья продолжаются.</p></li></ol>
+<ol start="5"><li><strong>Самая быстрая точка.</strong> При <code>optimization: true</code> и отсутствии pin раз в <code>interval</code> (600 с) плагин посылает три эхо-запроса через туннель. Полный замер кандидатов запускается раз в 6 часов или при ухудшении (из трёх ответов пришёл один либо задержка выросла больше чем на <code>tolerance</code> относительно лучшей на этой точке). При отсутствии ответов живость проверяет сторож. Подбор по фильтру стран работает независимо. Если точка быстрее текущей больше чем на <code>tolerance</code> (50 мс) и не хуже по потерям, переставляет её у того же устройства — без нового интерфейса. Кандидаты и текущая точка меряются одинаково (эхо-запросы и HTTPS через туннель) на временных устройствах в пространстве сети плагина, отдельной регистрацией замера <code>/etc/steer/warp/&lt;группа&gt;-scan.reg</code>: ключ живого туннеля на втором устройстве увёл бы у него сессию. После смены туннель сразу делает рукопожатие с новой точкой. У новой точки бывает другая колония, а у колонии другой адрес выхода, поэтому долгие соединения через туннель при смене обрываются, а новые идут уже через быструю точку. Туннель, который сейчас не работает, сюда не попадает: ему точку меняет сторож.</li></ol>
+<p>Смена туннеля по задержке соединений не рвёт: у группы соединение закреплено за туннелем, на котором началось, и новое идёт на выбранный (как у любой группы <code>order</code>/<code>latency</code>, <a href="/docs/steer/spec-v2/">spec-v2.md</a>). Умер туннель — его соединения обрываются (у другого туннеля другой адрес выхода, сервер их не узнает), и приложения переподключаются через живой.</p>
+<h2 id="masque-transport-masque"><a class="anchor" href="#masque-transport-masque" aria-hidden="true">#</a>MASQUE (<code>transport: masque</code>)</h2>
+<p>Вместо WireGuard — MASQUE, как в нынешнем официальном клиенте Cloudflare. Это QUIC с HTTP/3: IP-пакеты идут датаграммами QUIC внутри запроса CONNECT-IP. Для провайдера это выглядит как обычный HTTP/3 на 443-м порту.</p>
+<ul><li>Регистрация та же. Затем плагин включает у неё MASQUE: создаёт на роутере ключ P-256 и отдаёт в API его открытую половину. Ключ хранится в том же файле регистрации.</li><li>Туннель члена — устройство TUN, которое держит плагин. Клиентский сертификат плагин выпускает сам, ключом регистрации. Ключ сервера сверяется с тем, что API выдал при включении.</li><li>Точку входа выбирает Cloudflare: адрес эникаст, колония — ближайшая по сети. Поэтому плагин подбирает не адрес, а открытый порт. API называет 443, 500, 1701, 4500, 4443, 8443 и 8095. Плагин пробует все разом (рукопожатие, CONNECT и эхо-запрос через туннель) и раздаёт членам разные пары адрес:порт.</li><li>По той же причине <code>countries</code> и <code>exclude_countries</code> у MASQUE колонию не выбирают. Страна видна в <code>status</code>, но сменить её подбором нельзя.</li><li>Сторож, быстрый отказ и замена точки — те же, что у AmneziaWG. Масок I1 у MASQUE нет.</li><li>Самая быстрая точка у MASQUE — пара адрес:порт. При полном замере плагин пробует все пары разом и переводит туннель на пару быстрее текущей больше чем на <code>tolerance</code>. Устройство TUN остаётся тем же, заново устанавливается только соединение QUIC под ним.</li></ul>
+<p><code>steer warp-scan</code> запрашивает диагностику у работающего владельца. Результаты для панели (<code>warp-job</code>) имеют одинаковую типизированную форму для обоих транспортов.</p>
+<h2 id="ключи"><a class="anchor" href="#ключи" aria-hidden="true">#</a>Ключи</h2>
+<div class="table"><table><thead><tr><th>Ключ</th><th>Значение</th><th>Умолчание</th></tr></thead><tbody><tr><td><code>count</code></td><td>сколько туннелей в группе, 1..255. Больше одного — запасные туннели: при отказе группа переключается сразу, без подбора, и колонии разные</td><td>1</td></tr><tr><td><code>transport</code></td><td><code>awg</code> — AmneziaWG/WireGuard; <code>masque</code> — MASQUE (выше)</td><td><code>awg</code></td></tr><tr><td><code>countries</code></td><td>только эти страны колоний, коды из двух букв (<code>[NL, DE]</code>)</td><td>любые</td></tr><tr><td><code>exclude_countries</code></td><td>кроме этих стран колоний (см. исключение для российского запаса выше)</td><td>никаких</td></tr><tr><td><code>pick</code></td><td><code>latency</code> или <code>order</code> — как у группы</td><td><code>latency</code></td></tr><tr><td><code>tolerance</code>, <code>interval</code></td><td>только при <code>pick: latency</code>, как у группы; они же — допуск и период замера самой быстрой точки</td><td>50 мс (как у группы), 600 с</td></tr><tr><td><code>url</code>, <code>idle_timeout</code></td><td>только при <code>pick: latency</code>, как у группы</td><td>как у группы</td></tr><tr><td><code>repair</code></td><td><code>legacy</code>, <code>off</code> или <code>scheduled</code> в поле <code>mode</code>; <code>delay_s</code> от 1 до 10800 с (обязателен в <code>scheduled</code>, в <code>legacy</code> для AWG по умолчанию 300 с)</td><td><code>{mode: legacy}</code></td></tr><tr><td><code>optimization</code></td><td>разрешить смену точки у здорового незакреплённого члена</td><td><code>true</code></td></tr><tr><td><code>on_fail</code></td><td>как у группы</td><td><code>drop</code></td></tr><tr><td><code>over</code></td><td>туннели WARP идут через этот выход</td><td>напрямую</td></tr><tr><td><code>ipv6</code></td><td><code>nat</code> — IPv6 клиентов идёт через WARP с подменой адреса (у регистрации WARP один адрес IPv6), <code>off</code> — без IPv6</td><td><code>nat</code></td></tr></tbody></table></div>
+<p>Без <code>countries</code> и <code>exclude_countries</code> разрешены любые колонии, в том числе российские. Одна страна в обоих списках сразу — ошибка. Если фильтр отверг все рабочие точки в проходе AWG, warpbox проверяет до трёх дополнительных кругов по десять случайных адресов в том же бюджете. По каждому кругу журнал показывает распределение <code>колония/страна колонии/seen</code>.</p>
+<p>Имя выхода <code>kind: warp</code> — не длиннее 27 знаков (у туннелей к нему добавляется «.&lt;n&gt;»), ключа <code>device</code> у него нет: имена устройств туннелей выбирает ядро steer.</p>
+<h2 id="команды"><a class="anchor" href="#команды" aria-hidden="true">#</a>Команды</h2>
+<ul><li><code>steer warp-scan &lt;группа&gt;</code> — тот же подбор без замены туннелей; печатает JSON с точками: адрес, порт, пригодность, потери, задержку, колонию и обе страны. У российского запаса есть <code>fallback: ru_colo_fallback</code>.</li><li><code>steer warp-reg &lt;файл&gt;</code> — зарегистрировать устройство и сохранить регистрацию в файл. Если файл уже есть, используется он, и новая регистрация не создаётся.</li></ul>
+<h2 id="что-нужно-на-роутере"><a class="anchor" href="#что-нужно-на-роутере" aria-hidden="true">#</a>Что нужно на роутере</h2>
+<p>Выполните <code>steer plugin install warpbox</code>, если плагин отсутствует в <code>steer plugin list</code>. Версия 2.7.2 требует <code>net1 ^1.18.0</code>, <code>awg ^2.1</code> и <code>kmod-tun</code>. Манифест <code>awg</code> допускает любой из трёх пакетов Linux — <code>kmod-tun</code>, <code>kmod-amneziawg</code> или <code>kmod-wireguard</code>. Для работы через модуль ядра выберите подходящий модуль <a href="/docs/protocols/amnezia/">WireGuard или AmneziaWG</a>.</p>
+<p>Подмену адреса (masquerade IPv4 и IPv6) для туннелей WARP ставит само ядро steer, в своей таблице. Зона фаервола устройствам туннелей (<code>cf.1</code>, <code>cf.2</code>, …) всё равно нужна: fw4 пропускает транзит только между зонами, и в устройство без зоны трафик клиентов не пройдёт. Проверьте в fw4 зону туннеля и разрешение пересылки из LAN. Устройства членов перечисляют <code>steer outputs --kind awg --devices</code> и <code>steer outputs --kind plugin-device --devices</code>.</p>
+  <p class="edit"><a href="https://github.com/splify2/steer/blob/main/docs/warp.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/protocols/amnezia/"><span>Назад</span>WireGuard и AmneziaWG</a><a class="next" href="/docs/protocols/proxy/"><span>Далее</span>Trojan, Shadowsocks, SOCKS</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#порядок-и-проверка-страны">Порядок и проверка страны</a></li><li class="l2"><a href="#как-устроено">Как устроено</a></li><li class="l2"><a href="#masque-transport-masque">MASQUE (transport: masque)</a></li><li class="l2"><a href="#ключи">Ключи</a></li><li class="l2"><a href="#команды">Команды</a></li><li class="l2"><a href="#что-нужно-на-роутере">Что нужно на роутере</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

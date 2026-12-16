@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Диагностика и вопросы · Steer</title>
+  <meta name="description" content="`steer diag` проверяет систему и печатает JSON с вердиктами `ok`, `note`, `warn`, `fail`. Код возврата 1 означает, что хотя бы одна проверка — `fail`.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/" aria-current="page">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Помощь</p>
+  <h1>Диагностика и вопросы</h1>
+<h2 id="первые-команды"><a class="anchor" href="#первые-команды" aria-hidden="true">#</a>Первые команды</h2>
+<div class="snippet"><pre><code data-lang="sh">steer version
+steer status
+steer diag
+steer explain example.org</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ul><li><code>steer diag</code> проверяет систему и печатает JSON с вердиктами <code>ok</code>, <code>note</code>, <code>warn</code>, <code>fail</code>. Код возврата 1 означает, что хотя бы одна проверка — <code>fail</code>.</li><li><code>steer explain &lt;домен или адрес&gt;</code> называет правило и выход, которые сработают. Начинайте с неё, если сайт идёт не туда.</li><li>Журнал: <code>logread | grep -i steer | tail -200</code>. Строки ядра начинаются с <code>steer[warn]</code> или <code>steer[info]</code>.</li></ul>
+<h2 id="частые-проблемы"><a class="anchor" href="#частые-проблемы" aria-hidden="true">#</a>Частые проблемы</h2>
+<div class="table"><table><thead><tr><th>Что видно</th><th>В чём дело</th><th>Что сделать</th></tr></thead><tbody><tr><td>Правила по доменам не работают, по адресам работают</td><td>Резолвер Steer не запущен или устройство использует чужой DNS</td><td><code>steer diag</code>. Устройства должны использовать DNS роутера</td></tr><tr><td>Правило есть, но трафик им не идёт</td><td>Выше стоит другое правило: срабатывает первое совпавшее</td><td><code>steer explain</code>, поменяйте порядок</td></tr><tr><td>Трафик уходит в туннель и не возвращается</td><td>У устройства выхода нет NAT</td><td><code>steer diag</code> покажет отдельной строкой</td></tr><tr><td>Через туннель всё работает, кроме больших пакетов</td><td>MTU</td><td>Уменьшите MTU выхода</td></tr><tr><td>Пинг через интерфейс идёт, правила через него — нет</td><td>Разъехалась таблица маршрутизации выхода</td><td><code>ip rule show | grep fwmark</code>, затем <code>ip route show table N</code>. Сторож Steer чинит это сам</td></tr><tr><td>DNS-сервер в LAN (Pi-hole) перестал получать запросы</td><td>Включён <code>br_netfilter</code></td><td><code>steer diag</code> назовёт это как <code>bridge_nf</code></td></tr><tr><td><code>Illegal instruction</code> после установки</td><td>Пакет не той архитектуры</td><td>Возьмите пакет с точным <code>DISTRIB_ARCH</code></td></tr><tr><td>Плагин помечен как несовместимый</td><td>Старое ядро или неполное обновление</td><td>Обновите Steer, проверьте <code>steer plugin list</code></td></tr><tr><td>Нет нужного плагина</td><td>Плагин не установлен</td><td><code>steer plugin install &lt;имя&gt;</code>, например <code>vless</code></td></tr></tbody></table></div>
+<p>Остальные случаи и коды ошибок — в <a href="/docs/steer/#что-случается-чаще-всего">руководстве Steer</a> и <a href="/docs/steer/errors/">справочнике ошибок</a>.</p>
+<h2 id="steerui-mobile"><a class="anchor" href="#steerui-mobile" aria-hidden="true">#</a>SteerUI Mobile</h2>
+<p>См. раздел <a href="/docs/mobile/#если-что-то-не-так">«Если что-то не так»</a>.</p>
+<h2 id="куда-писать"><a class="anchor" href="#куда-писать" aria-hidden="true">#</a>Куда писать</h2>
+<ul><li>Быстрые вопросы — <a href="https://t.me/ssplify">чат в Telegram <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</li><li>Ошибки Steer и SteerUI — <a href="https://github.com/splify2/steer/issues">GitHub Issues <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</li><li>Ошибки SteerUI Mobile — <a href="https://github.com/splify2/steerui-mobile/issues">Issues steerui-mobile <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</li></ul>
+<p>Приложите:</p>
+<div class="snippet"><pre><code data-lang="sh">cat /etc/openwrt_release
+steer version
+steer diag
+logread | grep -i steer | tail -200</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Укажите модель роутера, версию SteerUI и шаги, после которых появляется проблема. Перед отправкой удалите ключи, адреса серверов, ссылки подписок и личные данные.</p>
+  <p class="edit"><a href="https://github.com/splify2/splify2.github.io/blob/main/content/docs/help.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/xsteer/protocol/"><span>Назад</span>Протокол xsteer 2</a><span></span></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#первые-команды">Первые команды</a></li><li class="l2"><a href="#частые-проблемы">Частые проблемы</a></li><li class="l2"><a href="#steerui-mobile">SteerUI Mobile</a></li><li class="l2"><a href="#куда-писать">Куда писать</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

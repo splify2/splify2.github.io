@@ -1,8 +1,5 @@
-<svg color="#2a5bd7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <style>@media(prefers-color-scheme: dark){svg{color:#7aa2ff}}</style>
-  <g stroke="currentColor" color="inherit" stroke-width="3.6" fill="none" stroke-linecap="round">
-    <path d="M4 28h5c9 0 9-17 18-17h5M4 28h26"/>
-    <circle cx="33" cy="11" r="3.3" fill="currentColor"/>
-    <circle cx="33" cy="28" r="3.3" fill="currentColor"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <style>rect{fill:#f0f0f2;stroke:#d3d5da}path{stroke:#2a5bd7}@media(prefers-color-scheme:dark){rect{fill:#1f2024;stroke:#35373e}path{stroke:#7aa2ff}}</style>
+  <rect x="4" y="4" width="152" height="152" rx="36" stroke-width="4"/>
+  <path d="M112 34H78a22 22 0 0 0 0 44h4a22 22 0 0 1 0 44H44" fill="none" stroke-width="16" stroke-linecap="round"/>
 </svg>

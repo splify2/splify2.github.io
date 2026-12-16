@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Установка · Steer</title>
   <meta name="description" content="На роутер с OpenWrt установите ядро Steer и панель SteerUI. Для Android нужен отдельный пакет приложения.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -13,8 +15,8 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
-    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
     <nav id="navigation" aria-label="Основное меню">
       <details class="products">
         <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
@@ -53,13 +55,13 @@
 </nav>
 <section id="router">
   <h2>Роутер с OpenWrt</h2>
-  <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Инструкция для новой установки. Если у вас уже есть панель splify2, см. <a href="/transition/">переход на SteerUI</a>. Для podkop и forkop есть <a href="/docs/#connector">отдельный коннектор</a>.</div></aside>
+  <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Инструкция для новой установки. Если у вас уже есть панель splify2, см. <a href="/transition/">переход на SteerUI</a>. Для podkop и forkop есть <a href="/docs/connector/">отдельный коннектор</a>.</div></aside>
   <ol class="steps">
     <li>
       <h3>Узнайте архитектуру роутера</h3>
       <p>Подключитесь к роутеру по SSH от имени <code>root</code> и выполните команду.</p>
       <div class="snippet"><pre><code>grep -E &#x27;DISTRIB_RELEASE|DISTRIB_ARCH&#x27; /etc/openwrt_release
-command -v apk || command -v opkg</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+command -v apk || command -v opkg</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
       <p>Запишите значение <code>DISTRIB_ARCH</code> целиком. Последняя строка покажет менеджер пакетов. OpenWrt 25.12 использует <code>apk</code>, версии 23.05 и 24.10 — <code>opkg</code>.</p>
     </li>
     <li>
@@ -74,7 +76,7 @@ command -v apk || command -v opkg</code></pre><button class="copy" type="button"
     <li id="packages">
       <h3>Установите пакеты на роутере</h3>
       <p>Перейдите в каталог с файлами и выполните только команду для вашего менеджера. В примере указана версия панели <code>0.1.0-r43</code>. Если номер в <code>VERSION</code> изменился, подставьте имя скачанного файла.</p>
-      <div class="snippet"><pre><code>cd /tmp</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+      <div class="snippet"><pre><code>cd /tmp</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
       <div class="chooser" hidden>
         <label for="arch">Архитектура из DISTRIB_ARCH</label>
         <select id="arch">
@@ -84,14 +86,14 @@ command -v apk || command -v opkg</code></pre><button class="copy" type="button"
       </div>
       <p id="arch-info">Выберите архитектуру, чтобы подставить её вместо <code>ARCH</code> в команды.</p>
       <noscript><p>Замените <code>ARCH</code> в команде на значение <code>DISTRIB_ARCH</code>.</p></noscript>
-      <div class="package"><b>OpenWrt с apk</b><div class="snippet"><pre><code>apk add --allow-untrusted ./steer-core-2.7.2-1_ARCH.apk ./luci-app-steer-0.1.0-r43.apk</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
-      <div class="package"><b>OpenWrt с opkg</b><div class="snippet"><pre><code>opkg install ./steer-core-2.7.2-1_ARCH.ipk ./luci-app-steer_0.1.0-r43_all.ipk</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
+      <div class="package"><b>OpenWrt с apk</b><div class="snippet"><pre><code>apk add --allow-untrusted ./steer-core-2.7.2-1_ARCH.apk ./luci-app-steer-0.1.0-r43.apk</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
+      <div class="package"><b>OpenWrt с opkg</b><div class="snippet"><pre><code>opkg install ./steer-core-2.7.2-1_ARCH.ipk ./luci-app-steer_0.1.0-r43_all.ipk</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div></div>
       <p>Если вашей архитектуры нет среди пакетов, не берите сборку с похожим именем. Уточните совместимость в <a href="https://t.me/ssplify">чате</a>.</p>
     </li>
     <li>
       <h3>Проверьте установку</h3>
       <div class="snippet"><pre><code>steer version
-steer plugin list</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+steer plugin list</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
       <p>Первая команда покажет версию ядра, вторая — список плагинов. Откройте веб-интерфейс роутера LuCI, выберите <b>Службы → SteerUI</b> и <a href="/steerui/">добавьте первое правило</a>.</p>
     </li>
   </ol>
@@ -109,7 +111,7 @@ steer plugin list</code></pre><button class="copy" type="button" aria-label="С�
 </main>
 <footer>
   <div class="wrap foot">
-    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
     <nav aria-label="Продукты">
       <a href="/steer/">Steer</a>
       <a href="/steerui/">SteerUI</a>

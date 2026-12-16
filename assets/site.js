@@ -31,7 +31,6 @@
     const burger = bar.querySelector('.burger');
     const menus = bar.querySelectorAll('details');
     const closeNav = () => burger.setAttribute('aria-expanded', 'false');
-    burger.hidden = false;
     burger.addEventListener('click', () => {
       burger.setAttribute('aria-expanded', burger.getAttribute('aria-expanded') !== 'true');
     });
@@ -71,7 +70,6 @@
     const feedback = document.querySelector('#feedback');
     let timer;
     document.querySelectorAll('.copy').forEach(button => {
-      button.hidden = false;
       button.onclick = async () => {
         const code = button.parentElement.querySelector('code');
         try {

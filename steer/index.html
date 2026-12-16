@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Steer</title>
   <meta name="description" content="Ядро на роутере с OpenWrt выбирает маршрут для каждого соединения. Вы определяете, каким устройствам и сервисам нужен отдельный путь.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -13,8 +15,8 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
-    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
     <nav id="navigation" aria-label="Основное меню">
       <details class="products">
         <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
@@ -61,22 +63,22 @@
 <section>
   <h2>Где задать правила</h2>
   <p>Откройте <a href="/steerui/">SteerUI</a> в LuCI или опишите правила в файле <code>/etc/steer/spec.yaml</code>. При ручной настройке сначала проверьте изменения без применения.</p>
-  <div class="snippet"><pre><code>steer apply --dry-run</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <div class="snippet"><pre><code>steer apply --dry-run</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
   <p>Если ошибок нет, примените настройки. Команда <code>explain</code> покажет, как Steer выберет маршрут для домена. Замените <code>example.org</code> на нужный сайт.</p>
   <div class="snippet"><pre><code>steer apply &amp;&amp; steer status
-steer explain example.org</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+steer explain example.org</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
 </section>
 <section>
   <h2>Если соединение пропадёт</h2>
   <p>Можно объединить несколько выходов в группу. Steer умеет выбирать первый доступный выход или тот, у которого меньше задержка. Когда недоступна вся группа, параметр <code>on_fail</code> задаёт, остановить ли трафик или пропустить его напрямую.</p>
-  <a href="https://github.com/splify2/steer/blob/main/docs/spec-v2.md">Правила и группы выходов <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+  <a href="/docs/steer/spec-v2/">Правила и группы выходов <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
 </section>
 <section id="xsteer">
   <h2>Какую роль играет xsteer</h2>
   <p>xsteer — собственный протокол и сеть нод Steer. В настройках ядра такой маршрут обозначается как <code>kind: xsteer</code>. На него можно направить трафик одного сервиса по тем же правилам, что и на другие выходы.</p>
   <p>Если у вас есть доступ к сети, узел можно выбрать по имени или доверить выбор ядру. Правила определяют, какие соединения попадут в сеть, а выбор узла определяет их путь внутри неё.</p>
   <ul class="links">
-  <li><a href="https://github.com/splify2/steer/blob/main/docs/xsteer.md">Настройка xsteer в Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
+  <li><a href="/docs/protocols/xsteer/">Настройка xsteer в Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
   <li><a href="/extensions/">Плагины и протоколы <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
   <li><a href="/docs/">Вся документация <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a></li>
 </ul>
@@ -84,7 +86,7 @@ steer explain example.org</code></pre><button class="copy" type="button" aria-la
 </main>
 <footer>
   <div class="wrap foot">
-    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
     <nav aria-label="Продукты">
       <a aria-current="page" href="/steer/">Steer</a>
       <a href="/steerui/">SteerUI</a>

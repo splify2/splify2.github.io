@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Помощь и вопросы · Steer</title>
   <meta name="description" content="Если не удаётся установить пакет или соединение прерывается, проверьте версию Steer и архитектуру роутера. Быстрые вопросы можно задать в чате.">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <script src="/assets/site.js"></script>
   <link rel="stylesheet" href="/assets/site.css">
 </head>
@@ -13,8 +15,8 @@
 <a class="skip" href="#main">К содержанию</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a>
-    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
     <nav id="navigation" aria-label="Основное меню">
       <details class="products">
         <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
@@ -68,7 +70,7 @@
     <details>
     <summary>Как вернуть недостающий плагин?<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
     <p>Команда <code>steer plugin list</code> покажет, что установлено. Если нужен, например, VLESS, выполните <code>steer plugin install vless</code>. После удаления плагина для повторной установки может потребоваться интернет.</p>
-    <a href="https://github.com/splify2/steer/blob/main/docs/guide.md">Руководство по установке <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>
+    <a href="/docs/install/">Руководство по установке <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
   </details>
 </section>
 <section class="faq">
@@ -90,7 +92,7 @@
   <div class="snippet"><pre><code>cat /etc/openwrt_release
 steer version
 steer diag
-logread | grep -i steer | tail -200</code></pre><button class="copy" type="button" aria-label="Скопировать команду" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+logread | grep -i steer | tail -200</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
   <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Перед публикацией удалите ключи, адреса серверов, персональные данные и ссылки подписок.</div></aside>
   <ul class="links">
   <li><a href="https://github.com/splify2/steer/issues">Ошибки ядра Steer <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></li>
@@ -101,7 +103,7 @@ logread | grep -i steer | tail -200</code></pre><button class="copy" type="butto
 </main>
 <footer>
   <div class="wrap foot">
-    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#route"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
     <nav aria-label="Продукты">
       <a href="/steer/">Steer</a>
       <a href="/steerui/">SteerUI</a>

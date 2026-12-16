@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство SteerUI · Steer</title>
+  <meta name="description" content="Подробные инструкции по разделам панели. Установка и общий обзор — в [README](../README.md).">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/" aria-current="page">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · SteerUI</p>
+  <h1>Руководство SteerUI</h1>
+<p>Подробные инструкции по разделам панели. Установка и общий обзор — в <a href="/docs/steerui/">README</a>.</p>
+<h2 id="версии-ядра"><a class="anchor" href="#версии-ядра" aria-hidden="true">#</a>Версии ядра</h2>
+<p>Панель определяет версию командой <code>steer version --json</code>. На старых ядрах доступны прежний ввод файла WireGuard / AmneziaWG и поддерживаемые этим ядром команды xsteer. Импорт AmneziaVPN, редактор обфускации, выбор TUN и связки DNS появляются с версии 2.7.0.</p>
+<h2 id="amneziavpn-amneziawg-и-wireguard"><a class="anchor" href="#amneziavpn-amneziawg-и-wireguard" aria-hidden="true">#</a>AmneziaVPN, AmneziaWG и WireGuard</h2>
+<ol><li>Откройте «Правила и VPN → Подключение → WireGuard / AmneziaWG». Введите название, вставьте клиентскую ссылку <code>vpn://</code> или загрузите файл <code>.conf</code>. Передавайте профили по HTTPS.</li><li>Нажмите «Предпросмотр». Панель покажет имена и типы всех подключений. Если у вас ключ подписки сервиса Amnezia, экспортируйте конфигурацию подключения в приложении Amnezia. Для VLESS нужен плагин <code>vless</code>, для Shadowsocks — <code>proxy</code>.</li><li>Нажмите «Импортировать». Откроется первое подключение, остальные появятся в списке. Исходная ссылка передаётся ядру через stdin. На роутере остаются закрытые файлы профилей. До применения их можно удалить кнопкой «Отменить».</li><li>В карточке AWG выберите режим, при необходимости откройте «Обфускация AmneziaWG и параметры пиров». Для обычного WireGuard оставьте обфускацию пустой. Выберите выход в правиле и нажмите «Сохранить и применить».</li></ol>
+<div class="table"><table><thead><tr><th>Режим <code>userspace</code></th><th>Как работает на OpenWrt</th></tr></thead><tbody><tr><td><code>auto</code></td><td>Steer выбирает подходящий модуль Linux. Если модуля нет или он слишком старый, используется TUN.</td></tr><tr><td><code>required</code></td><td>Всегда TUN.</td></tr><tr><td><code>off</code></td><td>Нужен модуль Linux. Для обычного WireGuard подходит его штатный модуль.</td></tr></tbody></table></div>
+<p>Для TUN нужны полная сборка Steer, запущенная служба и доступ к <code>/dev/net/tun</code> (обычно <code>kmod-tun</code>). В карточке видны реализация и доступность устройства. Если ядро отдаёт данные пиров, отображаются также их число, адрес, время последнего рукопожатия и трафик. WARP с транспортом AWG по-прежнему требует модуль AmneziaWG.</p>
+<h2 id="dns--связки-dns"><a class="anchor" href="#dns--связки-dns" aria-hidden="true">#</a>DNS → Связки DNS</h2>
+<p>Нажмите «Показать связки». Можно одновременно указать полное доменное имя, IPv4 или IPv6 и точное имя канала. Кнопки «Назад» и «Далее» запрашивают по одной странице. Пустая страница иногда имеет продолжение. У реального адреса показан оставшийся TTL, у fake-IP — настоящий адрес. «Обновить с начала» начинает обход заново.</p>
+<p>Имена раскрывают активность устройств сети. Для запрета выдачи задайте <code>dns.export_map: false</code> в спеке и примените её. Блок связок скроется. Журнал DNS управляется отдельно.</p>
+<h2 id="xsteer"><a class="anchor" href="#xsteer" aria-hidden="true">#</a>xsteer</h2>
+<p>Для xsteer 2 нужны Steer и плагин xsteer от 2.6.0, net1 от 1.12.0. Для приглашения с PIN на роутере нужна libargon2 и 64 МиБ памяти для Argon2id. В старых версиях Steer доступны ссылки <code>xs://</code> и файлы клиента xsteer 1.</p>
+<ol><li>В «Настройки → Плагины» установите xsteer. Откройте «Правила и VPN → Подключение → xsteer».</li><li>Вставьте приглашение <code>xs2://2/</code> или выберите файл, при необходимости введите PIN. Нажмите «Импортировать». Если нужна выдача сертификата, дождитесь решения провайдера и нажмите «Проверить одобрение». После перезагрузки страницы выберите «Продолжить заявку» в той же форме.</li><li>Проверьте транспорт и действие при отказе. Выберите подключение в правиле со своими списками и нажмите «Сохранить и применить». До применения профиль в <code>/etc/steer/xsteer/</code> считается черновиком. «Отменить» удаляет его. Если вкладка закрылась, при открытии панели она проверит оставшиеся черновики. Заявки на одобрение сохраняются.</li><li>В карточке сохранённого выхода доступны состояние, каталог и замер пути. Перед сменой пути примените или отмените правки.</li></ol>
+<p>В Steer 2.7.0 с плагином xsteer из того же выпуска «Перестроить путь» заново подключается к текущей ноде. «Выбрать ноду» принимает имя или страну, «Вернуть авто» включает автоматический выбор. Команда <code>steer ctl xsteer-path</code> сохраняет процесс и TUN выхода. После подключения видны нода, страна, транспорт и RTT. Выбор действует до перезапуска клиента. Постоянную начальную ноду и закрепление задайте в настройках выхода. Для 2.7.0 обновите net1 до 1.14.0 вместе с зависимыми плагинами.</p>
+<p>На Steer 2.6.0 «Закрепить и применить» и «Вернуть авто» сохраняют выбор через <code>apply</code>. «Перестроить путь» после подтверждения перезапускает процесс выбранного выхода. Панель добавляет или убирает <code>./</code> в пути к тому же профилю. Служба Steer продолжает работать.</p>
+<p>Передавайте приглашения только через защищённое соединение с LuCI. <a href="https://github.com/splify2/luci-app-steer/blob/main/docs/rpc-v2.md#xsteer-1-и-2">Права, форматы и ограничения команд <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+  <p class="edit"><a href="https://github.com/splify2/luci-app-steer/blob/main/docs/guide.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/steerui/"><span>Назад</span>SteerUI</a><a class="next" href="/docs/mobile/"><span>Далее</span>SteerUI Mobile</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#версии-ядра">Версии ядра</a></li><li class="l2"><a href="#amneziavpn-amneziawg-и-wireguard">AmneziaVPN, AmneziaWG и WireGuard</a></li><li class="l2"><a href="#dns--связки-dns">DNS → Связки DNS</a></li><li class="l2"><a href="#xsteer">xsteer</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как написать плагин Steer · Steer</title>
+  <meta name="description" content="`helper` Вид выхода, служба или подкоманда `steer` Программа на C, отдельный процесс">
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <script src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <script src="/assets/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a>
+    <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+    <nav id="navigation" aria-label="Основное меню">
+      <details class="products">
+        <summary>Продукты <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#down"/></svg></summary>
+        <div class="popup">
+      <a href="/steer/">Steer</a>
+      <a href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+        </div>
+      </details>
+      <a href="/install/">Установка</a>
+      <a href="/extensions/">Плагины</a>
+      <a aria-current="page" href="/docs/">Документация</a>
+      <a href="/releases/">Версии</a>
+      <a href="/help/">Помощь</a>
+    </nav>
+    <a class="support" href="/support/" aria-label="Поддержать проект"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg><span>Поддержать<span class="long"> проект</span></span></a>
+    <details class="themes">
+      <summary class="square" aria-label="Выбрать тему" title="Выбрать тему"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg></summary>
+      <div class="popup">
+        <button data-mode="system" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#auto"/></svg>Системная</button>
+        <button data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#sun"/></svg>Светлая</button>
+        <button data-mode="dark" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#moon"/></svg>Тёмная</button>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="wrap docs">
+<nav class="doc-nav" aria-label="Разделы документации"><div class="doc-search" role="search"><label class="sr" for="doc-q">Поиск по документации</label><input id="doc-q" type="search" placeholder="Поиск" autocomplete="off" aria-controls="doc-results"><ol id="doc-results" hidden></ol></div><div class="doc-tree"><button class="tree-toggle" type="button" aria-expanded="false">Разделы</button><p>Начало</p><ul><li><a href="/docs/">Обзор</a></li><li><a href="/docs/quickstart/">Быстрый старт</a></li><li><a href="/docs/install/">Установка</a></li></ul><p>SteerUI</p><ul><li><a href="/docs/steerui/">SteerUI</a></li><li><a href="/docs/steerui/guide/">Разделы панели</a></li><li><a href="/docs/mobile/">SteerUI Mobile</a></li></ul><p>Подключения</p><ul><li><a href="/docs/protocols/vless/">VLESS и Reality</a></li><li><a href="/docs/protocols/hysteria2/">Hysteria2</a></li><li><a href="/docs/protocols/hysteria2-options/">Параметры Hysteria2</a></li><li><a href="/docs/protocols/amnezia/">WireGuard и AmneziaWG</a></li><li><a href="/docs/protocols/warp/">WARP</a></li><li><a href="/docs/protocols/proxy/">Trojan, Shadowsocks, SOCKS</a></li><li><a href="/docs/protocols/xsteer/">xsteer на роутере</a></li></ul><p>Steer</p><ul><li><a href="/docs/steer/">Руководство</a></li><li><a href="/docs/steer/spec-v2/">Спека v2</a></li><li><a href="/docs/steer/errors/">Коды ошибок</a></li><li><a href="/docs/steer/recheck/">ReCheck</a></li><li><a href="/docs/steer/ctl/">Управляющий сокет</a></li><li><a href="/docs/steer/architecture/">Устройство</a></li><li><a href="/docs/steer/contract-v1/">Спека v1</a></li></ul><p>Плагины и списки</p><ul><li><a href="/docs/plugins/">Каталог плагинов</a></li><li><a href="/docs/lists/">Списки доменов</a></li><li><a href="/docs/connector/">podkop и forkop</a></li><li><a href="/docs/sdk/">SDK плагинов</a></li><li><a href="/docs/sdk/guide/" aria-current="page">Как написать плагин</a></li><li><a href="/docs/sdk/manifest/">Манифест plugin.json</a></li><li><a href="/docs/sdk/steer-api/">steer-api</a></li></ul><p>Сеть xsteer</p><ul><li><a href="/docs/xsteer/">xsteer</a></li><li><a href="/docs/xsteer/deploy/">Своя нода</a></li><li><a href="/docs/xsteer/windows/">Клиент для Windows</a></li><li><a href="/docs/xsteer/detect/">Отличия от TLS</a></li><li><a href="/docs/xsteer/protocol/">Протокол xsteer 2</a></li></ul><p>Помощь</p><ul><li><a href="/docs/help/">Диагностика и вопросы</a></li></ul></div></nav>
+<article class="doc">
+  <p class="crumbs"><a href="/docs/">Документация</a> · Плагины и списки</p>
+  <h1>Как написать плагин Steer</h1>
+<h2 id="1-выбор-шаблона"><a class="anchor" href="#1-выбор-шаблона" aria-hidden="true">#</a>1. Выбор шаблона</h2>
+<div class="table"><table><thead><tr><th>Шаблон</th><th>Когда использовать</th><th>Что собирается</th></tr></thead><tbody><tr><td><code>helper</code></td><td>Вид выхода, служба или подкоманда <code>steer</code></td><td>Программа на C, отдельный процесс</td></tr><tr><td><code>so</code></td><td>Для вызова <code>emit</code> или <code>health</code> внутри <code>steerd</code></td><td>Библиотека с <a href="https://github.com/splify2/plugin-sdk/blob/main/docs/steer-abi.md">ABI v1 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></td></tr><tr><td><code>ui</code></td><td>Карточка плагина в прежней панели</td><td>Модуль Vite и CSS</td></tr><tr><td><code>theme</code></td><td>Цвета прежней панели</td><td>JSON с переменными темы</td></tr><tr><td><code>lang</code></td><td>Перевод прежней панели</td><td>Словарь строк</td></tr></tbody></table></div>
+<p>Начните с <code>helper</code>. Процесс плагина запускает и перезапускает <code>steerd</code>. Ошибка в <code>.so</code> может остановить сам демон. Шаблоны <code>ui</code>, <code>theme</code> и <code>lang</code> используют <a href="https://github.com/splify2/plugin-sdk/blob/main/docs/host-api.md">host API <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> прежней панели. Их совместимость со SteerUI не подтверждена.</p>
+<h2 id="2-установка-sdk"><a class="anchor" href="#2-установка-sdk" aria-hidden="true">#</a>2. Установка SDK</h2>
+<p>Для <code>s2p</code> нужен Go 1.21 или новее. Для C нужен Zig 0.13 в <code>PATH</code> или <code>S2P_ZIG</code>. Если локального Zig нет, <code>s2p</code> проверяет Docker-образ <code>steer-builder:wolfssl</code>. Имя образа можно изменить в <code>S2P_BUILDER_IMAGE</code>.</p>
+<div class="snippet"><pre><code data-lang="sh">git clone https://github.com/splify2/plugin-sdk
+cd plugin-sdk
+sh build.sh
+export SDK=&quot;$PWD&quot;
+export PATH=&quot;$SDK/bin:$PATH&quot;
+s2p version
+s2p arches
+cd ..</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<h2 id="3-заготовка-ключ-сборка"><a class="anchor" href="#3-заготовка-ключ-сборка" aria-hidden="true">#</a>3. Заготовка, ключ, сборка</h2>
+<p>Рядом с каталогом <code>plugin-sdk</code> создайте проект и отдельную пару ключей. Имя каталога плагина задаёт <code>id</code>. Для другого ID используйте <code>--id</code>.</p>
+<div class="snippet"><pre><code data-lang="sh">s2p new helper ./myplug
+s2p lint ./myplug
+s2p keygen -o dev
+cd myplug
+s2p build . --arch x86_64 --key ../dev.sec
+s2p verify dist/myplug-0.1.0-x86_64.s2p --pub ../dev.pub</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Создавайте ключ один раз. Повторный <code>keygen</code> с тем же именем заменяет файлы. Храните <code>dev.sec</code> вне плагина и Git. Файл <code>dev.pub</code> нужен для проверки подписи.</p>
+<p>Команда <code>build</code> читает <a href="/docs/sdk/manifest/">манифест</a>, выполняет шаги <code>s2p.json</code>, проверяет результат и формирует <a href="https://github.com/splify2/plugin-sdk/blob/main/docs/s2p.md">архив <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> с <code>MANIFEST</code> и <code>MANIFEST.sig</code>. Без <code>--arch</code> она собирает все архитектуры из <code>plugin.json</code>.</p>
+<p>Проверьте состав командой <code>tar -tzf dist/myplug-0.1.0-x86_64.s2p</code>. Правила <code>.gitignore</code> сборщик не применяет. Стандартные исключения заданы в <a href="https://github.com/splify2/plugin-sdk/blob/main/cmd/s2p/project.go">project.go <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> и включают <code>src/</code>, <code>ui-src/</code>, <code>dist/</code>, <code>node_modules/</code>, <code>README.md</code> и <code>s2p.json</code>. Дополнительные пути задайте через <code>exclude</code>. Из файла с правом исполнения получается <code>0755</code>, из остальных <code>0644</code>.</p>
+<p>Для проверки на собственном роутере соберите тестовую копию отдельно от подписанных архивов.</p>
+<div class="snippet"><pre><code data-lang="sh">s2p build . --arch x86_64 --unsigned -o ../local</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Скопируйте архив из <code>../local</code> в <code>/tmp</code> на роутере нужной архитектуры. Выполните <code>steer plugin install --file /tmp/myplug-0.1.0-x86_64.s2p --unsigned</code> и <code>steer plugin status myplug</code>. Для публикации используйте только подписанные архивы из <code>dist</code>.</p>
+<h3 id="s2pjson"><a class="anchor" href="#s2pjson" aria-hidden="true">#</a><code>s2p.json</code></h3>
+<p>Файл SDK, в архив не попадает:</p>
+<div class="snippet"><pre><code data-lang="json">{
+  &quot;cc&quot;: [
+    { &quot;kind&quot;: &quot;helper&quot;, &quot;out&quot;: &quot;bin/myplug&quot;, &quot;src&quot;: [&quot;src/main.c&quot;], &quot;evline&quot;: true,
+      &quot;requires&quot;: [&quot;net1&quot;], &quot;link&quot;: [&quot;vendor/libs2p-net.so.1&quot;],
+      &quot;defs&quot;: [&quot;PLUGIN_ID=\&quot;{id}\&quot;&quot;, &quot;PLUGIN_VERSION=\&quot;{version}\&quot;&quot;] }
+  ],
+  &quot;ui&quot;: { &quot;dir&quot;: &quot;.&quot;, &quot;cmd&quot;: [&quot;npm&quot;, &quot;run&quot;, &quot;build&quot;], &quot;out&quot;: &quot;ui&quot; },
+  &quot;exclude&quot;: [&quot;docs&quot;]
+}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p><code>cc[].kind</code> — <code>helper</code> (статическая программа musl) или <code>so</code>; <code>evline</code> добавляет библиотеку событий SDK; <code>requires</code> и <code>link</code> — для зависимости от плагина-библиотеки (раздел 5); <code>{id}</code> и <code>{version}</code> в <code>defs</code> подставляются из <code>plugin.json</code>, чтобы версия не жила в двух местах. <code>ui.cmd</code> получает каталог результата в <code>S2P_UI_OUT</code>; всё, что он туда положит, ляжет в архив под <code>ui.out</code>.</p>
+<h2 id="4-минимальный-манифест"><a class="anchor" href="#4-минимальный-манифест" aria-hidden="true">#</a>4. Минимальный манифест</h2>
+<div class="snippet"><pre><code data-lang="json">{
+  &quot;schema&quot;: 1,
+  &quot;id&quot;: &quot;myplug&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;name&quot;: &quot;Мой плагин&quot;,
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;compat&quot;: { &quot;steer-api&quot;: &quot;^1.0&quot; },
+  &quot;arch&quot;: [&quot;x86_64&quot;, &quot;aarch64_cortex-a53&quot;],
+  &quot;steer&quot;: { &quot;commands&quot;: [ { &quot;name&quot;: &quot;myplug-hello&quot;, &quot;prog&quot;: &quot;bin/myplug&quot; } ] }
+}</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ul><li><strong><code>compat</code></strong> — только оси, которые вы используете: <code>steer-api</code> (программы, хуки, подкоманды, nft), <code>steer-abi</code> (<code>.so</code>), <code>host-api</code> (интерфейс, темы, переводы). Диапазон в синтаксисе npm; minor добавляет, major ломает. Ядро или панель с меньшей версией плагин не поставит и назовёт числа.</li><li><strong><code>arch</code></strong> — <code>&quot;all&quot;</code> (нет машинного кода) или список пакетных архитектур OpenWrt; <code>s2p arches</code> выводит 12 целей. В шаблонах <code>helper</code> и <code>so</code> их 11. Для <code>arm_cortex-a7</code> добавьте это имя в <code>arch</code> до сборки. Один <code>.s2p</code> — одна архитектура.</li><li><strong><code>permissions</code></strong> — что плагин делает; права сверяет <code>s2p lint</code>: файлы nft требуют <code>nft</code>, <code>pre_apply</code> и <code>expand</code> — <code>spec.transform</code>, <code>steer.so</code> — <code>so</code>, <code>requires.system</code> — <code>system-packages</code>, каждый путь <code>keep</code> — <code>fs:&lt;путь&gt;</code>. У официального и стороннего репозитория права одинаковы: подпись — доверие автору, а не песочница.</li><li><strong>Имена глобальны</strong>: <code>id</code>, виды, подкоманды и службы занимают одно пространство на роутере. Подкоманды ядра (<code>apply</code>, <code>status</code>, <code>plugin</code> …) заняты.</li><li><strong>Версии осей.</strong> SDK 1.6.0 говорит <code>steer-api</code> 1.5, <code>steer-abi</code> 1.0, <code>host-api</code> 1.0, <code>splify2-api</code> 1.3 (<code>s2p</code> держит их в одном месте, строки — в <code>tests/compat/matrix.json</code>). Пишите самую раннюю ось, которой хватает: <code>^1.0</code>, а если нужно новое — его версию (<code>steer.links</code> — <code>^1.3</code>, <code>splify2.luci.interface</code> — <code>splify2-api ^1.1</code>).</li><li><strong>Тексты для человека</strong> — состояние и действие, без технических пояснений. Переводы — <code>i18n/&lt;язык&gt;.json</code>, ключи <code>plugin.name</code>, <code>plugin.description</code>, <code>command.&lt;имя&gt;.help</code>, <code>kind.&lt;имя&gt;.label</code>.</li></ul>
+<h2 id="5-программа-помощник"><a class="anchor" href="#5-программа-помощник" aria-hidden="true">#</a>5. Программа-помощник</h2>
+<p>Шаблон <code>helper</code>. Ядро запускает программу по <code>steer.kinds[].helper</code> на каждый выход вида (или по <code>steer.services[]</code> один раз на роутер), со словами из <code>argv</code> манифеста и подстановками <code>{out}</code>, <code>{conf}</code>, <code>{mark}</code>, <code>{queue0}</code> и другими (<a href="/docs/sdk/steer-api/">steer-api.md</a>, раздел 1.3).</p>
+<p>Правила:</p>
+<ol><li><strong>Первым событием — <code>hello</code></strong> с <code>api</code>, версией плагина и id; иначе ядро погасит процесс.</li><li>Дальше — <code>up</code> (выход готов; <code>watch: 1</code> — помощник сам судит о здоровье) и <code>down</code> с причиной для человека. События — по одной строке JSON в дескриптор <code>STEER_EVENT_FD</code> (3); для этого <code>libs2p-evline</code> (<code>include/s2p/evline.h</code>, ключ <code>evline</code> в <code>s2p.json</code>).</li><li>Всё, что нужно знать о выходе, лежит в файле <code>{conf}</code> (ключи вида, устройство, метка, таблица, метка сокетов). Спеку помощник не читает.</li><li>Код <code>0</code> — удача, <code>2</code> — отказ, причина — последняя непустая строка stderr; stderr идёт в журнал ядра.</li><li>На <code>SIGTERM</code> выйти; при гибели <code>steerd</code> приходит <code>SIGTERM</code> по <code>PR_SET_PDEATHSIG</code>.</li></ol>
+<p>Схема ключей вида (<code>kinds/&lt;вид&gt;.schema.json</code>) — подмножество JSON Schema (<a href="/docs/sdk/manifest/">manifest.md</a>, «Ключи вида»); <code>x-secret: true</code> прячет значение из <code>status</code> и журнала, <code>x-path</code> разворачивает путь.</p>
+<p><strong>Библиотеки.</strong> Стек туннелей и TLS живут в плагине-библиотеке <code>net1</code>, одной на роутер. Программа, которая её использует, пишет <code>&quot;requires&quot;: {&quot;plugins&quot;: {&quot;net1&quot;: &quot;^1.18.0&quot;}}</code> и собирается с <code>requires: [&quot;net1&quot;]</code> и <code>link: [&quot;…/libs2p-net.so.1&quot;]</code> в <code>s2p.json</code>: загрузчик musl и <code>RUNPATH $ORIGIN/../../net1/lib</code> ставит <code>s2p cc</code>. <code>s2p lint</code> проверяет связку <code>libs2p-&lt;имя&gt;.so.&lt;N&gt;</code> ↔ плагин <code>&lt;имя&gt;&lt;N&gt;</code> и <code>RUNPATH</code>.</p>
+<h2 id="6-so-в-steerd"><a class="anchor" href="#6-so-в-steerd" aria-hidden="true">#</a>6. <code>.so</code> в <code>steerd</code></h2>
+<p>Шаблон <code>so</code>. Подключайте <code>steer/plugin.h</code> (он вшит в <code>s2p</code>) и экспортируйте ровно один символ <code>steer_plugin_v1_entry</code>; всё нужное от ядра приходит таблицей <code>steer_host_v1</code> в <code>init</code>. Следствия:</p>
+<ul><li>с <code>libsteer*</code> не связываться (<code>s2p lint</code> отвергает <code>DT_NEEDED</code>);</li><li>функции не блокируют: сеть и имена — через <code>host-&gt;http</code>, <code>host-&gt;resolve</code>, дескрипторы — через цикл демона;</li><li>падение <code>.so</code> роняет <code>steerd</code>: три падения за десять минут — плагин отключён;</li><li>обновление <code>.so</code> — только перезапуском службы <code>steer</code> (musl не выгружает библиотеки);</li><li>лицензия совместима с GPL-3.0 ядра; закрытому плагину — только программа;</li><li>манифест: <code>steer.so.path</code>, <code>compat.steer-abi</code>, право <code>so</code>, <code>license</code>.</li></ul>
+<p><code>s2p cc --kind so</code> собирает с <code>-fPIC -fvisibility=hidden -Wl,-z,defs</code>, файлом версий и SONAME по имени файла. Проверка: <code>file</code> показывает разделяемую библиотеку нужной архитектуры, <code>readelf --dyn-syms</code> — один экспорт.</p>
+<h2 id="7-интерфейс-прежней-панели"><a class="anchor" href="#7-интерфейс-прежней-панели" aria-hidden="true">#</a>7. Интерфейс прежней панели</h2>
+<p>Команды выполняются из каталога, где лежат <code>plugin-sdk</code> и <code>myplug</code>. Сначала соберите локальный пакет <code>@splify2/plugin-api</code>. Понадобятся Node.js и npm.</p>
+<div class="snippet"><pre><code data-lang="sh">(cd &quot;$SDK/packages/plugin-api&quot; &amp;&amp; npm ci &amp;&amp; npm run build)
+s2p new ui ./myui
+cd myui
+npm install -D &quot;$SDK/packages/plugin-api&quot;
+npm run check
+s2p build . --key ../dev.sec</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Панель вызывает <code>activate(host)</code> из <code>ui/index.js</code>. Для карточки используйте <code>host.slots.pluginSettings</code>. Файл <code>vite.config.ts</code> в шаблоне подключает плагин Vite.</p>
+<p><code>vite.config.ts</code></p>
+<div class="snippet"><pre><code data-lang="ts">import { defineConfig } from &#x27;vite&#x27;
+import { splify2Plugin } from &#x27;@splify2/plugin-api/vite&#x27;
+export default defineConfig({ plugins: [splify2Plugin()] })</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<ul><li><strong>Один preact на всех</strong>: <code>splify2Plugin()</code> подменяет <code>preact</code>, <code>preact/hooks</code>, <code>preact/jsx-runtime</code>, <code>react</code>, <code>react-dom</code> прокладкой на <code>globalThis.__splify2_host.preact</code>. <code>s2p lint</code> не пропускает модуль с отдельным <code>import</code> из <code>preact</code>.</li><li><strong>Манифест</strong>: <code>ui.entry</code> и <code>ui.css</code> (<code>ui/index.js</code>, <code>ui/style.css</code>), <code>compat.host-api</code>. Стили панели живут в shadow root: CSS плагина — только через <code>ui.css</code> или <code>host.styles</code>; цвета — переменные темы.</li><li><strong>rpc</strong>: методы объявляются в <code>rpc.methods</code> (<code>access: read|write</code>), обработчик — программа или скрипт: <code>&lt;prog&gt; &lt;метод&gt;</code>, параметры — JSON в stdin, ответ — JSON в stdout, код 0. Вызов — <code>host.rpc.call</code>.</li><li><strong>Строки</strong>: <code>host.i18n.t(&#x27;ключ&#x27;)</code> из <code>i18n/&lt;язык&gt;.json</code>; нет в языке человека — <code>ru</code>, нет и там — ключ.</li></ul>
+<p><code>s2p build</code> запускает <code>ui.cmd</code> один раз и кладёт результат в каждый архив.</p>
+<h2 id="8-тема-и-перевод"><a class="anchor" href="#8-тема-и-перевод" aria-hidden="true">#</a>8. Тема и перевод</h2>
+<p><strong>Тема</strong> (<code>theme</code>): <code>type: theme</code>, <code>arch: all</code>, файл <code>themes/&lt;имя&gt;.json</code> — <code>{&quot;name&quot;, &quot;light&quot;, &quot;dark&quot;?}</code> из переменных <code>--sp-*</code> и <code>--an-*</code>. Кода нет; <code>--sp-bleed</code>, <code>--sp-inset-l</code>, <code>--sp-inset-r</code> ставит панель.</p>
+<p><strong>Перевод</strong> (<code>lang</code>): <code>type: language</code>, <code>id</code> — <code>lang-&lt;код&gt;</code>, словарь панели — <code>i18n/host/&lt;код&gt;.json</code> (плоский объект «<code>раздел.имя</code> → строка», подстановки <code>{0}</code>); <code>i18n.host.&lt;код&gt;.host</code> — каким версиям словаря панели он подходит. <code>s2p new lang ./lang-fr --name Français</code> переименует файлы и подставит код.</p>
+<h2 id="9-что-проверяет-s2p-lint"><a class="anchor" href="#9-что-проверяет-s2p-lint" aria-hidden="true">#</a>9. Что проверяет <code>s2p lint</code></h2>
+<div class="table"><table><thead><tr><th>Что</th><th>Примеры отказов</th></tr></thead><tbody><tr><td>схема <code>plugin.json</code></td><td>нет <code>compat</code>, неизвестное значение, <code>..</code> в пути</td></tr><tr><td>файлы</td><td>программа из манифеста не найдена или не исполняемая; пропавший словарь, тема, схема ключей</td></tr><tr><td>права</td><td>nft, <code>spec.transform</code>, <code>so</code>, <code>keep</code> без нужного права</td></tr><tr><td>совместимость</td><td>диапазон не разбирается; вид без оси <code>steer-api</code>; <code>.so</code> без <code>steer-abi</code>; ui без <code>host-api</code></td></tr><tr><td>подстановки</td><td>неизвестная <code>{…}</code>; <code>{queue1}</code> при <code>resources.queues: 1</code></td></tr><tr><td>nft</td><td>на верхнем уровне не <code>set</code>, <code>map</code>, <code>chain &lt;слот&gt;</code>; неизвестный слот</td></tr><tr><td>типы</td><td><code>library</code> без <code>libs</code> и id без major; <code>theme</code> с кодом; <code>language</code> без <code>i18n.host</code></td></tr><tr><td>тексты</td><td>предупреждение о технических словах в словарях (JSON, stderr, socket, 0x…)</td></tr><tr><td>машинный код</td><td>ELF не той архитектуры; не тот загрузчик; машинный код при <code>arch: all</code>; <code>DT_NEEDED libsteer*</code>; <code>libs2p-*</code> без зависимости или <code>RUNPATH</code>; лишний экспорт <code>.so</code>; лицензия <code>.so</code> несовместима с GPL</td></tr><tr><td>интерфейс</td><td>отдельный <code>import</code> preact; нет <code>activate</code> (предупреждение)</td></tr><tr><td>граница API</td><td>в программах плагина — пути, файлы, переменные и функции каркаса вместо служб хоста (<a href="https://github.com/splify2/plugin-sdk/blob/main/docs/splify2-api.md">splify2-api.md <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>, раздел 9): предупреждение, с <code>--official</code> — отказ</td></tr></tbody></table></div>
+<p><code>s2p lint</code> понимает каталог проекта, готовый <code>.s2p</code> и одиночный <code>plugin.json</code> (только схема). <code>--strict</code> — предупреждения тоже отказ; <code>--official</code> — плагин официального репозитория: обращение к внутренностям каркаса (граница API) тоже отказ.</p>
+<h2 id="10-подпись-ключи-выпуск"><a class="anchor" href="#10-подпись-ключи-выпуск" aria-hidden="true">#</a>10. Подпись, ключи, выпуск</h2>
+<p><code>s2p</code> использует Ed25519 в формате usign. Ключи <code>.sec</code> хранятся без пароля. Номер ключа содержит 16 знаков hex. Для смены ключа добавьте вторую подпись через <code>s2p sign</code> с <code>--add</code> или передайте два параметра <code>--key</code> при сборке.</p>
+<p>Из каталога <code>myplug</code> соберите <a href="https://github.com/splify2/plugin-sdk/blob/main/docs/index.md">индекс <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>. В примере архив и индекс подписаны одним ключом. Замените адрес зеркала на свой.</p>
+<div class="snippet"><pre><code data-lang="sh">s2p index dist -o ../repo --repo mine --name &quot;Мои плагины&quot; --mirror https://example.org/plugins/ --pub ../dev.pub --key ../dev.sec --expires 30d
+s2p verify ../repo/index.json --pub ../dev.pub --base ../repo</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Проверка с <code>--base</code> сверяет размеры и SHA-256 всех указанных файлов. На HTTPS-сервер загрузите только содержимое <code>../repo/</code>. Переподпишите индекс до <code>expires</code>.</p>
+<p>Для подключения каталога скопируйте <code>dev.pub</code> в <code>/tmp/dev.pub</code> на роутере. Подставьте URL каталога и номер ключа из вывода <code>s2p keygen</code> вместо <code>KEY_ID</code>. Менеджер добавит <code>index.json</code> и <code>index.json.sig</code> к URL сам.</p>
+<div class="snippet"><pre><code data-lang="sh">steer plugin repo add https://example.org/plugins/ KEY_ID --key-file /tmp/dev.pub
+steer plugin repo list</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<h2 id="11-тест-совместимости"><a class="anchor" href="#11-тест-совместимости" aria-hidden="true">#</a>11. Тест совместимости</h2>
+<p>На Linux x86_64 вернитесь в каталог <code>myplug</code>. Распакуйте архив из <code>dist</code> и запустите тест совместимости.</p>
+<div class="snippet"><pre><code data-lang="sh">mkdir ../unpacked
+tar -xzf dist/myplug-0.1.0-x86_64.s2p -C ../unpacked
+sh &quot;$SDK/tests/compat/run.sh&quot; --steer ../unpacked</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Заглушка <code>tests/compat/steer-2.1</code> проверяет <code>steer-api</code> до 1.5, в том числе первое событие <code>hello</code>. В <a href="https://github.com/splify2/steer/blob/main/src/cli/cli.h">Steer 2.7.2 <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a> поле <code>api</code> равно 1.7. Для проверки новых функций используйте соответствующую версию ядра.</p>
+<p>Для прежней панели выполните из корня SDK <code>sh tests/compat/run.sh examples/splify2-hooks 1.3</code>. Версии заглушек перечислены в <a href="https://github.com/splify2/plugin-sdk/blob/main/tests/compat/matrix.json">матрице <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a>.</p>
+<h2 id="12-стенд"><a class="anchor" href="#12-стенд" aria-hidden="true">#</a>12. Стенд</h2>
+<p>Из корня SDK выполните <code>go test ./...</code> и <code>sh tests/run.sh</code>. Стенд проверяет манифесты, сборку, подписи и индекс. <code>NO_UI=1</code> пропускает тесты с npm. Для C по умолчанию выбраны <code>x86_64</code>, <code>aarch64_cortex-a53</code>, <code>arm_cortex-a9</code> и <code>mipsel_24kc</code>.</p>
+<p>В SDK 1.6.0 проверка <code>s2p cc --arch all</code> в <code>tests/run.sh</code> ожидает 11 файлов. Список <code>s2p arches</code> уже содержит 12 целей, включая <code>arm_cortex-a7</code>.</p>
+<h2 id="частые-отказы"><a class="anchor" href="#частые-отказы" aria-hidden="true">#</a>Частые отказы</h2>
+<div class="table"><table><thead><tr><th>Сообщение</th><th>Причина</th></tr></thead><tbody><tr><td><code>нужен --key … (или --unsigned)</code></td><td><code>build</code> без ключа</td></tr><tr><td><code>такого ключа среди доверенных нет</code></td><td><code>verify</code> без <code>--pub</code> ключа, которым подписан архив</td></tr><tr><td><code>…не сходится — файл изменён или подпись испорчена</code></td><td><code>MANIFEST.sig</code> не от этого <code>MANIFEST</code></td></tr><tr><td><code>zig не найден, а образа … нет</code></td><td>нет компилятора для C: поставьте zig 0.13 или соберите образ steer-builder</td></tr><tr><td><code>DT_NEEDED libsteer…</code></td><td><code>.so</code> связан с библиотекой ядра: берите всё из таблицы <code>host_v1</code></td></tr><tr><td><code>путь …: содержит ..</code></td><td>в архиве путь выводит из каталога плагина</td></tr><tr><td><code>файла … нет в плагине</code></td><td>путь в манифесте не существует (и <code>s2p.json</code> его не создаёт)</td></tr></tbody></table></div>
+  <p class="edit"><a href="https://github.com/splify2/plugin-sdk/blob/main/docs/guide.md">Исходный текст на GitHub <svg class="icon ext" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></p>
+  <nav class="pager" aria-label="Соседние страницы"><a class="prev" href="/docs/sdk/"><span>Назад</span>SDK плагинов</a><a class="next" href="/docs/sdk/manifest/"><span>Далее</span>Манифест plugin.json</a></nav>
+</article>
+<aside class="doc-toc" aria-label="На этой странице"><p>На странице</p><ul><li class="l2"><a href="#1-выбор-шаблона">1. Выбор шаблона</a></li><li class="l2"><a href="#2-установка-sdk">2. Установка SDK</a></li><li class="l2"><a href="#3-заготовка-ключ-сборка">3. Заготовка, ключ, сборка</a></li><li class="l3"><a href="#s2pjson">s2p.json</a></li><li class="l2"><a href="#4-минимальный-манифест">4. Минимальный манифест</a></li><li class="l2"><a href="#5-программа-помощник">5. Программа-помощник</a></li><li class="l2"><a href="#6-so-в-steerd">6. .so в steerd</a></li><li class="l2"><a href="#7-интерфейс-прежней-панели">7. Интерфейс прежней панели</a></li><li class="l2"><a href="#8-тема-и-перевод">8. Тема и перевод</a></li><li class="l2"><a href="#9-что-проверяет-s2p-lint">9. Что проверяет s2p lint</a></li><li class="l2"><a href="#10-подпись-ключи-выпуск">10. Подпись, ключи, выпуск</a></li><li class="l2"><a href="#11-тест-совместимости">11. Тест совместимости</a></li><li class="l2"><a href="#12-стенд">12. Стенд</a></li><li class="l2"><a href="#частые-отказы">Частые отказы</a></li></ul></aside>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><a class="brand" href="/" aria-label="Steer, главная"><svg class="icon mark" aria-hidden="true"><use href="/assets/icons.svg#mark"/></svg>Steer</a><a href="https://github.com/splify2">splify2 на GitHub <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#out"/></svg></a></div>
+    <nav aria-label="Продукты">
+      <a href="/steer/">Steer</a>
+      <a aria-current="page" href="/steerui/">SteerUI</a>
+      <a href="/mobile/">SteerUI Mobile</a>
+      <a href="/extensions/">Плагины</a>
+    </nav>
+    <nav aria-label="Материалы">
+      <a href="/install/">Установка</a>
+      <a href="/docs/">Документация</a>
+      <a href="/releases/">История версий</a>
+      <a href="/transition/">Переход с splify2</a>
+    </nav>
+    <nav aria-label="Помощь и поддержка">
+      <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#heart"/></svg> Поддержать проект</a>
+      <a href="https://pay.cloudtips.ru/p/fb925110">CloudTips</a>
+      <a href="https://t.me/ssplify">Чат в Telegram</a>
+      <a href="https://github.com/splify2/steer/issues">GitHub Issues</a>
+      <a href="/help/">Помощь и вопросы</a>
+    </nav>
+  </div>
+</footer>
+<div id="feedback" role="status"></div>
+</body>
+</html>

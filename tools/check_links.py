@@ -75,9 +75,11 @@ def main():
     for ref in re.findall(r"url\(([^)]+)\)", css):
         refs[urljoin("/assets/site.css", ref.strip("\"'"))].add("assets/site.css")
     for row in json.loads((ROOT / "docs/search.json").read_text(encoding="utf-8")):
-        if set(row) != {"p", "t", "h", "a", "x"}:
-            problems.append(f"docs/search.json — неверные поля {row}")
-        refs[f'/docs/{row["p"]}/'].add("docs/search.json")
+        if set(row) != {"url", "title", "section", "heads", "text"}:
+            problems.append(f"docs/search.json — неверные поля {sorted(row)}")
+        refs[row["url"]].add("docs/search.json")
+        for ident, _ in row["heads"]:
+            refs[f'{row["url"]}#{ident}'].add("docs/search.json")
 
     remote = []
     for url, sources in refs.items():
@@ -95,6 +97,14 @@ def main():
                 pages[name] = Page(name)
             if unquote(parsed.fragment) not in pages[name].ids:
                 problems.append(f"{url} — нет такого якоря, см. {sorted(sources)}")
+
+    # Страница без входящих ссылок (кроме поиска и самой себя) недоступна из навигации.
+    linked = {Path(unquote(urlsplit(u).path).lstrip("/")) / "index.html" if u.endswith("/") else Path(unquote(urlsplit(u).path).lstrip("/"))
+              for u, src in refs.items() if not urlsplit(u).scheme and src - {"docs/search.json"}}
+    for name in pages:
+        if name.name == "index.html" and name not in linked and name.parts[0] not in ("_site",) and str(name) not in ("index.html", "404.html"):
+            if "http-equiv=\"refresh\"" not in (ROOT / name).read_text(encoding="utf-8"):
+                problems.append(f"/{name.parent.as_posix()}/ — на страницу нет ссылок")
 
     print(f"Локальных адресов {len(refs) - len(remote)}, внешних {len(remote)}.")
     if args.external:
