@@ -56,6 +56,11 @@
 <section id="router">
   <h2>Роутер с OpenWrt</h2>
   <aside class="notice"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#info"/></svg><div>Инструкция для новой установки. Если у вас уже есть панель splify2, см. <a href="/transition/">переход на SteerUI</a>. Для podkop и forkop есть <a href="/docs/connector/">отдельный коннектор</a>.</div></aside>
+  <h3>Одной командой</h3>
+  <p>Подключитесь к роутеру по SSH от имени <code>root</code> и выполните команду. Скрипт сам определит архитектуру и менеджер пакетов, скачает последние Steer и SteerUI, сверит SHA-256 и установит их вместе с зависимостями. Уже установленное ядро той же или более новой версии он не трогает.</p>
+  <div class="snippet"><pre><code>sh -c &quot;$(wget -qO- https://splify2.github.io/steerui.sh)&quot;</code></pre><button class="copy" type="button" aria-label="Скопировать команду"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+  <p>Флаги: <code>--check</code> — только скачать и сверить, <code>--ui-only</code> — только панель, <code>--yes</code> — без вопроса. Флаг пишется после команды через <code>_</code>: <code>sh -c &quot;$(wget -qO- https://splify2.github.io/steerui.sh)&quot; _ --check</code>. <a href="/steerui.sh">Текст скрипта</a>.</p>
+  <h3>Вручную</h3>
   <ol class="steps">
     <li>
       <h3>Узнайте архитектуру роутера</h3>
