@@ -46,12 +46,32 @@ command -v sha256sum >/dev/null 2>&1 || die "нет sha256sum"
 TMP=$(mktemp -d /tmp/steerui-install.XXXXXX)
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
-fetch() { # url файл. curl надёжнее: uclient-fetch зависает на переадресации GitHub к CDN.
+# Зеркала GitHub, как в Zapret Manager: если GitHub напрямую не отвечает, тот же адрес — через них.
+# Пакеты всё равно сверяются по SHA-256 из выпуска.
+GH_MIRRORS="gh-proxy.org ghfast.top gh.llkk.cc ghproxy.net"
+GH_VIA=""  # сработавшее зеркало: дальше идём сразу через него
+get1() { # url файл [секунды]
 	if command -v curl >/dev/null 2>&1; then
-		curl -fsSL --retry 2 -m 120 -o "$2" "$1" 2>/dev/null && return 0
+		curl -fsSL -m "${3:-120}" -o "$2" "$1" 2>/dev/null && [ -s "$2" ] && return 0
 	fi
-	wget -4 -q -T 60 -O "$2" "$1" 2>/dev/null && return 0
+	wget -4 -q -T "${3:-60}" -O "$2" "$1" 2>/dev/null && [ -s "$2" ] && return 0
 	rm -f "$2"; return 1
+}
+fetch() { # url файл. curl надёжнее: uclient-fetch зависает на переадресации GitHub к CDN.
+	case "$1" in
+	https://github.com/*|https://raw.githubusercontent.com/*|https://api.github.com/*) ;;
+	*) get1 "$1" "$2"; return ;;
+	esac
+	if [ -n "$GH_VIA" ]; then get1 "https://$GH_VIA/$1" "$2" 60 && return 0; fi
+	get1 "$1" "$2" 30 && return 0
+	for m in $GH_MIRRORS; do
+		[ "$m" = "$GH_VIA" ] && continue
+		if get1 "https://$m/$1" "$2" 60; then
+			[ "$GH_VIA" = "$m" ] || warn "GitHub напрямую не ответил — качаю через $m" >&2
+			GH_VIA=$m; return 0
+		fi
+	done
+	return 1
 }
 installed_ver() { # пакет -> версия или пусто
 	if [ "$PM" = apk ]; then apk list -I "$1" 2>/dev/null | sed -n "s/^$1-\([0-9][^ ]*\) .*/\1/p" | head -n1
