@@ -53,6 +53,10 @@
 <p>На роутер ставятся два пакета: ядро <code>steer-core</code> и панель <code>luci-app-steer</code> (SteerUI). На телефон — приложение SteerUI Mobile.</p>
 <h2 id="роутер-с-openwrt"><a class="anchor" href="#роутер-с-openwrt" aria-hidden="true">#</a>Роутер с OpenWrt</h2>
 <p>Нужны OpenWrt 23.05, 24.10 или 25.12, доступ по SSH от root и доступ роутера к репозиториям OpenWrt: зависимости (<code>nftables</code>, <code>ip-full</code>, <code>conntrack</code>, <code>kmod-nft-queue</code>, <code>kmod-tun</code>) ставятся оттуда.</p>
+<h3 id="одной-командой"><a class="anchor" href="#одной-командой" aria-hidden="true">#</a>Одной командой</h3>
+<p>Скрипт <a href="/steerui.sh">steerui.sh</a> сам определяет архитектуру и менеджер пакетов, скачивает последние Steer и SteerUI, сверяет SHA-256 и ставит их вместе с зависимостями. Ядро той же или более новой версии он не трогает. Повторный запуск обновляет SteerUI до свежей версии.</p>
+<div class="snippet"><pre><code data-lang="sh">sh -c &quot;$(wget -qO- https://splify2.github.io/steerui.sh)&quot;</code></pre><button class="copy" type="button" aria-label="Скопировать"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#copy"/></svg></button></div>
+<p>Флаги пишутся после команды через <code>_</code>: <code>_ --check</code> — только скачать и сверить суммы, <code>_ --ui-only</code> — только панель, <code>_ --yes</code> — без вопроса. Ниже — то же вручную.</p>
 <h3 id="1-узнайте-версию-и-архитектуру"><a class="anchor" href="#1-узнайте-версию-и-архитектуру" aria-hidden="true">#</a>1. Узнайте версию и архитектуру</h3>
 <div class="snippet"><pre><code data-lang="sh">grep -E &#x27;^DISTRIB_(RELEASE|ARCH)=&#x27; /etc/openwrt_release
 command -v apk || command -v opkg
