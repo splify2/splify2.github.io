@@ -131,6 +131,32 @@ else
 	ok "пакеты установлены"
 fi
 
+# Прежняя панель splify2: пока она стоит, SteerUI только показывает (две панели не пишут одну спеку).
+# Удаление пакета splify2 настройки не трогает: спека, списки и подписки лежат в /etc/steer и остаются.
+if [ "$want_ui" = 1 ] && [ -n "$(installed_ver splify2)" ]; then
+	say "Найдена прежняя панель splify2 $(installed_ver splify2)"
+	drop=0
+	if [ "$yes" = 1 ]; then drop=1
+	elif [ -t 0 ]; then
+		printf "Убрать её, чтобы SteerUI управлял ядром? Правила, списки и подписки останутся. [Y/n] "
+		read -r ans || ans=y
+		case "$ans" in n|N|no|нет) ;; *) drop=1 ;; esac
+	fi
+	if [ "$drop" = 1 ]; then
+		if [ "$PM" = apk ]; then apk del splify2 >/dev/null 2>&1; else opkg remove splify2 >/dev/null 2>&1; fi
+		if [ -z "$(installed_ver splify2)" ]; then
+			ok "splify2 убран, настройки на месте"
+			# Задача обновления списков splify2 вела в его программу: без пакета она только сыпала бы ошибками.
+			if [ -f /etc/crontabs/root ] && grep -q '^# splify2-plugins begin' /etc/crontabs/root; then
+				sed -i '/^# splify2-plugins begin$/,/^# splify2-plugins end$/d' /etc/crontabs/root
+				/etc/init.d/cron restart >/dev/null 2>&1 || true
+			fi
+		else warn "splify2 не удалился — SteerUI пока будет только показывать"; fi
+	else
+		warn "splify2 оставлен: SteerUI будет только показывать, пока он стоит"
+	fi
+fi
+
 say "Перечитываю панель LuCI"
 /etc/init.d/rpcd reload >/dev/null 2>&1 || true
 rm -f /tmp/luci-indexcache* /tmp/luci-modulecache/* 2>/dev/null || true
