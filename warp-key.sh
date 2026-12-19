@@ -15,6 +15,8 @@ OUT=${1:-warp}
 ONLY=${2:-}
 SANTA=https://santa-atmo.ru/warp/warp.php
 RELAY=https://wgcli.vercel.app/api/reg
+T=${WARP_KEY_TIMEOUT:-30}
+case "$T" in ''|*[!0-9]*) T=30 ;; esac
 TMP=$(mktemp -d /tmp/warp-key.XXXXXX) || exit 1
 trap 'rm -rf "$TMP"' EXIT INT TERM
 umask 077
@@ -29,14 +31,14 @@ command -v jsonfilter >/dev/null || fail "нет jsonfilter"
 get() { # get URL FILE [POSTDATA]
 	if command -v curl >/dev/null; then
 		if [ -n "${3:-}" ]; then
-			curl -fsS --max-time 30 -X POST -H 'Content-Type: application/json' -d "$3" "$1" -o "$2"
+			curl -fsS --max-time "$T" -X POST -H 'Content-Type: application/json' -d "$3" "$1" -o "$2"
 		else
-			curl -fsS --max-time 30 "$1" -o "$2"
+			curl -fsS --max-time "$T" "$1" -o "$2"
 		fi
 	elif [ -n "${3:-}" ]; then
-		uclient-fetch -q -T 30 --post-data="$3" --header='Content-Type: application/json' -O "$2" "$1"
+		uclient-fetch -q -T "$T" --post-data="$3" --header='Content-Type: application/json' -O "$2" "$1"
 	else
-		uclient-fetch -q -T 30 -O "$2" "$1"
+		uclient-fetch -q -T "$T" -O "$2" "$1"
 	fi
 }
 field() { jsonfilter -i "$1" -e "$2" 2>/dev/null | head -n1; }
